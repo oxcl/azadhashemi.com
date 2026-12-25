@@ -2,9 +2,7 @@
 
 My portfolio, as a crime scene: https://azadhashemi.com
 
-[![Watch the trailer: rain, police cars, the crew walking out of the steam, a burning vault](.github/trailer.webp)](https://github.com/oxcl/azadhashemi.com/blob/main/.github/trailer.mp4)
-
-<p align="center"><a href="https://github.com/oxcl/azadhashemi.com/blob/main/.github/trailer.mp4">Watch the trailer with sound</a> (70 seconds)</p>
+[![Watch the trailer](.github/trailer.jpg)](https://azadhashemi.com/assets/trailer.mp4)
 
 Plain HTML, CSS and JavaScript, no framework. A small build script puts the texts into the pages, makes the resume PDFs and the blog, and a Cloudflare Worker serves the result.
 
