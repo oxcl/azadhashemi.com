@@ -1,0 +1,17 @@
+{
+  "name": "azadhashemi",
+  "compatibility_date": "2026-12-08",
+  "main": "worker/index.js",
+  // writes the static site into dist/ before every deploy; scripts/build.mjs says where the text comes from
+  "build": { "command": "node scripts/build.mjs" },
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    // an address that is not a page gets index.html; js/resume.js then goes to the main page
+    "not_found_handling": "single-page-application",
+    // everything else is a plain file and never runs code
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [{ "binding": "PROFILE", "id": "4b26d7c3b7684f85846de0a7c5d6cecf" }],
+  "triggers": { "crons": ["*/10 * * * *"] }
+}

@@ -1,0 +1,82 @@
+/* ==========================================================================
+   The contact section, the last picture. A prison yard in daylight, he waits at the wall phone, the crew from the
+   booth's glass are the other inmates. One screen, no scroll animation. The picture has no text in it: the title and links are html.
+   Desktop: the text stands in the shade on the left. Phone: title in the sky, links on the grass.
+   ========================================================================== */
+.yard {
+  --chalk: #e9dcc2;
+  position: relative;
+  height: 100vh; height: 100lvh;
+  min-height: 560px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #17120c;
+  color: var(--chalk);
+}
+/* the stage keeps the picture's shape and covers the section; everything in it is in % of it */
+.yard { container-type: size; }
+.yard-stage { --r: calc(2560 / 1440); --sw: max(100cqw, 100cqh * var(--r)); --sh: calc(var(--sw) / var(--r)); --px: 1; --py: .6;
+  position: absolute; width: var(--sw); height: var(--sh); left: calc((100cqw - var(--sw)) * var(--px)); top: calc((100cqh - var(--sh)) * var(--py)); overflow: hidden; }
+.yard-pic img, .yard-sky img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.yard-sky img { left: 36%; width: 64%; height: 43%; }
+.yard-band { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }          /* the desktop picture's rectangle */
+.yard-one, .yard-crab, .yard-lamp { position: absolute; }
+.yard-one img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.yard-crab { left: 71.406%; top: 72.431%; width: 3.32%; height: 4.167%; transform-origin: 50% 85%; }
+.yard-ball { position: absolute; left: -.55%; top: -.98%; width: 1.055%; height: auto; opacity: 0; }
+.yard-lamp { left: 90%; top: 27%; width: 12%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 190, 92, .5), rgba(255, 160, 60, .16) 45%, rgba(255, 150, 50, 0)); opacity: .5; }
+.yard-bird { position: absolute; left: 0; top: 0; color: #2b2a22; opacity: .8; }
+.yard-bird svg { width: 100%; height: auto; fill: currentColor; animation: yard-flap var(--flap, .9s) ease-in-out infinite alternate; }
+@keyframes yard-flap { from { transform: scaleY(1); } to { transform: scaleY(-.35); } }
+/* the clouds creep, the lamp is not quite steady: only while the section is on the screen */
+.yard-sky img { animation: yard-sky 95s ease-in-out infinite alternate paused; }
+@keyframes yard-sky { from { transform: scale(1.12) translateX(-4.5%); } to { transform: scale(1.12) translateX(4.5%); } }
+.yard-lamp { animation: yard-lamp 11s linear infinite paused; }
+@keyframes yard-lamp { 0%, 38%, 46%, 71%, 100% { opacity: .5; } 40% { opacity: .3; } 41% { opacity: .55; } 43% { opacity: .25; } 74% { opacity: .38; } 77% { opacity: .52; } }
+.yard.is-live .yard-sky img, .yard.is-live .yard-lamp { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .yard-sky img, .yard-lamp, .yard-bird svg { animation: none; } .yard-sky img { transform: scale(1.12); } }
+.yard::before {                 /* the booth's darkness melts into the picture; the shade behind the text */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, #120c08 0, rgba(18, 12, 8, 0) 16%),
+    linear-gradient(90deg, rgba(16, 12, 7, .72) 0, rgba(16, 12, 7, .5) 24%, rgba(16, 12, 7, 0) 46%);
+}
+.yard-card { position: absolute; z-index: 2; left: clamp(28px, 7vw, 140px); top: 50%; width: clamp(215px, 21vw, 400px); transform: translateY(-54%); }
+.yard-title {
+  margin: 0 0 .42em -.06em;
+  font: 400 clamp(56px, 6.4vw, 116px)/1 "Caveat Brush", "Permanent Marker", cursive;
+  letter-spacing: .01em; text-transform: uppercase; white-space: nowrap;
+  transform: rotate(-4deg); transform-origin: 0 100%;
+  text-shadow: 0 2px 14px rgba(12, 9, 5, .55);
+  filter: url(#ink);
+}
+.yard-links { list-style: none; margin: 0; padding: 0; }
+.yard-links a {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 52px; padding: 0 2px;
+  border-bottom: 1px solid rgba(233, 220, 194, .5);
+  color: inherit; text-decoration: none;
+  font: 700 clamp(18px, 1.4vw, 23px)/1 "Courier Prime", "Courier New", monospace;
+  transition: color .15s, border-color .15s;
+}
+.yard-links svg { width: .85em; height: .85em; color: #d99a3a; transition: transform .15s; }
+.yard-links a:focus-visible { outline: 2px solid #f0a623; outline-offset: 4px; }
+@media (hover: hover) {
+  .yard-links a:hover { color: #fff3da; border-color: #d99a3a; }
+  .yard-links a:hover svg { transform: translate(3px, -3px); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .yard-stage { --r: calc(1660 / 3504); --px: .6; --py: .5; }
+  .yard-sky img { left: 0; width: 100%; height: 54.3%; }
+  .yard-band { left: -54.217%; top: 31.393%; width: 154.217%; height: 41.096%; }
+  .yard::before {
+    background:
+      linear-gradient(180deg, #120c08 0, rgba(18, 12, 8, .3) 12%, rgba(18, 12, 8, 0) 32%),
+      linear-gradient(0deg, rgba(14, 12, 7, .82) 0, rgba(14, 12, 7, .55) 20%, rgba(14, 12, 7, 0) 36%);
+  }
+  .yard-card { inset: 0; width: auto; transform: none; padding: 0 8.5vw; }
+  .yard-title { position: absolute; left: 0; right: 0; top: 11.5%; margin: 0; text-align: center; font-size: min(17vw, 124px); transform-origin: 50% 50%; }
+  .yard-links { position: absolute; left: 8.5vw; right: 8.5vw; bottom: calc(5.5% + 100lvh - 100svh + env(safe-area-inset-bottom)); }
+  .yard-links a { min-height: 56px; font-size: clamp(19px, 5.2vw, 28px); }
+}
+@media (max-width: 760px) and (max-height: 720px) { .yard-links a { min-height: 46px; } }   /* four links on a short phone */

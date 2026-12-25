@@ -1,0 +1,19 @@
+/* ?lay=1|2|3 : one wide room (desktop only). Loaded by js/haul.js only when the param is present. */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .hl-lay.hl-desk-mode .haul-scene { left: 0; width: 100%; }
+  .hl-lay .haul-scene::after { background: linear-gradient(to bottom, rgba(8, 5, 3, .8), rgba(8, 5, 3, 0) 22%), radial-gradient(120% 105% at 50% 55%, transparent 58%, rgba(6, 3, 1, .55)); }
+  .hl-lay .hl-topfade { display: none; }
+  .hl-lay .haul-stage::before { left: -112.2%; right: -112.2%; background: url(../assets/haul/desk/lay-top.webp?v=20261212hp) 0 100% / 100% 100% no-repeat, #0b0805; }
+  .hl-lay .haul-stage::after { display: none; }
+  .hl-lay .hl-foot { left: -120%; right: -120%; }
+  .hl-lay .hl-desk { inset: auto; left: 0; top: 0; background: transparent; overflow: visible; -webkit-mask-image: none; mask-image: none; pointer-events: none; }
+  .hl-lay .hl-desk-scr { pointer-events: auto; }
+  .hl-lay .hl-desk-off { display: block; z-index: 400; }
+  .hl-lx { position: absolute; pointer-events: none; user-select: none; -webkit-user-drag: none; display: block; }
+  img.hl-lx-l { right: 100%; left: auto; top: 0; height: 100%; width: auto; aspect-ratio: 1500 / 1176; }
+  img.hl-lx-r { left: 100%; top: 0; height: 100%; width: auto; aspect-ratio: 1500 / 1176; }
+  .hl-lx-wall { background: radial-gradient(closest-side, rgba(255, 214, 140, .30), rgba(255, 190, 110, .10) 55%, transparent); opacity: .9; }
+  .hl-lx-ctr { background: radial-gradient(closest-side, rgba(255, 205, 130, .26), rgba(255, 180, 100, .08) 60%, transparent); }
+  .hl-lx-shd { background: radial-gradient(closest-side, rgba(0, 0, 0, .75), rgba(0, 0, 0, .35) 55%, transparent); }
+  .hl-lx-props { width: auto; }
+}

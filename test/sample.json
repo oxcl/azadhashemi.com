@@ -1,0 +1,298 @@
+{
+ "event": "profile",
+ "version": 3,
+ "profile": {
+  "name": "Robin Example",
+  "location": "Utrecht, Netherlands",
+  "links": [
+   {
+    "label": "GitHub",
+    "url": "https://github.com/example"
+   },
+   {
+    "label": "bad",
+    "url": "javascript:alert(1)"
+   }
+  ],
+  "languages": [
+   {
+    "language": "Dutch",
+    "level": "native"
+   },
+   {
+    "language": "English",
+    "level": "C1"
+   }
+  ],
+  "pages": [
+   {
+    "path": "/",
+    "headline": "Platform Engineer",
+    "intro": "Platform Engineer with 6 years of experience keeping **parcel depots**{hl} online. Specialized in quiet on-call weeks. Made builds 40x faster.",
+    "sections": [
+     "intro",
+     "experience",
+     "projects",
+     "volunteering",
+     "education",
+     "writing",
+     "skills",
+     "languages",
+     "spaceships"
+    ],
+    "entries": [
+     {
+      "id": "e2",
+      "type": "job",
+      "data": {
+       "organization": "Parcel Harbour",
+       "title": "Platform Engineer",
+       "about": "Parcel sorting",
+       "summary": "Two teams, **one platform**.",
+       "start": "2021-07",
+       "end": null,
+       "location": "Utrecht",
+       "logo": "http://insecure.example/x.png"
+      },
+      "bullets": [
+       {
+        "id": "b2",
+        "text": "Moved 30 depots to **one cluster**{ul} without a stop.",
+        "skills": [
+         "Kubernetes"
+        ]
+       },
+       {
+        "id": "b4",
+        "text": "Cut the nightly build from 40 minutes to 1."
+       }
+      ]
+     },
+     {
+      "id": "e1",
+      "type": "job",
+      "data": {
+       "organization": "Old Mill Software",
+       "title": "Developer",
+       "start": "2019-02",
+       "end": "2021-06"
+      },
+      "bullets": [
+       {
+        "id": "b1",
+        "text": "Wrote the <b>label</b> printer driver & its tests."
+       }
+      ]
+     },
+     {
+      "id": "e3",
+      "type": "volunteer",
+      "data": {
+       "organization": "Repair Café",
+       "title": "Fixer",
+       "start": "2020-01",
+       "end": null
+      },
+      "bullets": []
+     },
+     {
+      "id": "p2",
+      "type": "project",
+      "data": {
+       "title": "crate",
+       "end": null,
+       "links": [
+        {
+         "label": "x",
+         "url": "https://github.com/example/crate"
+        }
+       ]
+      },
+      "bullets": [
+       {
+        "text": "Packs boxes"
+       }
+      ]
+     },
+     {
+      "id": "p1",
+      "type": "project",
+      "data": {
+       "title": "tide-table",
+       "status": "shipped",
+       "summary": "Tide times on **one page**{hl}. Works offline.",
+       "note": "~40 stars",
+       "tags": [
+        "Go",
+        "SQL"
+       ],
+       "links": [
+        {
+         "label": "Code",
+         "url": "https://github.com/example/tide",
+         "kind": "source"
+        },
+        {
+         "label": "Site",
+         "url": "https://tide.example.com",
+         "kind": "live"
+        }
+       ]
+      },
+      "bullets": []
+     },
+     {
+      "id": "s1",
+      "type": "education",
+      "data": {
+       "school": "Hogeschool Example",
+       "degree": "Bachelor",
+       "field": "Computer Science",
+       "start": "2015-09",
+       "end": "2019",
+       "notes": "finished while working",
+       "coursework": [
+        "Networks"
+       ]
+      }
+     },
+     {
+      "id": "w1",
+      "type": "writing",
+      "data": {
+       "title": "How a depot sleeps",
+       "link": "https://example.com/post",
+       "date": "2024-05-02"
+      }
+     },
+     {
+      "id": "u1",
+      "type": "spaceship",
+      "data": {}
+     }
+    ],
+    "skills": [
+     {
+      "id": "g1",
+      "group": "Languages",
+      "items": [
+       {
+        "id": "k1",
+        "name": "Go",
+        "icon": "go"
+       },
+       {
+        "id": "k2",
+        "name": "Zig",
+        "icon": "zig"
+       },
+       {
+        "id": "k3",
+        "name": "SQL"
+       }
+      ]
+     },
+     {
+      "id": "g2",
+      "group": "Infrastructure",
+      "items": [
+       {
+        "id": "k4",
+        "name": "Kubernetes",
+        "icon": "kubernetes"
+       }
+      ]
+     }
+    ],
+    "listed": true,
+    "email": "hello@example.com"
+   },
+   {
+    "path": "/backend",
+    "headline": "Backend Engineer",
+    "intro": "",
+    "sections": [
+     "skills",
+     "experience"
+    ],
+    "entries": [
+     {
+      "id": "e2",
+      "type": "job",
+      "data": {
+       "organization": "Parcel Harbour",
+       "title": "Backend Engineer",
+       "start": "2021-07",
+       "end": null
+      },
+      "bullets": [
+       {
+        "id": "b9",
+        "text": "Rewrote the depot API."
+       }
+      ]
+     }
+    ],
+    "skills": [
+     {
+      "group": "Languages",
+      "items": [
+       {
+        "name": "Go"
+       }
+      ]
+     }
+    ],
+    "alias": "/jh-example",
+    "listed": true,
+    "email": "jh-example@example.com"
+   },
+   {
+    "path": "/jh-sample",
+    "headline": "Android Developer",
+    "intro": "",
+    "sections": [
+     "skills",
+     "experience"
+    ],
+    "entries": [
+     {
+      "id": "e2",
+      "type": "job",
+      "data": {
+       "organization": "Parcel Harbour",
+       "title": "Backend Engineer",
+       "start": "2021-07",
+       "end": null
+      },
+      "bullets": [
+       {
+        "id": "b9",
+        "text": "Rewrote the depot API."
+       }
+      ]
+     }
+    ],
+    "skills": [
+     {
+      "group": "Languages",
+      "items": [
+       {
+        "name": "Go"
+       }
+      ]
+     }
+    ],
+    "listed": false,
+    "email": ""
+   },
+   {
+    "path": "/../js",
+    "headline": "no"
+   },
+   {
+    "path": "/api/x"
+   }
+  ]
+ }
+}

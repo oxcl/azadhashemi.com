@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>if(/^\/.+\/$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azad Hashemi — Software Engineer, Vibe Coder &amp; Product Builder</title>
+<meta name="description" content="Azad Hashemi — professional software engineer, vibe coder and product builder.">
+<meta name="theme-color" content="#1f1d1b">
+<meta property="og:title" content="Azad Hashemi — Software Engineer">
+<meta property="og:description" content="Most wanted. The full case file: work, projects and contact.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://azadhashemi.com/">
+<meta property="og:site_name" content="Azad Hashemi">
+<meta property="og:image" content="https://azadhashemi.com/assets/img/share.jpg?v=20261212hp">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azad Hashemi, Software Engineer: a mugshot collage">
+<meta name="twitter:card" content="summary_large_image">
+
+<script>document.documentElement.className="js";setTimeout(function(){document.documentElement.classList.add("ready")},25000)</script>
+<link rel="preload" as="image" type="image/avif" href="assets/img/photo-top-m.avif?v=20261212hp" media="(max-width: 760px), (max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 761px) and (min-aspect-ratio: 10001/10000)" href="assets/img/photo-top.webp?v=20261212hp" imagesrcset="assets/img/photo-top-600.webp?v=20261212hp 600w, assets/img/photo-top.webp?v=20261212hp 1112w" imagesizes="(max-width: 760px) 70vw, 40vw" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/courier-prime-Bold.woff2?v=20261212hp" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/courier-prime-Regular.woff2?v=20261212hp" crossorigin>
+<link rel="preload" as="image" href="assets/img/paper.webp?v=20261212hp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/btn-red.webp?v=20261212hp">
+<link rel="preload" as="image" href="assets/img/btn-cream.webp?v=20261212hp">
+<!-- Critical css, inline: the paper colour and the "pulling the file" screen paint as soon as this html arrives. The two stylesheets
+     are fetched without blocking that paint; main.js shows the page once they and the first-screen pictures are in. -->
+<style>html{background:#dcc8b8}
+.js:not(.ready),.js:not(.ready) body{overflow-x:clip}
+.js:not(.ready) body>*:not(.boot){visibility:hidden}
+.boot { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 14px; pointer-events: none; opacity: 0; font: 700 12px/1 ui-monospace, "Courier New", monospace; letter-spacing: .22em; text-transform: uppercase; color: #3a2c22; animation: bootIn .4s ease .35s forwards; transition: visibility 0s .4s; } .boot i { display: block; width: min(46vw, 180px); height: 3px; background: rgba(58, 44, 34, .18); position: relative; overflow: hidden; } .boot i::after { content: ""; position: absolute; inset: 0; background: #b3262c; transform-origin: 0 50%; transform: scaleX(var(--p, .06)); transition: transform .35s ease; } .ready .boot { animation: none; opacity: 0; transition: opacity .3s ease; visibility: hidden; } @keyframes bootIn { to { opacity: .85; } }</style>
+<link rel="stylesheet" href="css/style.css?v=20261212hp" fetchpriority="high" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/work.css?v=20261212hp" fetchpriority="high" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/descent.css?v=20261212hp" fetchpriority="high" media="print" onload="this.media='all'">
+<!--PROJECTS--><link rel="stylesheet" href="css/haul.css?v=20261212hp" media="print" onload="this.media='all'"><!--/PROJECTS-->
+<link rel="stylesheet" href="css/contact.css?v=20261212hp" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="css/style.css?v=20261212hp"><link rel="stylesheet" href="css/work.css?v=20261212hp"><link rel="stylesheet" href="css/descent.css?v=20261212hp"><link rel="stylesheet" href="css/haul.css?v=20261212hp"><link rel="stylesheet" href="css/contact.css?v=20261212hp"></noscript>
+<!--DATA-->
+<script src="js/main.js?v=20261212hp" defer></script>
+<script src="js/resume.js?v=20261212hp" defer></script>
+<script src="js/work.js?v=20261212hp" defer></script>
+<script src="js/smoke.js?v=20261212hp" defer></script>
+<script src="js/descent.js?v=20261212hp" defer></script>
+<!--PROJECTS--><script src="js/haul.js?v=20261212hp" defer></script><!--/PROJECTS-->
+<script src="js/contact.js?v=20261212hp" defer></script>
+</head>
+<body>
+<!-- shown only if the first screen takes more than a moment (slow connection); js/main.js removes it -->
+<div class="boot" id="boot" aria-hidden="true"><span>Pulling the file&hellip;</span><i></i></div>
+<!-- tiny ink-bleed filter for the small type -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="ink" x="-2%" y="-10%" width="104%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale=".9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- torn paper edges for the file slips -->
+  <filter id="torn" x="-4%" y="-4%" width="108%" height="108%">
+    <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="5" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- chalk on the wall: wobbly edges, a grainy stick, uneven pressure, a haze of dust around the stroke -->
+  <filter id="chalk" x="-6%" y="-30%" width="112%" height="170%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="2" result="grain"/>
+    <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5.2 0 0 0 -1.55" result="gm"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="11" result="press"/>
+    <feColorMatrix in="press" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.2 0 0 0 -.25" result="pm"/>
+    <feComposite in="gm" in2="pm" operator="in" result="gp"/>
+    <feComposite in="rough" in2="gp" operator="in" result="chalk"/>
+    <feGaussianBlur in="rough" stdDeviation="6" result="blur"/>
+    <feComponentTransfer in="blur" result="dust"><feFuncA type="linear" slope=".3"/></feComponentTransfer>
+    <feMerge><feMergeNode in="dust"/><feMergeNode in="chalk"/></feMerge>
+  </filter>
+</svg>
+
+<main class="hero" id="home">
+  <!-- decor that hugs the left edge of the page, even on very wide screens -->
+  <div class="edge-l" aria-hidden="true">
+    <img class="px red-left" data-d="2" src="assets/img/red-scrap.webp?v=20261212hp" width="200" height="94" alt="">
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px map"      data-d="1" data-src="assets/img/map.webp?v=20261212hp" data-late fetchpriority="low"       width="840" height="388" alt=""></picture>
+
+    <!-- evidence pinned along the left edge: a clipping, the fingerprint record, an evidence bag -->
+    <div class="px piece n-commit" data-d="2" style="--x:14;--y:300;--w:132;rotate:-4deg"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="pi" data-src="assets/hero/n-commit.webp?v=20261212hp" data-late fetchpriority="low" width="280" height="319" alt="" decoding="async"></picture><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="tp" data-src="assets/hero/mtape-s.webp?v=20261212hp" data-late fetchpriority="low" width="110" height="78" alt="" decoding="async" style="left:-14%;top:-7%;width:36%;rotate:-34deg"></picture><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="tp" data-src="assets/hero/mtape-s.webp?v=20261212hp" data-late fetchpriority="low" width="110" height="78" alt="" decoding="async" style="left:78%;top:90%;width:34%;rotate:-28deg"></picture><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="tp" data-src="assets/hero/pencil.webp?v=20261212hp" data-late fetchpriority="low" width="200" height="142" alt="" decoding="async" style="left:-26%;top:52%;width:64%;rotate:-22deg"></picture></div>
+    <div class="px piece card" data-d="2" style="--x:34;--y:436;--w:128;rotate:3.2deg"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="pi" data-src="assets/hero/card.webp?v=20261212hp" data-late fetchpriority="low" width="340" height="235" alt="" decoding="async"></picture><span class="card-h"><b>Vibe Police Dept.</b>Fingerprint record</span><span class="card-n">No. 069420</span><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="tp" data-src="assets/hero/pclip1.webp?v=20261212hp" data-late fetchpriority="low" width="100" height="83" alt="" decoding="async" style="left:76%;top:-8%;width:20%;rotate:28deg"></picture></div>
+    <div class="px piece hbag" data-d="3" style="--x:12;--y:530;--w:112;rotate:-3deg"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="pi" data-src="assets/hero/bag-esp.webp?v=20261212hp" data-late fetchpriority="low" width="300" height="322" alt="" decoding="async"></picture><span class="hb-l"><b>Exhibit A</b><i>ESP32 &middot; still warm</i></span></div>
+  </div>
+
+  <!-- ...and along the right edge (anchored to the page's right side) -->
+  <div class="edge-r" aria-hidden="true">
+    <div class="px piece map3" data-d="1" style="--rx:-24;--y:196;--w:200;rotate:3.5deg"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="pi" data-src="assets/hero/map.webp?v=20261212hp" data-late fetchpriority="low" width="440" height="303" alt="" decoding="async"></picture><span class="note-r">last seen: localhost:3000</span></div>
+    <div class="px piece n-ai" data-d="2" style="--rx:6;--y:368;--w:84;rotate:-2.5deg"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="pi" data-src="assets/hero/n-ai.webp?v=20261212hp" data-late fetchpriority="low" width="270" height="603" alt="" decoding="async"></picture><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="tp" data-src="assets/hero/mtape-s.webp?v=20261212hp" data-late fetchpriority="low" width="110" height="78" alt="" decoding="async" style="left:30%;top:-5%;width:44%;rotate:3deg"></picture></div>
+    <div class="px piece htag" data-d="3" style="--rx:42;--y:652;--w:116;rotate:-7deg"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="pi" data-src="assets/hero/tag.webp?v=20261212hp" data-late fetchpriority="low" width="270" height="119" alt="" decoding="async"></picture><span class="htag-t"><b>Case 069420</b>Exhibit C: oat-milk<br>coffee, 4th of the day</span></div>
+    <div class="px piece pola" data-d="2" style="--rx:-6;--y:530;--w:100;rotate:5deg"><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="pi" data-src="assets/hero/polaroid.webp?v=20261212hp" data-late fetchpriority="low" width="200" height="224" alt="" decoding="async"></picture><span class="pola-t">$ npm run dev<br>&gt; ready :3000<br><em>&#10003; looks fine</em></span><picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="tp" data-src="assets/hero/mtape-s.webp?v=20261212hp" data-late fetchpriority="low" width="110" height="78" alt="" decoding="async" style="left:62%;top:-8%;width:36%;rotate:14deg"></picture></div>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <h1 class="sr-only">Azad Hashemi, <span id="headline">Software Engineer</span></h1>
+    <!-- backdrop paper pieces -->
+    <img class="px chart"      data-d="1" data-src="assets/img/chart.webp?v=20261212hp" data-late fetchpriority="low"        width="820" height="999"  alt="" decoding="async">
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px red-top"    data-d="2" src="assets/img/red-scrap.webp?v=20261212hp"    width="200" height="94"   alt="" decoding="async"></picture>
+
+    <!-- the suspect -->
+    <!-- The mugshot is two stacked slices: a static body (placard) and a swappable head layer.
+         js/main.js layers extra head expressions on top of the default one and crossfades between them. -->
+    <div class="px photo" id="mug" data-d="3" role="img" aria-label="Azad Hashemi holding a “Vibe Coder” booking placard">
+      <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="assets/img/photo-bot-m.avif?v=20261212hp"><img class="ph-bot" src="assets/img/photo-bot.webp?v=20261212hp"
+           srcset="assets/img/photo-bot-600.webp?v=20261212hp 600w, assets/img/photo-bot.webp?v=20261212hp 1112w"
+           sizes="(max-width: 760px) 70vw, 40vw" width="1112" height="592" fetchpriority="high" alt="" decoding="async"></picture>
+      <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="assets/img/photo-top-m.avif?v=20261212hp"><img class="ph-top" data-f="main" src="assets/img/photo-top.webp?v=20261212hp"
+           srcset="assets/img/photo-top-600.webp?v=20261212hp 600w, assets/img/photo-top.webp?v=20261212hp 1112w"
+           sizes="(max-width: 760px) 70vw, 40vw" width="1112" height="660" alt="" fetchpriority="high"></picture>
+    </div>
+    <img class="px tape-a"  data-d="4" src="assets/img/tape-a.webp?v=20261212hp" width="87" height="47" alt="" decoding="async">
+    <img class="px tape-b"  data-d="4" src="assets/img/tape-b.webp?v=20261212hp" width="55" height="53" alt="" decoding="async">
+    <img class="px crown"   data-d="4" src="assets/img/crown.webp?v=20261212hp"  width="85" height="75" alt="" decoding="async">
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px binder" data-src="assets/hero/binder.webp?v=20261212hp" data-late fetchpriority="low" width="130" height="139" alt="" decoding="async"></picture>
+
+    <!-- name -->
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" type="image/avif" srcset="assets/img/title-m.avif?v=20261212hp"><img class="px title"   data-d="2" src="assets/img/title.webp?v=20261212hp" srcset="assets/img/title-600.webp?v=20261212hp 600w, assets/img/title.webp?v=20261212hp 893w" sizes="(max-width: 760px) 76vw, 36vw" width="940" height="596" alt="" fetchpriority="high" decoding="async"></picture>
+
+    <!-- newspaper -->
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px news"    data-d="2" data-src="assets/img/news.webp?v=20261212hp" data-late fetchpriority="low" width="660" height="873" alt="Newspaper clipping: “Let Him Cook — AI Psychosis takes yet another victim”" decoding="async"></picture>
+
+    <p class="subtitle">Professional Software Engineer / <mark>Vibe Coder</mark> / Product Builder</p>
+
+    <div class="cta">
+      <!--PROJECTS--><a class="btn btn-red" href="#projects"><span class="btn-bg"></span><span class="btn-label">View Projects
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 12h17M14 5.5 20.5 12 14 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><!--/PROJECTS-->
+      <a class="btn btn-cream" href="#about"><span class="btn-bg"></span><span class="btn-label">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.8 21c.3-4.6 3.6-7.2 8.2-7.2s7.9 2.6 8.2 7.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>About Me</span></a>
+    </div>
+
+    <!-- wanted poster corner -->
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px fingerprint" data-d="2" data-src="assets/img/fingerprint.webp?v=20261212hp" data-late fetchpriority="low" width="380" height="358" alt=""></picture>
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px stamp" data-src="assets/hero/stamp.webp?v=20261212hp" data-late fetchpriority="low" width="460" height="293" alt="Most wanted" decoding="async"></picture>
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px clip"        data-d="3" data-src="assets/img/clip.webp?v=20261212hp" data-late fetchpriority="low"        width="152" height="41"  alt=""></picture>
+
+
+    <!-- the small things: coffee ring, clips, pins, tape, the taped title strip -->
+    <img class="px coffee" data-src="assets/hero/coffee.webp?v=20261212hp" data-late fetchpriority="low" width="320" height="320" alt="" decoding="async">
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px hpin hpin-news" data-src="assets/hero/pin1.webp?v=20261212hp" data-late fetchpriority="low" width="90" height="90" alt="" decoding="async"></picture>
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px hpin hpin-fp" data-src="assets/hero/pin4.webp?v=20261212hp" data-late fetchpriority="low" width="90" height="83" alt="" decoding="async"></picture>
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px tape-news" data-src="assets/hero/mtape-s.webp?v=20261212hp" data-late fetchpriority="low" width="110" height="78" alt="" decoding="async"></picture>
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px clip-news" data-src="assets/hero/pclip2.webp?v=20261212hp" data-late fetchpriority="low" width="100" height="98" alt="" decoding="async"></picture>
+    <div class="px strip" data-d="5" role="note">
+      <span class="strip-paper"></span>
+      <span class="strip-t">Possessing unlicensed vibes</span>
+      <svg class="strip-ul" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8 C 38 3, 74 11, 120 6 S 214 4, 296 8" fill="none" stroke="#b3262c" stroke-width="3.2" stroke-linecap="round"/><path d="M30 12 C 90 8, 160 13, 262 10" fill="none" stroke="#b3262c" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>
+      <img class="tp tp-l" data-src="assets/hero/mtape-m.webp?v=20261212hp" data-late fetchpriority="low" width="180" height="73" alt="" decoding="async">
+      <img class="tp tp-r" data-src="assets/hero/mtape-m.webp?v=20261212hp" data-late fetchpriority="low" width="180" height="73" alt="" decoding="async">
+    </div>
+
+    <!-- navigation -->
+    <header class="topbar">
+      <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px nav-strip" data-d="1" data-src="assets/img/nav-strip.webp?v=20261212hp" data-late fetchpriority="low" width="1830" height="213" alt="" decoding="async"></picture>
+      <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px laptop"       data-d="2" data-src="assets/img/laptop.webp?v=20261212hp" data-late fetchpriority="low"      width="608" height="338" alt="" decoding="async"></picture>
+      <span class="string-ext" aria-hidden="true"></span>
+      <picture><source media="(min-width: 761px) and (min-aspect-ratio: 10001/10000)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px laptop-only"  data-d="2" data-src="assets/img/laptop-only.webp?v=20261212hp" data-late fetchpriority="low" width="443" height="329" alt="" decoding="async"></picture>
+      <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px magnifier"    data-d="3" data-src="assets/img/magnifier.webp?v=20261212hp" data-late fetchpriority="low"   width="128" height="162" alt="" decoding="async"></picture>
+
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <nav id="nav" class="nav" aria-label="Main">
+        <a class="px nav-home"     href="#home"     aria-label="Home"><picture><source class="nav-m" media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img src="assets/img/nav-home.webp?v=20261212hp"     width="240" height="86" alt=""></picture></a>
+        <!--PROJECTS--><a class="px nav-projects" href="#projects" aria-label="Projects"><picture><source class="nav-m" media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img src="assets/img/nav-projects.webp?v=20261212hp" width="326" height="80" alt=""></picture></a><!--/PROJECTS-->
+        <a class="px nav-about"    href="#about"    aria-label="About"><picture><source class="nav-m" media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img src="assets/img/nav-about.webp?v=20261212hp"    width="220" height="70" alt=""></picture></a>
+        <a class="px nav-blog"     href="/blog"     aria-label="Blog"><picture><source class="nav-m" media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img src="assets/img/nav-blog.webp?v=20261212hp"    width="354" height="165" alt=""></picture></a>
+        <a class="px nav-contact"  href="#contact"  aria-label="Contact"><picture><source class="nav-m" media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img src="assets/img/nav-contact.webp?v=20261212hp"  width="296" height="76" alt=""></picture></a>
+      </nav>
+    </header>
+  </div>
+
+
+  <!-- cinematic grade: warm lamp from the upper left, a slow light sweep, film grain, and out-of-focus things close to the lens -->
+  <div class="cine" aria-hidden="true"><i class="cine-light"></i><i class="cine-sweep"></i></div>
+  <div class="fg" aria-hidden="true">
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px fg-a" data-src="assets/hero/haz.webp?v=20261212hp" data-late fetchpriority="low" width="230" height="88" alt="" decoding="async"></picture>
+    <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACw="><img class="px fg-b" data-src="assets/hero/sc3.webp?v=20261212hp" data-late fetchpriority="low" width="230" height="156" alt="" decoding="async"></picture>
+  </div>
+
+  <!-- ground: anchored to the page bottom, not the stage -->
+  <div class="ground" aria-hidden="true">
+    <img class="sky sky-b" data-src="assets/img/skyline.webp?v=20261212hp" data-late width="1120" height="265" alt="" fetchpriority="low">
+    <img class="sky sky-a" data-src="assets/img/skyline.webp?v=20261212hp" data-late width="1120" height="265" alt="" fetchpriority="low">
+    <img class="wedge"     data-src="assets/img/red-wedge.webp?v=20261212hp" data-late width="340" height="127" alt="" fetchpriority="low">
+  </div>
+</main>
+
+
+<!-- ==========================================================================
+     The descent: the way from the collage down into the room. It is as long as a few screens of ordinary scrolling, so a hard
+     swipe still lands inside it. While you scroll, the page itself moves 1:1 (the file slips and the cord), and behind it one
+     sticky layer does the rest: the wall comes up, the paper goes dark, the lamp's light starts to leak. The cord is at exactly
+     the x of the lamp's cord in the room below, so it leads straight into it. js/descent.js sets the progress variables.
+     ========================================================================== -->
+<!--DESC-->
+<section class="desc" id="desc" aria-label="Booked, and the evidence against him">
+  <svg class="d-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="chalkd" x="-6%" y="-30%" width="112%" height="170%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7" result="warp"/><feDisplacementMap in="SourceGraphic" in2="warp" scale="4" xChannelSelector="R" yChannelSelector="G" result="rough"/><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2" result="grain"/><feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5.6 0 0 0 -1.05" result="gm"/><feComposite in="rough" in2="gm" operator="in" result="chalk"/><feGaussianBlur in="rough" stdDeviation="5" result="blur"/><feComponentTransfer in="blur" result="dust"><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode in="dust"/><feMergeNode in="chalk"/></feMerge></filter></svg>
+  <div class="d-wall" aria-hidden="true"></div>
+  <div class="d-glow" aria-hidden="true"></div>
+  <div class="d-dust" aria-hidden="true"></div>
+  <div class="d-far" aria-hidden="true">
+    <span class="fr" style="--x:2.08;--y:7.29;--fs:1.98;--r:-2deg">while (true) { coffee++; }</span>
+    <span class="fr" style="--x:73.96;--y:63.54;--fs:2.29;--r:3deg">// TODO: sleep</span>
+    <span class="fr" style="--x:52.08;--y:36.46;--fs:1.56;--r:-1.5deg">sudo make me a sandwich</span>
+    <span class="fr" style="--x:5.21;--y:64.06;--fs:1.77;--r:2deg">git push --force</span>
+    <span class="fr" style="--x:59.9;--y:80.21;--fs:1.56;--r:-2deg">404 alibi not found</span>
+    <span class="fr" style="--x:7.81;--y:39.58;--fs:1.56;--r:1.5deg">std::vector&lt;problem&gt; life;</span>
+  </div>
+  <div class="d-mid">
+    <div class="it img dtp" id="tapeB" data-l="m" style="--x:32.29;--y:9.64;--w:56.25;--r:3.4deg;--ar:0.13;--z:11;--d:1;--xm:26.92;--ym:25.64;--wm:97.44;--rm:6deg"><img data-src="assets/desc2/tape-b.webp?v=20261212hp" data-src-m="assets/desc2/tape-b-m.webp?v=20261212hp" width="1440" height="192" alt="" decoding="async"></div>
+    <div class="it img " id="nmost" data-l="m" data-k="0.06" style="--x:24.48;--y:18.23;--w:46.88;--r:-2.2deg;--ar:0.34;--z:6;--d:0;--xm:51.28;--ym:44.1;--wm:90.26;--rm:-2.5deg"><img class="bk" data-src="assets/desc2/mb-nmost.webp?v=20261212hp" width="1164" height="471" alt="" decoding="async" style="left:-5.11cqw;top:-5.11cqw;width:110.23cqw"><img data-src="assets/desc2/n-most.webp?v=20261212hp" data-src-m="assets/desc2/n-most-m.webp?v=20261212hp" width="1300" height="445" alt="" decoding="async"><img class="mt" data-src="assets/desc2/mtape-m.webp?v=20261212hp" width="291" height="116" alt="" style="left:72%;top:-3%;width:15cqw;rotate:18deg" decoding="async"></div>
+    <div class="it img " id="nship" data-l="m" data-k="0.04" style="--x:72.14;--y:15.62;--w:21.35;--r:-3.2deg;--ar:0.75;--z:7;--d:2;--xm:64.62;--ym:155.38;--wm:57.95;--rm:-5deg"><img class="bk" data-src="assets/desc2/mb-nship.webp?v=20261212hp" width="786" height="621" alt="" decoding="async" style="left:-7.96cqw;top:-7.96cqw;width:115.93cqw"><img data-src="assets/desc2/n-ship.webp?v=20261212hp" data-src-m="assets/desc2/n-ship-m.webp?v=20261212hp" width="575" height="434" alt="" decoding="async"><img class="clip1" data-src="assets/desc2/binder.webp?v=20261212hp" width="150" height="160" alt="" style="left:3%;top:-9%;width:15cqw;rotate:-8deg" decoding="async"><i class="cring" style="left:70%;top:62%;width:24cqw;opacity:0.35"></i></div>
+    <div class="it img  nm" id="rc1" data-l="m" style="--x:92.45;--y:25;--w:9.69;--r:2.6deg;--ar:3.54;--z:8;--d:3"><img data-src="assets/desc2/f-rcpt1.webp?v=20261212hp" width="250" height="885" alt="" decoding="async"><span class="t rc-h" style="left:50%;top:5.5%;font-size:14cqw;rotate:0deg;translate:-50% 0">BEAN THERE</span><span class="t rc-s" style="left:50%;top:9.2%;font-size:8.4cqw;rotate:0deg;translate:-50% 0">coffee &amp; regret</span><span class="t rc" style="left:12%;top:15.0%;font-size:7.6cqw;rotate:0deg;">espresso</span><span class="t rc rr" style="left:88%;top:15.0%;font-size:7.6cqw;rotate:0deg;translate:-100% 0">3.00</span><span class="t rc" style="left:12%;top:19.9%;font-size:7.6cqw;rotate:0deg;">doppio</span><span class="t rc rr" style="left:88%;top:19.9%;font-size:7.6cqw;rotate:0deg;translate:-100% 0">4.00</span><span class="t rc" style="left:12%;top:24.8%;font-size:7.6cqw;rotate:0deg;">americano</span><span class="t rc rr" style="left:88%;top:24.8%;font-size:7.6cqw;rotate:0deg;translate:-100% 0">3.50</span><span class="t rc" style="left:12%;top:29.700000000000003%;font-size:7.6cqw;rotate:0deg;">extra shot</span><span class="t rc rr" style="left:88%;top:29.700000000000003%;font-size:7.6cqw;rotate:0deg;translate:-100% 0">1.00</span><span class="t rc" style="left:12%;top:34.6%;font-size:7.6cqw;rotate:0deg;">latte</span><span class="t rc rr" style="left:88%;top:34.6%;font-size:7.6cqw;rotate:0deg;translate:-100% 0">4.50</span><span class="t rc" style="left:12%;top:39.5%;font-size:7.6cqw;rotate:0deg;">refill</span><span class="t rc rr" style="left:88%;top:39.5%;font-size:7.6cqw;rotate:0deg;translate:-100% 0">0.00</span><span class="t rc" style="left:12%;top:44.400000000000006%;font-size:7.6cqw;rotate:0deg;">emerg. shot</span><span class="t rc rr" style="left:88%;top:44.400000000000006%;font-size:7.6cqw;rotate:0deg;translate:-100% 0">5.50</span><span class="rline" style="top:51.5%"></span><span class="t rc b" style="left:12%;top:54%;font-size:11cqw;rotate:0deg;">TOTAL</span><span class="t rc b rr" style="left:88%;top:54%;font-size:11cqw;rotate:0deg;translate:-100% 0">a lot</span><span class="t rc-s" style="left:50%;top:60.5%;font-size:8.4cqw;rotate:0deg;translate:-50% 0">03:12 am</span><span class="t rc-s" style="left:62%;top:64.2%;font-size:7cqw;rotate:0deg;translate:-50% 0;white-space:nowrap">see you tomorrow</span><span class="bars" style="top:69%"></span><span class="t rc-s" style="left:50%;top:80.5%;font-size:7.5cqw;rotate:0deg;translate:-50% 0">0420 0420 0420</span></div>
+    <div class="it img " id="arrest" data-l="m" data-k="0.02" style="--x:49.17;--y:29.43;--w:40.62;--r:0.8deg;--ar:0.61;--z:9;--d:1;--xm:45.64;--ym:84.62;--wm:86.15;--rm:2.4deg"><img class="bk" data-src="assets/desc2/mb-arrest.webp?v=20261212hp" width="1116" height="723" alt="" decoding="async" style="left:-5.36cqw;top:-5.36cqw;width:110.71cqw"><img data-src="assets/desc2/f-arrest.webp?v=20261212hp" data-src-m="assets/desc2/f-arrest-m.webp?v=20261212hp" width="960" height="583" alt="" decoding="async"><img class="mt" data-src="assets/desc2/mtape-s.webp?v=20261212hp" width="160" height="112" alt="" style="left:96%;top:12%;width:14cqw;rotate:62deg" decoding="async"><span class="t fld ty" style="left:24.5%;top:39.8%;font-size:2.9cqw;rotate:0deg">0420</span><span class="t fld ty" style="left:67%;top:39.8%;font-size:2.7cqw;rotate:0deg">FRI 23:47</span><span class="t fld ty" style="left:24.5%;top:51.8%;font-size:2.7cqw;rotate:0deg">HASHEMI, A.</span><span class="t fld ty" style="left:67%;top:51.8%;font-size:2.35cqw;rotate:0deg">CYBERCRIME, 3RD FL.</span><span class="t fld ty big" style="left:25%;top:63.4%;font-size:3.3cqw;rotate:0deg">shipping without tests</span><svg class="ul" style="left:24.5%;top:64.3%;width:56%;height:2.2cqw" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 7 C 20 2, 45 10, 70 4 S 94 6, 99 3 M6 10 C 40 6, 70 11, 92 8" style="stroke:#b3202a;stroke-width:1.4"/></svg><span class="t fld ty" style="left:30.5%;top:75.4%;font-size:2.5cqw;rotate:0deg">vibe engineer</span><span class="t ty hx dm" style="left:34.5%;top:27.2%;font-size:1.55cqw;rotate:0deg;">ref. 0xC0FFEE &middot; officer 0xBADC0DE</span><span class="t ty cap mfs" style="left:6.5%;top:79%;font-size:1.7cqw;rotate:0deg;">ALSO CHARGED:</span><span class="t ty mfs" style="left:6.5%;top:82.6%;font-size:2.1cqw;rotate:0deg;">+ <span class='dm'>git push --force on a friday</span><span class='mo'>force-push on a friday</span></span><span class="t ty mfs" style="left:6.5%;top:86.3%;font-size:2.1cqw;rotate:0deg;">+ <span class='dm'>typing sudo without fear</span><span class='mo'>sudo without fear</span></span><span class="t ty mfs" style="left:6.5%;top:90%;font-size:2.1cqw;rotate:0deg;">+ <span class='dm'>TODO left in prod since 2023</span><span class='mo'>TODO in prod, 2023</span></span><span class="dstamp" style="left:77%;top:81%;font-size:6cqw;rotate:-11deg">ARRESTED</span><img class="clip1" data-src="assets/desc2/clip-1.webp?v=20261212hp" width="150" height="125" alt="" style="left:5%;top:-5.5%;width:12cqw;rotate:-18deg" decoding="async"></div>
+    <div class="it img " id="vr" data-l="m" data-k="-0.1" style="--x:17.45;--y:34.11;--w:20.83;--r:-4deg;--ar:0.68;--z:10;--d:2;--xm:74.87;--ym:122.56;--wm:47.69;--rm:7deg"><img class="bk" data-src="assets/desc2/mb-vr.webp?v=20261212hp" width="666" height="486" alt="" decoding="async" style="left:-9.68cqw;top:-9.68cqw;width:119.35cqw"><img data-src="assets/desc2/p-vr.webp?v=20261212hp" data-src-m="assets/desc2/p-vr-m.webp?v=20261212hp" width="760" height="514" alt="" decoding="async"><span class="t hand" style="left:50%;top:93%;font-size:6cqw;rotate:-2.5deg;translate:-50% -50%;background:#e6d6b4;color:#2a2018;padding:.15em .7em;white-space:nowrap;box-shadow:0 1px 3px #0008">exhibit V &mdash; &ldquo;research&rdquo;</span><img class="clip1" data-src="assets/desc2/clip-1.webp?v=20261212hp" width="150" height="125" alt="" style="left:80%;top:-3%;width:14cqw;rotate:30deg" decoding="async"></div>
+    <div class="it img " id="usb" data-l="m" data-k="-0.07" style="--x:82.4;--y:33.33;--w:15.62;--r:3.5deg;--ar:0.98;--z:10;--d:3;--xm:21.54;--ym:129.49;--wm:40.51;--rm:-7deg"><img class="bk" data-src="assets/desc2/mb-usb.webp?v=20261212hp" width="582" height="576" alt="" decoding="async" style="left:-11.39cqw;top:-11.39cqw;width:122.78cqw"><img data-src="assets/desc2/bag-usb.webp?v=20261212hp" width="462" height="454" alt="" decoding="async"><span class="bag-l" style="left:19%;top:15.4%;width:66%;height:25%"><b>EVIDENCE</b><i>C-2 &middot; QWEN 4B</i><u><span class="dm">runs locally. offline. smug.</span><span class="mo">offline. smug.</span></u></span><span class="wrapq" style="left:47%;top:64%"><img class="qw" data-src="assets/desc2/qwen.webp?v=20261212hp" width="192" height="192" alt="" decoding="async"></span><span class="dstamp" style="left:45%;top:79%;font-size:5.2cqw;rotate:4deg;color:#e2493c;border-color:#e2493c;outline-color:#e2493c;mix-blend-mode:normal;opacity:.92">LOCAL ONLY</span></div>
+    <div class="it img  nm" id="oat" data-l="m" style="--x:5.1;--y:27.08;--w:11.2;--r:4.5deg;--ar:1.46;--z:6;--d:4"><img data-src="assets/desc2/n-oat.webp?v=20261212hp" width="303" height="443" alt="" decoding="async"></div>
+    <div class="it img " id="bkeys" data-l="m" data-k="-0.08" style="--x:8.85;--y:52.08;--w:15.1;--r:-4deg;--ar:1.05;--z:9;--d:1;--xm:77.44;--ym:197.95;--wm:44.1;--rm:-8deg"><img class="bk" data-src="assets/desc2/mb-bkeys.webp?v=20261212hp" width="624" height="654" alt="" decoding="async" style="left:-10.47cqw;top:-10.47cqw;width:120.93cqw"><img data-src="assets/desc2/bag-keys.webp?v=20261212hp" width="436" height="459" alt="" decoding="async"><span class="bag-l" style="left:16.5%;top:15.5%;width:66%;height:26%"><b>EVIDENCE</b><i><span class="dm">C-1 &middot; CTRL+C / CTRL+V</span><span class="mo">C-1 &middot; CTRL C/V</span></i><u><span class="dm">keycaps. worn smooth.</span><span class="mo">worn smooth.</span></u></span><span class="dstamp" style="left:50%;top:84%;font-size:5.6cqw;rotate:-6deg;color:#e2493c;border-color:#e2493c;outline-color:#e2493c;mix-blend-mode:normal;opacity:.92">SEALED</span></div>
+    <div class="it img  nm" id="tux" data-l="m" style="--x:23.44;--y:48.44;--w:9.27;--r:5deg;--ar:1.11;--z:8;--d:2"><img data-src="assets/desc2/n-tux.webp?v=20261212hp" width="360" height="401" alt="" decoding="async"></div>
+    <div class="it img  nm" id="nix" data-l="m" style="--x:23.7;--y:59.38;--w:9.27;--r:-4deg;--ar:1.03;--z:8;--d:3"><img data-src="assets/desc2/n-nix.webp?v=20261212hp" width="380" height="391" alt="" decoding="async"></div>
+    <div class="it img " id="esp" data-l="m" data-k="-0.09" style="--x:91.04;--y:52.08;--w:13.65;--r:5deg;--ar:1.08;--z:9;--d:3;--xm:22.05;--ym:222.56;--wm:43.08;--rm:6deg"><img class="bk" data-src="assets/desc2/mb-esp.webp?v=20261212hp" width="612" height="651" alt="" decoding="async" style="left:-10.71cqw;top:-10.71cqw;width:121.43cqw"><img data-src="assets/desc2/bag-esp.webp?v=20261212hp" width="439" height="472" alt="" decoding="async"><span class="bag-l" style="left:16%;top:14%;width:68%;height:23%"><b>EVIDENCE</b><i>C-3 &middot; ESP32</i><u><span class="dm">blinks. eventually.</span><span class="mo">blinks. soon.</span></u></span></div>
+    <div class="it img " id="n600" data-l="m" data-k="0" style="--x:76.15;--y:58.07;--w:19.38;--r:2.4deg;--ar:0.79;--z:7;--d:2;--xm:28.72;--ym:175.38;--wm:51.28;--rm:4.5deg"><img class="bk" data-src="assets/desc2/mb-n600.webp?v=20261212hp" width="708" height="582" alt="" decoding="async" style="left:-9.00cqw;top:-9.00cqw;width:118.00cqw"><img data-src="assets/desc2/n-600.webp?v=20261212hp" data-src-m="assets/desc2/n-600-m.webp?v=20261212hp" width="574" height="451" alt="" decoding="async"><span class="dstamp" style="left:80%;top:93%;font-size:5.5cqw;rotate:-9deg">EXHIBIT B</span></div>
+    <div class="it raw pp nbk" id="nbook" data-l="m" data-k="0.03" style="--x:67.19;--y:65.73;--w:22.92;--r:-2.2deg;--ar:0.4;--z:6;--d:3;--xm:54.87;--ym:250.77;--wm:87.18;--rm:-2.4deg"><img class="bk" data-src="assets/desc2/mb-nbook.webp?v=20261212hp" width="1128" height="516" alt="" decoding="async" style="left:-5.29cqw;top:-5.29cqw;width:110.59cqw"><div class="ib" style=""><img class="bgi" data-src="assets/desc2/f-notebook.webp?v=20261212hp" width="780" height="315" alt="" decoding="async"><span class="t pen" style="left:13%;top:8%;font-size:5.6cqw;rotate:0deg;">// app.ts</span><span class="t pen" style="left:13%;top:26%;font-size:6.3cqw;rotate:0deg;">function deliver() {</span><span class="t pen" style="left:19%;top:46%;font-size:6.3cqw;rotate:0deg;">return &quot;soon&quot;;</span><span class="t pen" style="left:13%;top:66%;font-size:6.3cqw;rotate:0deg;">}</span><svg class="ul ring" style="left:18.5%;top:40%;width:38%;height:28%" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M12 30 C 2 8, 40 2, 70 5 C 98 8, 98 40, 62 46 C 30 50, 2 42, 8 18 C 12 8, 30 4, 46 3" style="stroke:#b3202a"/></svg><span class="t pen red" style="left:61%;top:49%;font-size:5.6cqw;rotate:-2deg;">&larr; sprint 14</span><i class="cring" style="left:80%;top:55%;width:20cqw;opacity:0.32"></i><span class="dstamp" style="left:84%;top:18%;font-size:5.2cqw;rotate:8deg">NOTED</span></div></div>
+    <div class="it img  nm" id="rc2" data-l="m" style="--x:94.9;--y:70.05;--w:8.96;--r:4deg;--ar:2.03;--z:8;--d:4"><img data-src="assets/desc2/f-rcpt2.webp?v=20261212hp" width="207" height="421" alt="" decoding="async"><span class="t rc-h" style="left:50%;top:9%;font-size:14.5cqw;rotate:0deg;translate:-50% 0">TEST RUN</span><span class="t rc-s" style="left:50%;top:18%;font-size:9cqw;rotate:0deg;translate:-50% 0">--------------</span><span class="t rc" style="left:14%;top:26%;font-size:10cqw;rotate:0deg;">total</span><span class="t rc rr" style="left:86%;top:26%;font-size:10cqw;rotate:0deg;translate:-100% 0">0</span><span class="t rc" style="left:14%;top:35%;font-size:10cqw;rotate:0deg;">passed</span><span class="t rc rr" style="left:86%;top:35%;font-size:10cqw;rotate:0deg;translate:-100% 0">0</span><span class="t rc" style="left:14%;top:44%;font-size:10cqw;rotate:0deg;">failed</span><span class="t rc rr" style="left:86%;top:44%;font-size:10cqw;rotate:0deg;translate:-100% 0">0</span><span class="t rc-s" style="left:50%;top:52%;font-size:9cqw;rotate:0deg;translate:-50% 0">--------------</span><span class="t rc-h" style="left:50%;top:60%;font-size:17cqw;rotate:0deg;translate:-50% 0">100%</span><span class="t rc-h" style="left:50%;top:71%;font-size:12cqw;rotate:0deg;translate:-50% 0">PASSING</span><svg class="ul ring" style="left:10%;top:57%;width:80%;height:22%" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true"><path d="M12 30 C 2 8, 40 2, 70 5 C 98 8, 98 40, 62 46 C 30 50, 2 42, 8 18 C 12 8, 30 4, 46 3" style="stroke:#b3202a"/></svg></div>
+    <div class="it img  nm" id="poat" data-l="m" style="--x:43.75;--y:73.7;--w:13.02;--r:4deg;--ar:1.01;--z:7;--d:2"><img data-src="assets/desc2/p-oat.webp?v=20261212hp" width="400" height="404" alt="" decoding="async"><img class="mt" data-src="assets/desc2/mtape-s.webp?v=20261212hp" width="160" height="112" alt="" style="left:70%;top:0%;width:10cqw;rotate:20deg" decoding="async"><span class="t hand" style="left:48%;top:91%;font-size:7.5cqw;rotate:-1.5deg;translate:-50% 0">03:00 am. again.</span><img class="clip1" data-src="assets/desc2/clip-2.webp?v=20261212hp" width="150" height="149" alt="" style="left:74%;top:-4%;width:13cqw;rotate:25deg" decoding="async"></div>
+    <div class="it img  nm" id="ppeng" data-l="m" style="--x:56.77;--y:76.3;--w:11.98;--r:-5deg;--ar:0.99;--z:7;--d:3"><img data-src="assets/desc2/p-peng.webp?v=20261212hp" width="400" height="398" alt="" decoding="async"><span class="t hand" style="left:50%;top:91%;font-size:7.5cqw;rotate:0deg;translate:-50% 0">witness</span></div>
+    <div class="it img  nm" id="pesp" data-l="m" style="--x:10.94;--y:72.14;--w:13.02;--r:-4deg;--ar:1.02;--z:7;--d:2"><img data-src="assets/desc2/p-esp.webp?v=20261212hp" width="400" height="410" alt="" decoding="async"><img class="mt" data-src="assets/desc2/mtape-s.webp?v=20261212hp" width="160" height="112" alt="" style="left:30%;top:0%;width:12cqw;rotate:-10deg" decoding="async"><span class="t hand" style="left:48%;top:91%;font-size:7cqw;rotate:1deg;translate:-50% 0">hello world (blink)</span></div>
+    <div class="it img  nm" id="prain" data-l="m" style="--x:94.01;--y:83.07;--w:10.42;--r:6deg;--ar:1.02;--z:6;--d:5"><img data-src="assets/desc2/p-rain.webp?v=20261212hp" width="400" height="408" alt="" decoding="async"><span class="t hand" style="left:48%;top:91%;font-size:7.5cqw;rotate:0deg;translate:-50% 0">11:47 pm. friday.</span></div>
+    <div class="it img  nm" id="t1" data-l="m" style="--x:28.54;--y:61.35;--w:3.33;--r:-6deg;--ar:1.17;--z:9;--d:4"><img data-src="assets/desc2/tent-1.webp?v=20261212hp" width="190" height="223" alt="" decoding="async"></div>
+    <div class="it img  nm" id="t2" data-l="m" style="--x:65.73;--y:61.2;--w:3.12;--r:5deg;--ar:1.17;--z:9;--d:5"><img data-src="assets/desc2/tent-2.webp?v=20261212hp" width="190" height="223" alt="" decoding="async"></div>
+    <div class="it img  nm" id="t3" data-l="m" style="--x:69.27;--y:45.31;--w:2.92;--r:-4deg;--ar:1.16;--z:9;--d:5"><img data-src="assets/desc2/tent-3.webp?v=20261212hp" width="190" height="221" alt="" decoding="async"></div>
+    <div class="it raw pp scrap " id="sc3" data-l="m" data-k="-0.12" style="--x:76.82;--y:47.14;--w:11.2;--r:-2deg;--ar:0.62;--z:7;--d:4;--xm:49.74;--ym:230.77;--wm:26.67;--rm:-6deg"><img class="bk" data-src="assets/desc2/mb-sc3.webp?v=20261212hp" width="420" height="303" alt="" decoding="async" style="left:-17.31cqw;top:-17.31cqw;width:134.62cqw"><div class="ib" style="clip-path:polygon(1.5% 1.3%,12.3% 3.5%,23.1% 1.5%,33.8% -0.0%,44.6% 2.1%,55.4% -0.4%,66.2% -0.5%,76.9% 3.0%,87.7% 3.8%,99.2% 1.5%,95.9% 12.3%,98.7% 23.1%,97.0% 33.8%,96.2% 44.6%,98.2% 55.4%,98.6% 66.2%,98.5% 76.9%,98.3% 87.7%,98.5% 100.9%,87.7% 100.1%,76.9% 97.6%,66.2% 96.9%,55.4% 99.8%,44.6% 100.2%,33.8% 100.7%,23.1% 96.1%,12.3% 100.5%,3.8% 98.5%,-0.5% 87.7%,2.8% 76.9%,-0.5% 66.2%,3.7% 55.4%,-0.3% 44.6%,-1.6% 33.8%,2.9% 23.1%,1.8% 12.3%);"><span class="t hand big" style="left:50%;top:10%;font-size:17cqw;rotate:0deg;translate:-50% 0">hotfix.</span><span class="t hand big" style="left:50%;top:36%;font-size:17cqw;rotate:0deg;translate:-50% 0">friday.</span><span class="t hand big red" style="left:50%;top:62%;font-size:17cqw;rotate:0deg;translate:-50% 0">17:58.</span></div></div>
+    <div class="it raw pp scrap  nm" id="sc4" data-l="m" style="--x:39.58;--y:81.88;--w:15.62;--r:1.5deg;--ar:0.36;--z:6;--d:4"><div class="ib" style="clip-path:polygon(1.5% 2.1%,12.3% 2.9%,23.1% 2.7%,33.8% -0.8%,44.6% 3.6%,55.4% 4.6%,66.2% 1.4%,76.9% 1.7%,87.7% -0.8%,97.4% 1.5%,99.8% 12.3%,99.9% 23.1%,99.1% 33.8%,96.1% 44.6%,97.1% 55.4%,100.8% 66.2%,97.5% 76.9%,98.7% 87.7%,98.5% 97.1%,87.7% 99.4%,76.9% 100.4%,66.2% 97.8%,55.4% 95.8%,44.6% 97.5%,33.8% 96.1%,23.1% 97.7%,12.3% 100.0%,0.6% 98.5%,3.1% 87.7%,5.1% 76.9%,2.7% 66.2%,-0.8% 55.4%,0.9% 44.6%,-2.3% 33.8%,-0.0% 23.1%,0.0% 12.3%);"><span class="t ty" style="left:5%;top:22%;font-size:5.3cqw;rotate:0deg;">QMK: caps lock is now escape.</span><span class="t ty red" style="left:6%;top:56%;font-size:6.8cqw;rotate:0deg;">no regrets.</span></div></div>
+    <div class="it raw pp scrap  nm" id="sc5" data-l="m" style="--x:81.35;--y:82.5;--w:10.68;--r:3deg;--ar:0.48;--z:6;--d:5"><div class="ib" style="clip-path:polygon(1.5% 1.3%,12.3% -0.2%,23.1% -0.9%,33.8% 4.6%,44.6% 1.8%,55.4% -0.7%,66.2% 2.5%,76.9% 2.6%,87.7% -0.5%,98.5% 1.5%,98.9% 12.3%,97.9% 23.1%,96.6% 33.8%,99.3% 44.6%,97.9% 55.4%,97.4% 66.2%,97.4% 76.9%,97.1% 87.7%,98.5% 101.4%,87.7% 97.9%,76.9% 96.2%,66.2% 101.6%,55.4% 99.0%,44.6% 98.9%,33.8% 96.2%,23.1% 96.5%,12.3% 94.8%,1.5% 98.5%,1.1% 87.7%,2.6% 76.9%,1.9% 66.2%,2.0% 55.4%,-0.6% 44.6%,2.0% 33.8%,0.4% 23.1%,3.9% 12.3%);"><span class="t ty b" style="left:8%;top:14%;font-size:11cqw;rotate:0deg;">C++:</span><span class="t ty" style="left:8%;top:38%;font-size:11cqw;rotate:0deg;">segfault</span><span class="t ty red" style="left:8%;top:62%;font-size:9.3cqw;rotate:0deg;">(core dumped)</span></div></div>
+    <div class="it raw pp scrap  nm" id="sc6" data-l="m" style="--x:11.98;--y:82.4;--w:15.62;--r:-1.5deg;--ar:0.34;--z:6;--d:5"><div class="ib" style="clip-path:polygon(1.5% 0.3%,12.3% 2.4%,23.1% -0.0%,33.8% -0.2%,44.6% 2.6%,55.4% 1.7%,66.2% 0.5%,76.9% 3.1%,87.7% -0.8%,96.8% 1.5%,100.0% 12.3%,100.1% 23.1%,100.7% 33.8%,97.3% 44.6%,98.4% 55.4%,98.8% 66.2%,97.8% 76.9%,97.1% 87.7%,98.5% 100.0%,87.7% 100.8%,76.9% 98.8%,66.2% 96.7%,55.4% 98.2%,44.6% 97.1%,33.8% 97.3%,23.1% 99.0%,12.3% 96.7%,0.2% 98.5%,0.0% 87.7%,-0.5% 76.9%,3.7% 66.2%,2.6% 55.4%,-0.7% 44.6%,3.0% 33.8%,2.2% 23.1%,1.1% 12.3%);"><span class="t ty" style="left:7%;top:18%;font-size:5.7cqw;rotate:0deg;">NixOS: it works on every</span><span class="t ty" style="left:7%;top:52%;font-size:5.7cqw;rotate:0deg;">machine except this one.</span></div></div>
+    <div class="d-chalk" aria-hidden="true"><img class="ci  nm" data-src="assets/desc2/ch-git1.webp?v=20261212hp" width="760" height="260" alt="" decoding="async" style="--x:45.42;--y:54.69;--w:29.17;--r:-1deg;--o:0.92;--d:0"><span class="ct rs nm" style="--x:29.79;--y:51.25;--fs:1.98;--r:-3deg;--d:1">main</span><span class="ct  nm" style="--x:35.52;--y:48.75;--fs:1.72;--r:-1.5deg;--d:1">fix/it-works-on-my-machine</span><span class="ct  nm" style="--x:38.28;--y:60;--fs:1.61;--r:1deg;--d:2">hotfix/friday-17:58</span><span class="ct  nm" style="--x:51.3;--y:56.67;--fs:1.61;--r:-3deg;--d:3">refactor/someday</span><span class="ct rs nm" style="--x:57.29;--y:49.27;--fs:2.08;--r:-4deg;--d:4">prod?</span><img class="ci red nm" data-src="assets/desc2/ch-o2.webp?v=20261212hp" width="320" height="180" alt="" decoding="async" style="--x:61.46;--y:50.68;--w:8.85;--r:-5deg;--o:0.8;--d:4"><span class="ct  nm" style="--x:30.47;--y:62.4;--fs:1.61;--r:1deg;--d:5">git blame &rarr; me</span><img class="ci  nm" data-src="assets/desc2/ch-ar2.webp?v=20261212hp" width="250" height="150" alt="" decoding="async" style="--x:28.39;--y:64.32;--w:4.95;--r:-20deg;--o:0.85;--d:5"><span class="ct  nm" style="--x:17.19;--y:76.98;--fs:1.51;--r:-2deg;--d:1">if (works) { ship(); }</span><span class="ct  nm" style="--x:20.42;--y:80.52;--fs:1.51;--r:1.5deg;--d:2">else { blame(dns); }</span><img class="ci  nm" data-src="assets/desc2/ch-ar3.webp?v=20261212hp" width="270" height="150" alt="" decoding="async" style="--x:17.45;--y:79.27;--w:5.21;--r:70deg;--o:0.85;--d:2"><img class="ci  nm" data-src="assets/desc2/ch-bug.webp?v=20261212hp" width="250" height="250" alt="" decoding="async" style="--x:33.33;--y:66.41;--w:5.99;--r:8deg;--o:0.8;--d:3"><span class="ct rs nm" style="--x:36.72;--y:65;--fs:1.61;--r:-3deg;--d:3">bugs fixed:</span><span class="ct  nm" style="--x:38.8;--y:67.29;--fs:1.51;--r:-3deg;--d:4">(allegedly)</span><img class="ci  nm" data-src="assets/desc2/ch-cup.webp?v=20261212hp" width="230" height="250" alt="" decoding="async" style="--x:52.6;--y:65.36;--w:6.77;--r:0deg;--o:0.7;--d:4"><img class="ci  nm" data-src="assets/desc2/ch-skull.webp?v=20261212hp" width="180" height="250" alt="" decoding="async" style="--x:5.47;--y:63.28;--w:4.95;--r:-8deg;--o:0.6;--d:6"><span class="ct rs" style="--x:48.18;--y:81.88;--fs:1.82;--r:-1.5deg;--d:2;--xm:6.15;--ym:270.26;--fm:5.38">ladies and gentlemen,</span><span class="ct rs" style="--x:52.08;--y:84.69;--fs:2.4;--r:-2deg;--d:3;--xm:17.95;--ym:277.95;--fm:6.67">we got him.</span></div>
+    <svg class="str str-d" viewBox="0 0 1920 1728" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="sd" maskUnits="userSpaceOnUse" x="-100" y="-100" width="2120" height="1928"><g fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"><path d="M-40.0 640.0 Q51.3 669.9 142.5 654.9" pathLength="1" class="sm-p" data-y0="0.370" data-y1="0.379"/><path d="M503.3 768.0 Q334.5 848.8 165.7 854.9 Q311.5 883.2 457.3 847.0 Q455.3 981.5 453.3 1064.8 Q327.5 1199.8 201.6 1264.9 Q265.8 1447.4 330.0 1560.0" pathLength="1" class="sm-p" data-y0="0.444" data-y1="0.903"/><path d="M915.9 342.0 Q1146.7 303.5 1377.4 164.0 Q1585.1 210.9 1792.8 171.0" pathLength="1" class="sm-p" data-y0="0.095" data-y1="0.198"/><path d="M576.5 626.2 Q551.5 644.6 526.5 641.6" pathLength="1" class="sm-p" data-y0="0.362" data-y1="0.371"/><path d="M1314.1 598.6 Q1376.6 624.9 1439.2 616.5" pathLength="1" class="sm-p" data-y0="0.346" data-y1="0.357"/><path d="M1603.6 778.7 Q1681.6 844.8 1759.7 866.7 Q1796.6 1058.9 1833.5 1181.0" pathLength="1" class="sm-p" data-y0="0.451" data-y1="0.683"/><path d="M1333.6 980.9 Q1218.0 1120.1 1102.3 1191.0 Q972.8 1274.8 843.3 1296.3 Q957.4 1354.7 1071.5 1358.7 Q1185.7 1566.6 1300.0 1690.0" pathLength="1" class="sm-p" data-y0="0.568" data-y1="0.978"/><path d="M1333.6 980.9 Q1546.6 969.5 1759.7 866.7" pathLength="1" class="sm-p" data-y0="0.502" data-y1="0.568"/></g></mask></defs><g mask="url(#sd)"><g class="sg"><path d="M-40.0 640.0 Q51.3 669.9 142.5 654.9" class="ds"/><path d="M-40.0 640.0 Q51.3 669.9 142.5 654.9" class="sh"/><path d="M-40.0 640.0 Q51.3 669.9 142.5 654.9" class="co"/><path d="M-40.0 640.0 Q51.3 669.9 142.5 654.9" class="tw"/><path d="M-40.0 640.0 Q51.3 669.9 142.5 654.9" class="hl"/></g><g class="sg"><path d="M503.3 768.0 Q334.5 848.8 165.7 854.9 Q311.5 883.2 457.3 847.0 Q455.3 981.5 453.3 1064.8 Q327.5 1199.8 201.6 1264.9 Q265.8 1447.4 330.0 1560.0" class="ds"/><path d="M503.3 768.0 Q334.5 848.8 165.7 854.9 Q311.5 883.2 457.3 847.0 Q455.3 981.5 453.3 1064.8 Q327.5 1199.8 201.6 1264.9 Q265.8 1447.4 330.0 1560.0" class="sh"/><path d="M503.3 768.0 Q334.5 848.8 165.7 854.9 Q311.5 883.2 457.3 847.0 Q455.3 981.5 453.3 1064.8 Q327.5 1199.8 201.6 1264.9 Q265.8 1447.4 330.0 1560.0" class="co"/><path d="M503.3 768.0 Q334.5 848.8 165.7 854.9 Q311.5 883.2 457.3 847.0 Q455.3 981.5 453.3 1064.8 Q327.5 1199.8 201.6 1264.9 Q265.8 1447.4 330.0 1560.0" class="tw"/><path d="M503.3 768.0 Q334.5 848.8 165.7 854.9 Q311.5 883.2 457.3 847.0 Q455.3 981.5 453.3 1064.8 Q327.5 1199.8 201.6 1264.9 Q265.8 1447.4 330.0 1560.0" class="hl"/></g><g class="sg"><path d="M915.9 342.0 Q1146.7 303.5 1377.4 164.0 Q1585.1 210.9 1792.8 171.0" class="ds"/><path d="M915.9 342.0 Q1146.7 303.5 1377.4 164.0 Q1585.1 210.9 1792.8 171.0" class="sh"/><path d="M915.9 342.0 Q1146.7 303.5 1377.4 164.0 Q1585.1 210.9 1792.8 171.0" class="co"/><path d="M915.9 342.0 Q1146.7 303.5 1377.4 164.0 Q1585.1 210.9 1792.8 171.0" class="tw"/><path d="M915.9 342.0 Q1146.7 303.5 1377.4 164.0 Q1585.1 210.9 1792.8 171.0" class="hl"/></g><g class="sg"><path d="M576.5 626.2 Q551.5 644.6 526.5 641.6" class="ds"/><path d="M576.5 626.2 Q551.5 644.6 526.5 641.6" class="sh"/><path d="M576.5 626.2 Q551.5 644.6 526.5 641.6" class="co"/><path d="M576.5 626.2 Q551.5 644.6 526.5 641.6" class="tw"/><path d="M576.5 626.2 Q551.5 644.6 526.5 641.6" class="hl"/></g><g class="sg"><path d="M1314.1 598.6 Q1376.6 624.9 1439.2 616.5" class="ds"/><path d="M1314.1 598.6 Q1376.6 624.9 1439.2 616.5" class="sh"/><path d="M1314.1 598.6 Q1376.6 624.9 1439.2 616.5" class="co"/><path d="M1314.1 598.6 Q1376.6 624.9 1439.2 616.5" class="tw"/><path d="M1314.1 598.6 Q1376.6 624.9 1439.2 616.5" class="hl"/></g><g class="sg"><path d="M1603.6 778.7 Q1681.6 844.8 1759.7 866.7 Q1796.6 1058.9 1833.5 1181.0" class="ds"/><path d="M1603.6 778.7 Q1681.6 844.8 1759.7 866.7 Q1796.6 1058.9 1833.5 1181.0" class="sh"/><path d="M1603.6 778.7 Q1681.6 844.8 1759.7 866.7 Q1796.6 1058.9 1833.5 1181.0" class="co"/><path d="M1603.6 778.7 Q1681.6 844.8 1759.7 866.7 Q1796.6 1058.9 1833.5 1181.0" class="tw"/><path d="M1603.6 778.7 Q1681.6 844.8 1759.7 866.7 Q1796.6 1058.9 1833.5 1181.0" class="hl"/></g><g class="sg"><path d="M1333.6 980.9 Q1218.0 1120.1 1102.3 1191.0 Q972.8 1274.8 843.3 1296.3 Q957.4 1354.7 1071.5 1358.7 Q1185.7 1566.6 1300.0 1690.0" class="ds"/><path d="M1333.6 980.9 Q1218.0 1120.1 1102.3 1191.0 Q972.8 1274.8 843.3 1296.3 Q957.4 1354.7 1071.5 1358.7 Q1185.7 1566.6 1300.0 1690.0" class="sh"/><path d="M1333.6 980.9 Q1218.0 1120.1 1102.3 1191.0 Q972.8 1274.8 843.3 1296.3 Q957.4 1354.7 1071.5 1358.7 Q1185.7 1566.6 1300.0 1690.0" class="co"/><path d="M1333.6 980.9 Q1218.0 1120.1 1102.3 1191.0 Q972.8 1274.8 843.3 1296.3 Q957.4 1354.7 1071.5 1358.7 Q1185.7 1566.6 1300.0 1690.0" class="tw"/><path d="M1333.6 980.9 Q1218.0 1120.1 1102.3 1191.0 Q972.8 1274.8 843.3 1296.3 Q957.4 1354.7 1071.5 1358.7 Q1185.7 1566.6 1300.0 1690.0" class="hl"/></g><g class="sg"><path d="M1333.6 980.9 Q1546.6 969.5 1759.7 866.7" class="ds"/><path d="M1333.6 980.9 Q1546.6 969.5 1759.7 866.7" class="sh"/><path d="M1333.6 980.9 Q1546.6 969.5 1759.7 866.7" class="co"/><path d="M1333.6 980.9 Q1546.6 969.5 1759.7 866.7" class="tw"/><path d="M1333.6 980.9 Q1546.6 969.5 1759.7 866.7" class="hl"/></g></g></svg><svg class="str str-m" viewBox="0 0 390 1150" preserveAspectRatio="none" aria-hidden="true"><g><g class="sg" data-c="arrest:1,vr:0"><defs><path id="mc0" class="cd" d="M201.1 419.8 Q257.6 437.8 314.0 421.1"/></defs><use href="#mc0" class="ds"/><use href="#mc0" class="sh"/><use href="#mc0" class="co"/><use href="#mc0" class="tw"/><use href="#mc0" class="hl"/></g><g class="sg" data-c="arrest:1,usb:0"><defs><path id="mc1" class="cd" d="M201.1 419.8 Q138.1 444.5 75.0 431.8"/></defs><use href="#mc1" class="ds"/><use href="#mc1" class="sh"/><use href="#mc1" class="co"/><use href="#mc1" class="tw"/><use href="#mc1" class="hl"/></g><g class="sg" data-c="vr:1000,nship:0"><defs><path id="mc2" class="cd" d="M199.4 514.8 Q222.4 533.9 245.5 531.2"/></defs><use href="#mc2" class="ds"/><use href="#mc2" class="sh"/><use href="#mc2" class="co"/><use href="#mc2" class="tw"/><use href="#mc2" class="hl"/></g><g class="sg" data-c="usb:1000,n600:0"><defs><path id="mc3" class="cd" d="M108.6 575.5 Q77.1 605.6 45.6 609.4"/></defs><use href="#mc3" class="ds"/><use href="#mc3" class="sh"/><use href="#mc3" class="co"/><use href="#mc3" class="tw"/><use href="#mc3" class="hl"/></g><g class="sg" data-c="nship:1000,bkeys:0"><defs><path id="mc4" class="cd" d="M326.4 678.3 Q309.9 691.7 293.4 686.3"/></defs><use href="#mc4" class="ds"/><use href="#mc4" class="sh"/><use href="#mc4" class="co"/><use href="#mc4" class="tw"/><use href="#mc4" class="hl"/></g><g class="sg" data-c="n600:1000,esp:0"><defs><path id="mc5" class="cd" d="M116.3 756.8 Q105.6 779.1 95.0 782.7"/></defs><use href="#mc5" class="ds"/><use href="#mc5" class="sh"/><use href="#mc5" class="co"/><use href="#mc5" class="tw"/><use href="#mc5" class="hl"/></g><g class="sg" data-c="bkeys:1000,nbook:1000"><defs><path id="mc6" class="cd" d="M296.8 858.7 Q313.6 897.2 330.3 911.3"/></defs><use href="#mc6" class="ds"/><use href="#mc6" class="sh"/><use href="#mc6" class="co"/><use href="#mc6" class="tw"/><use href="#mc6" class="hl"/></g><g class="sg" data-c="esp:1000,nbook:0"><defs><path id="mc7" class="cd" d="M93.8 954.2 Q81.3 948.9 68.8 923.6"/></defs><use href="#mc7" class="ds"/><use href="#mc7" class="sh"/><use href="#mc7" class="co"/><use href="#mc7" class="tw"/><use href="#mc7" class="hl"/></g></g></svg>
+    <div class="d-pins" aria-hidden="true"><img class="pin pd" data-for="nship" data-pid="nship:0" data-x="1377.4" data-y="164.0" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:71.74;--py:8.54;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="nship" data-pid="nship:0" data-x="245.5" data-y="531.2" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:62.94;--py:136.21;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="nship" data-pid="nship:1000" data-x="326.4" data-y="678.3" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:83.69;--py:173.91;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="rc1" data-pid="rc1:0" data-x="1792.8" data-y="171.0" data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:93.37;--py:8.91;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="arrest" data-pid="arrest:0" data-x="915.9" data-y="342.0" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:47.7;--py:17.81;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="arrest" data-pid="arrest:1" data-x="1003.5" data-y="771.9" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:52.27;--py:40.2;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="arrest" data-pid="arrest:2000" data-x="576.5" data-y="626.2" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:30.03;--py:32.61;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="arrest" data-pid="arrest:2001" data-x="1314.1" data-y="598.6" data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:68.44;--py:31.18;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="arrest" data-pid="arrest:0" data-x="168.6" data-y="233.6" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:43.23;--py:59.9;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="arrest" data-pid="arrest:1" data-x="201.1" data-y="419.8" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:51.57;--py:107.64;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="vr" data-pid="vr:0" data-x="358.1" data-y="525.9" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:18.65;--py:27.39;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="vr" data-pid="vr:2000" data-x="142.5" data-y="654.9" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:7.42;--py:34.11;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="vr" data-pid="vr:2001" data-x="526.5" data-y="641.6" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:27.42;--py:33.42;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="vr" data-pid="vr:2002" data-x="503.3" data-y="768.0" data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:26.21;--py:40;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="vr" data-pid="vr:0" data-x="314.0" data-y="421.1" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:80.51;--py:107.98;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="vr" data-pid="vr:1000" data-x="199.4" data-y="514.8" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:51.13;--py:132;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="usb" data-pid="usb:0" data-x="1590.5" data-y="500.2" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:82.84;--py:26.05;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="usb" data-pid="usb:2000" data-x="1439.2" data-y="616.5" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:74.96;--py:32.11;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="usb" data-pid="usb:2001" data-x="1603.6" data-y="778.7" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:83.52;--py:40.56;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="usb" data-pid="usb:0" data-x="75.0" data-y="431.8" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:19.23;--py:110.72;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="usb" data-pid="usb:1000" data-x="108.6" data-y="575.5" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:27.84;--py:147.57;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="oat" data-pid="oat:0" data-x="109.1" data-y="379.0" data-src="assets/desc2/pin-w.webp?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:5.68;--py:19.74;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="bkeys" data-pid="bkeys:0" data-x="165.7" data-y="854.9" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:8.63;--py:44.53;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="bkeys" data-pid="bkeys:0" data-x="293.4" data-y="686.3" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:75.24;--py:175.99;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="bkeys" data-pid="bkeys:1000" data-x="296.8" data-y="858.7" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:76.11;--py:220.17;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="tux" data-pid="tux:0" data-x="457.3" data-y="847.0" data-src="assets/desc2/pin-k.webp?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:23.82;--py:44.12;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="nix" data-pid="nix:0" data-x="453.3" data-y="1064.8" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:23.61;--py:55.46;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="esp" data-pid="esp:0" data-x="1759.7" data-y="866.7" data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:91.65;--py:45.14;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="esp" data-pid="esp:0" data-x="95.0" data-y="782.7" data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:24.35;--py:200.68;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="esp" data-pid="esp:1000" data-x="93.8" data-y="954.2" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:24.06;--py:244.66;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="n600" data-pid="n600:0" data-x="1333.6" data-y="980.9" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:69.46;--py:51.09;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="n600" data-pid="n600:0" data-x="45.6" data-y="609.4" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:11.7;--py:156.26;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="n600" data-pid="n600:1000" data-x="116.3" data-y="756.8" data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:29.82;--py:194.06;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="nbook" data-pid="nbook:0" data-x="1102.3" data-y="1191.0" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:57.41;--py:62.03;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="nbook" data-pid="nbook:0" data-x="68.8" data-y="923.6" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:17.64;--py:236.82;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pm" data-for="nbook" data-pid="nbook:1000" data-x="330.3" data-y="911.3" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:84.69;--py:233.66;--pw:9.74;--hx:44%;--hy:43%"><img class="pin pd" data-for="rc2" data-pid="rc2:0" data-x="1833.5" data-y="1181.0" data-src="assets/desc2/pin-s3.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:95.49;--py:61.51;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="poat" data-pid="poat:0" data-x="843.3" data-y="1296.3" data-src="assets/desc2/pin-s1.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:43.92;--py:67.51;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="ppeng" data-pid="ppeng:0" data-x="1071.5" data-y="1358.7" data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:55.81;--py:70.76;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="pesp" data-pid="pesp:0" data-x="201.6" data-y="1264.9" data-src="assets/desc2/pin-s2.svg?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:10.5;--py:65.88;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pd" data-for="sc3" data-pid="sc3:0" data-x="1473.0" data-y="846.4" data-src="assets/desc2/pin-w.webp?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:76.72;--py:44.08;--pw:3.23;--hx:44%;--hy:43%"><img class="pin pm" data-for="sc3" data-pid="sc3:0" data-x="191.0" data-y="871.8" data-src="assets/desc2/pin-w.webp?v=20261212hp" width="200" height="200" alt="" decoding="async" style="--px:48.98;--py:223.53;--pw:9.74;--hx:44%;--hy:43%"></div>
+  </div>
+  <div class="d-seam" aria-hidden="true"><i class="d-rim"></i>
+    <div class="it img dtp" id="tapeA" data-l="m" style="--x:50;--y:-0.52;--w:91.67;--r:-2.2deg;--ar:0.13;--z:30;--d:0;--xm:50;--ym:2.56;--wm:138.46;--rm:-3deg"><img data-src="assets/desc2/tape-a.webp?v=20261212hp" width="1440" height="188" alt="" decoding="async"></div>
+    <div class="it img dtp" id="tapeC" data-l="m" style="--x:90.89;--y:4.95;--w:18.75;--r:-12deg;--ar:0.37;--z:31;--d:3;--xm:87.18;--ym:13.33;--wm:38.46;--rm:-12deg"><img data-src="assets/desc2/tape-c.webp?v=20261212hp" data-src-m="assets/desc2/tape-c-m.webp?v=20261212hp" width="679" height="251" alt="" decoding="async"></div>
+  </div>
+  <div class="d-near" aria-hidden="true"><span class="nr" style="--x:85.42;--y:1.04;--w:23.96;--r:192deg;--xm:76.92;--ym:10.26;--wm:41.03"><img data-src="assets/desc2/tape-d.webp?v=20261212hp" width="760" height="116" alt="" decoding="async"></span><span class="nr" style="--x:-4.95;--y:64.06;--w:10.42;--r:70deg;--xm:2.56;--ym:179.49;--wm:23.08"><img data-src="assets/desc2/mtape-l.webp?v=20261212hp" width="400" height="116" alt="" decoding="async"></span><span class="nr nm" style="--x:99.22;--y:37.5;--w:5.73;--r:10deg"><img data-src="assets/desc2/pin-s4.svg?v=20261212hp" width="200" height="200" alt="" decoding="async"></span><span class="nr" style="--x:100.26;--y:77.08;--w:19.79;--r:100deg;--xm:64.1;--ym:294.87;--wm:38.46"><img data-src="assets/desc2/tape-c.webp?v=20261212hp" data-src-m="assets/desc2/tape-c-m.webp?v=20261212hp" width="679" height="251" alt="" decoding="async"></span></div>
+  <i class="d-bot" aria-hidden="true"></i><i class="d-vig" aria-hidden="true"></i>
+</section>
+<!--/DESC-->
+<div class="beam-sep" aria-hidden="true"><img src="assets/desc2/beam.webp?v=20261212hp" width="1179" height="177" alt="" decoding="async"></div>
+
+<!-- ==========================================================================
+     The Work — resume section.
+     A tall track holds a sticky, full-height "room". While the track scrolls, the room stays put and the text on the
+     paper moves 1:1 with the page scroll (js/work.js). The man's pose follows the text: put data-pose="pN" on any
+     element inside .flow and that pose takes over once the element reaches the reading line.
+     Poses live in assets/work/pose-*.webp; add one by adding an <img class="w-pose"> below.
+     The lamp flickers, the mug steams and dust drifts through the beam (all in js/work.js, all off for reduced motion).
+     ========================================================================== -->
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-track" id="workTrack">
+    <!-- landing spots for the nav (the hero links to #projects, #about and #contact; #projects lives at the start of The Haul and #contact is the last section, both below): where the paper has risen -->
+    <i class="w-anchor w-anchor-a" id="about" aria-hidden="true"></i>
+    <div class="work-pin" id="workPin">
+      <!-- the wall goes on to the right of the room (behind where the paper will lie): mirrored plaster, a painted wall + table (assets/room/wall-r), a few scraps and table props -->
+      <div class="w-back" aria-hidden="true">
+        <i class="wb-t wb-t2"></i><i class="wb-t wb-t3"></i>
+        <i class="wb-wall"></i>
+        <i class="wb-fx"></i>
+        <i class="wb-beam"></i>
+        <svg class="wb-string" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><path d="M11.2 25 C 24 40, 34 60, 44 74 C 58 70, 74 62, 86.7 54 C 62 28, 34 20, 11.2 25" fill="none" stroke="#a3262a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+        <span class="wb-pin wb-pin1"></span><span class="wb-pin wb-pin2"></span><span class="wb-pin wb-pin3"></span>
+        <b class="wb-note wb-sticky">// TODO:<br>sleep</b>
+        <b class="wb-note wb-scrap"><u class="wb-tape"></u>bus factor: 1<small>(it&rsquo;s me)</small></b>
+        <b class="wb-note wb-scrap wb-ssh"><u class="wb-tape"></u>ssh: connection<br>refused<small>(port 22, again)</small></b>
+        <b class="wb-chalk wb-dns">it&rsquo;s always DNS.</b>
+        <img class="wb-prop wb-folder" data-src="assets/room/rp-folder.webp?v=20261212hp" width="300" height="289" alt="" decoding="async">
+        <img class="wb-prop wb-papers" data-src="assets/room/rp-papers.webp?v=20261212hp" width="260" height="266" alt="" decoding="async">
+        <img class="wb-prop wb-phone" data-src="assets/room/rp-phone.webp?v=20261212hp" width="360" height="285" alt="" decoding="async">
+        <span class="wb-prop wb-recwrap"><img class="wb-rec" data-src="assets/room/rp-rec.webp?v=20261212hp" width="360" height="338" alt="" decoding="async"><i class="wb-led"></i></span>
+        <img class="wb-prop wb-donut" data-src="assets/room/rp-donut.webp?v=20261212hp" width="300" height="225" alt="" decoding="async">
+        <img class="wb-prop wb-lens" data-src="assets/room/rp-lens.webp?v=20261212hp" width="240" height="215" alt="" decoding="async">
+      </div>
+
+      <!-- on a wide screen the room is a column on the left: the wall goes on above the picture (wall-ext), up to the top of the screen, and the lamp hangs from a cord -->
+      <div class="w-room">
+      <h2 class="w-title" id="work-title"><span class="sr-only">The Work</span><img data-src="assets/work/title.webp?v=20261212hp" width="900" height="215" alt="" decoding="async"></h2>
+      <div class="w-ext" aria-hidden="true"></div>
+      <div class="w-stage" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/work/plate-m.webp?v=20261212hp">
+          <img class="w-plate" data-src="assets/work/plate-d.webp?v=20261212hp" width="1465" height="1074" alt="" decoding="async">
+        </picture>
+        <!-- the bare table where the mug stood: it fades in while he is drinking from it -->
+        <picture>
+          <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/work/tea-patch-m.webp?v=20261212hp">
+          <img class="w-tpatch" data-src="assets/work/tea-patch-d.webp?v=20261212hp" alt="" decoding="async">
+        </picture>
+        <!-- the back wall: the door, the pinned papers joined by red string, the chalk notes and torn scraps (one baked layer, assets/room), the light that spills through the door's window, and the pool of lamp light on the wall -->
+        <picture class="w-wallp">
+          <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/room/wall-m.webp?v=20261212hp">
+          <img class="w-wallprops" data-src="assets/room/wall-d.webp?v=20261212hp" width="1070" height="1175" alt="" decoding="async">
+        </picture>
+        <div class="w-dglow"></div>
+        <div class="w-dwin"></div>
+        <div class="w-dleak"></div>
+        <div class="w-pool"></div>
+        <div class="w-shadow"></div>
+        <!-- his shadow on the wall behind him: it sweeps with the lamp -->
+        <div class="w-wall" aria-hidden="true"><div class="w-wallshadow" id="wWall"></div></div>
+        <!-- the lamp is its own layer so it can swing on its cord; the light, the beam and the dust swing with it -->
+        <!-- .w-lampwrap = the lamp and its cord as ONE element (stage-sized, transform-animatable: the cord reaches up past the top of the stage); the swing rotates .w-lamp inside it -->
+        <div class="w-lampwrap">
+          <i class="w-cord"></i>
+          <picture>
+            <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/work/lamp-m.webp?v=20261212hp">
+            <img class="w-lamp" data-src="assets/work/lamp-d.webp?v=20261212hp" width="297" height="155" alt="" decoding="async">
+          </picture>
+        </div>
+        <div class="w-poses" id="wPoses">
+          <div class="w-pose is-on" data-pose="p1" data-hy="0.271" style="--w:54.397;--hx:0.4225">
+            <img class="w-img" data-src="assets/work/pose-p1.webp?v=20261212hp" width="916" height="751" alt="" decoding="async">
+            <img class="w-lids" style="left:35.808%;top:21.838%;width:17.686%" data-src="assets/work/lids-p1.webp?v=20261212hp" width="162" height="71" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p2" data-hy="0.276" style="--w:56.123;--hx:0.4296">
+            <img class="w-img" data-src="assets/work/pose-p2.webp?v=20261212hp" width="637" height="507" alt="" decoding="async">
+            <img class="w-lids" style="left:36.578%;top:21.893%;width:17.582%" data-src="assets/work/lids-p2.webp?v=20261212hp" width="112" height="56" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p3" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p3.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <img class="w-lids" style="left:40.701%;top:20.567%;width:14.024%" data-src="assets/work/lids-p3.webp?v=20261212hp" width="92" height="48" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p4" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p4.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p5" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p5.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p6" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p6.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p7" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p7.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p8" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p8.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p9" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p9.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p10" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p10.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p11" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p11.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p12" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p12.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p13" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p13.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+          <div class="w-pose" data-pose="p14" data-hy="0.3" style="--w:57.797;--hx:0.4379">
+            <img class="w-img" data-src="assets/work/pose-p14.webp?v=20261212hp" width="656" height="423" alt="" decoding="async">
+            <i class="w-rl"></i>
+          </div>
+        </div>
+        <!-- the interrogator: a body and a separate head, so he can nod, lean in and shift (js/work.js, independent of the scroll) -->
+        <div class="w-inter" id="wInter">
+          <picture><source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/work/interrogator-body-m.webp?v=20261212hp" width="288" height="909"><img class="w-ibody" data-src="assets/work/interrogator-body.webp?v=20261212hp" width="288" height="727" alt="" decoding="async"></picture>
+          <span class="w-ihead">
+            <img class="w-ih on" data-s="rest" data-src="assets/work/ih-rest.webp?v=20261212hp" width="288" height="520" alt="" decoding="async">
+            <img class="w-ih" data-s="nod" data-src="assets/work/ih-nod.webp?v=20261212hp" width="288" height="520" alt="" decoding="async">
+            <img class="w-ih" data-s="up" data-src="assets/work/ih-up.webp?v=20261212hp" width="288" height="520" alt="" decoding="async">
+            <img class="w-ih" data-s="tilt" data-src="assets/work/ih-tilt.webp?v=20261212hp" width="288" height="520" alt="" decoding="async">
+          </span>
+        </div>
+        <div class="w-contact"></div>
+        <!-- things on the table in front of him: keycaps, a usb stick, a paper ball, a pencil, the ashtray (baked, assets/room); its cigarette glows and smokes (js/smoke.js) -->
+        <picture>
+          <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/room/table-m.webp?v=20261212hp">
+          <img class="w-tableprops" data-src="assets/room/table-d.webp?v=20261212hp" width="397" height="221" alt="" decoding="async">
+        </picture>
+        <!-- the checklist and the pen lie on the table in FRONT of him (a cut-out of the room, no longer painted into it) so he can never cover them -->
+        <img class="w-list" data-src="assets/work/list-d.webp?v=20261212hp" width="413" height="187" alt="" decoding="async">
+        <!-- the mug and folders sit on the table in front of him: a cut-out of the room's own pixels, laid over the man -->
+        <picture>
+          <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/work/props-nomug-m.webp?v=20261212hp">
+          <img class="w-props" data-src="assets/work/props-nomug-d.webp?v=20261212hp" width="411" height="419" alt="" decoding="async">
+        </picture>
+        <picture class="w-mugprops">
+          <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" data-srcset="assets/work/mug-m.webp?v=20261212hp">
+          <img class="w-props" data-src="assets/work/mug-d.webp?v=20261212hp" width="411" height="419" alt="" decoding="async">
+        </picture>
+        <!-- the card he picks up and talks through in the last pose: it lies on the table until then -->
+        <img class="w-card" id="wCard" data-src="assets/work/card.webp?v=20261212hp" width="330" height="241" alt="" decoding="async">
+        <i class="w-ember"></i>
+        <canvas class="w-smoke" id="wSmoke"></canvas>
+        <canvas class="w-steam" id="wSteam"></canvas>
+        <div class="w-beam"></div>
+        <div class="w-motes" id="wMotes"></div>
+        <div class="w-glow"></div>
+        <div class="w-bulb"></div>
+        <div class="w-shade"></div>
+        <div class="w-vig"></div>
+        <div class="w-grade"></div>
+        <div class="w-grain"></div>
+      </div>
+      </div>
+      <div class="w-dust" aria-hidden="true"></div>
+      <i class="w-seam" aria-hidden="true"></i>
+
+      <div class="paper-wrap" id="paperWrap">
+        <div class="paper-shape" aria-hidden="true">
+          <div class="paper-under"></div>
+          <div class="paper-back"></div>
+        </div>
+        <img class="tape tape-l" data-src="assets/img/tape-a.webp?v=20261212hp" width="87" height="47" alt="" aria-hidden="true">
+        <img class="tape tape-r" data-src="assets/img/tape-b.webp?v=20261212hp" width="55" height="53" alt="" aria-hidden="true">
+        <div class="paper">
+          <p class="case" aria-hidden="true"><span>Case file &#8470; 0420</span><span class="case-r">Confidential</span></p>
+          <div class="paper-win" id="workWin">
+            <div class="flow" id="workFlow" data-sig="-106247067">
+
+              <!--BAKED-->
+              <article class="chunk" data-gen="" data-kind="bio" data-pose="p1"><p class="ex">Exhibit A</p><h3>Summary</h3><p>Software Engineer with 3 years of experience building high-performance, cross-platform systems. Specialized in full-stack <mark>TypeScript</mark> development (React, Next.js, Node.js, Nest.js) with expertise in performance optimization and system architecture.</p><p>Proven track record of delivering <span class="circle">600x performance</span> improvements through architectural redesign and optimization. Strong focus on reliable and scalable backend systems, modern frontend development, and CI/CD automation.</p><p class="note"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M58 18 C 40 4, 20 6, 4 22 M4 22 L 14 20 M4 22 L 8 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>ask me about the 600×!</p><ul class="roles"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg><span>Software Engineer</span><b class="tag">3 yrs</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>JavaScript</span><b class="tag">Languages</b></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path></svg><span>TypeScript</span><b class="tag">Languages</b></li></ul></article>
+              <article class="chunk" data-gen="" data-kind="job" data-pose="p2"><p class="ex">Exhibit B</p><h3>Software Engineer</h3><p class="meta"><b class="stamp">2022 – 2026</b><span>Alfa Niroo Aria</span></p><p>LED display systems manufacturer · Isfahan, Iran</p><ul><li>Rebuilt a legacy media encoder as a cross-platform TypeScript engine for web, Node.js, and React Native. Declarative immutable architecture made caching deterministic and increased performance by 600× (from ~20s to ~30ms).</li><li data-pose="p3">Shipped a full-stack content management web app for designing animations for LED displays with NestJS, Postgres, Socket.io, and Docker on the backend and Next.js, React, Canvas API, and Playwright on the frontend.</li><li data-pose="p8">Replaced a manual SD card flashing workflow with C# on Windows. Tripled the throughput and reduced human errors.</li><li data-pose="p9">Wrote C++ sine-wave synchronization algorithms for decentralized ESP32 controllers communicating over 2.4 GHz Wi-Fi with no shared clock or central coordinator. Used mathematical models for LED animations.</li></ul></article>
+              <article class="chunk" data-gen="" data-kind="education" data-pose="p2"><p class="ex">Exhibit D</p><h3>Education</h3><p class="meta"><b class="stamp">2021 – 2025</b><span>Payame Noor University</span></p><p>Bachelor of Science in Computer Science</p><p>completed while working full-time at Alfa Niroo Aria</p><p>Relevant coursework: Software Engineering Principles, Data Structures and Algorithms, Computer Networking</p></article>
+              <article class="chunk" data-gen="" data-kind="skills" data-pose="p4"><p class="ex">Exhibit E</p><h3>Skills</h3><p><b>Languages: </b>JavaScript, TypeScript, C/C++, C#, Go, Java, Lua, SQL, Bash, Python</p><p><b>Front-End: </b>React 19, Next.js, Vite, Storybook</p><p><b>Back-End: </b>NestJS, Express.js, REST APIs, Java Spring Boot</p><p><b>Database: </b>PostgreSQL, MySQL, MongoDB, SQLite</p><p><b>DevOps &amp; Infrastructure: </b>Docker, GitHub Actions, CI/CD, Nix/NixOS, Proxmox, Serverless, Cloudflare Edge, Vercel</p><p><b>Embedded: </b>ESP32, C/C++, HIDAPI &amp; USB Communication, QMK Firmware</p><p><b>Other: </b>Git, Unit Testing, Linux, System Administration, Computer Networks, TCP/IP &amp; Network Stack</p></article>
+              <article class="chunk" data-gen="" data-kind="languages" data-pose="p5"><p class="ex">Exhibit F</p><h3>Languages</h3><p>Persian (Native) · English (Fluent) · German (Intermediate - B1) · Russian (Beginner - A1)</p></article>
+              <!--/BAKED-->
+
+              <article class="chunk" data-verdict>
+                <p class="ex">Verdict</p>
+                <h3>Let&rsquo;s talk</h3>
+                <p data-pose="p14">Software, backend or DevOps: if you have a <span class="circle">hard problem</span>, I would like to hear about it.</p>
+                <div class="w-cta" data-pose="p1">
+                  <a class="btn btn-red" href="#contact"><span class="btn-bg"></span><span class="btn-label">Get in touch
+                    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 12h17M14 5.5 20.5 12 14 18.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                  <!--CV--><a class="w-cv" href="/resume.pdf" download="Azad Hashemi - Resume.pdf">Download my resume (PDF)</a><!--/CV-->
+                </div>
+              </article>
+
+            </div>
+          </div>
+          <div class="paper-prog" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     The Haul — the projects. A customs booth seen from the officer's side: one project per scroll step, the man searches a
+     pocket and hands over a comically oversized folder, which drops into the tray; the tray fills up and overflows. Same pinned
+     scene + torn paper as The Work. Everything inside is built by js/haul.js from the resume data (js/resume.js) and
+     assets/haul/manifest.json; the crew behind the glass comes from js/haul-crew.js.
+     ========================================================================== -->
+<!--PROJECTS--><section class="haul" id="haul" aria-label="Projects: The Haul">
+  <div class="haul-track" id="haulTrack">
+    <i class="hl-anchor" id="projects" aria-hidden="true"></i>
+    <div class="haul-pin" id="haulPin">
+      <div class="haul-scene" id="haulScene"><div class="haul-stage" id="haulStage"></div></div>
+      <div class="hl-wrap" id="haulWrap">
+        <div class="hl-shape" aria-hidden="true"><div class="hl-under"></div><div class="hl-back"></div></div>
+        <img class="hl-tape hl-tape-l" data-src="assets/img/tape-a.webp?v=20261212hp" width="87" height="47" alt="" aria-hidden="true">
+        <img class="hl-tape hl-tape-r" data-src="assets/img/tape-b.webp?v=20261212hp" width="55" height="53" alt="" aria-hidden="true">
+        <div class="hl-paper">
+          <p class="hl-case" aria-hidden="true"><span><i class="hl-led"></i>X-ray &#8470; 0420</span><span class="hl-case-r">Scanning</span></p>
+          <div class="hl-win" id="haulWin"><div class="hl-flow" id="haulFlow"></div></div>
+          <div class="hl-prog" aria-hidden="true"><i></i></div>
+          <div class="hl-crt" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!--/PROJECTS-->
+
+<!-- ==========================================================================
+     The contact section (css/contact.css). One screen, no scroll animation; small idle loops by js/contact.js.
+     ========================================================================== -->
+<section class="yard" id="contact" aria-labelledby="yard-title">
+  <!-- back to front: sky, birds, the yard (its sky is transparent), the characters' other poses (js/contact.js) -->
+  <div class="yard-stage" aria-hidden="true">
+    <picture class="yard-sky">
+      <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="assets/yard/sky-m.webp?v=20261212hp">
+      <img src="assets/yard/sky.webp?v=20261212hp" alt="" loading="lazy" decoding="async" draggable="false">
+    </picture>
+    <div class="yard-band" id="yardBirds"></div>
+    <picture class="yard-pic">
+      <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="assets/yard/yard-m.webp?v=20261212hp">
+      <img src="assets/yard/yard.webp?v=20261212hp" alt="" loading="lazy" decoding="async" draggable="false">
+    </picture>
+    <div class="yard-band" id="yardBand">
+      <img class="yard-crab" id="yardCrab" src="assets/yard/crab.webp?v=20261212hp" alt="" loading="lazy" draggable="false">
+      <i class="yard-lamp"></i>
+    </div>
+  </div>
+  <div class="yard-card">
+    <h2 class="yard-title" id="yard-title">Contact me</h2>
+    <ul class="yard-links">
+      <li><a href="mailto:contactme@azadhashemi.com">Email<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></li>
+      <li><a href="https://linkedin.com/in/azad0x1f" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></li>
+      <li><a href="https://github.com/oxcl" target="_blank" rel="noopener">GitHub<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></a></li>
+      <!--CV--><li><a href="/resume.pdf" download="Azad Hashemi - Resume.pdf">Resume<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14.5h10"/></svg></a></li><!--/CV-->
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Every css/js/image/font URL carries ?v=<tag> (bumped with every change), so they can be cached for good:
+# a returning visitor re-downloads nothing and does not even ask the server. index.html stays revalidated.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+# logos copied in from outside at build time: pictures only, even if someone opens one directly
+/assets/logos/*
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox
+# versions for one application: only for people who were given the address
+/jh-*
+  X-Robots-Tag: noindex, nofollow

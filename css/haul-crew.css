@@ -1,0 +1,113 @@
+/* THE HAUL - crew easter egg: hover highlight on the plate + anime-style character intro. */
+
+/* ---------- plate overlay (hit buttons, highlights, idle life) ---------- */
+.haul-crew, .haul-crew-top { position: absolute; inset: 0; pointer-events: none; z-index: var(--hc-z-low, 20); contain: layout style; }
+.haul-crew-top { z-index: var(--hc-z-top, 55); }
+.hc-btn { position: absolute; margin: 0; padding: 0; border: 0; background: transparent; opacity: 0; outline: none; pointer-events: none; font: inherit; }
+.hc-hl { position: absolute; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .16s ease-out, visibility 0s linear .16s; }
+.hc-hl > i { position: absolute; inset: 0; display: block; }
+.hc-hl.on { opacity: 1; visibility: visible; transition: opacity .16s ease-out, visibility 0s; }
+.haul-stage.hc-hover { cursor: pointer; }
+
+/* gnu's cigar smoke: a few soft puffs, transform/opacity only */
+.hc-smoke { position: absolute; width: 0; height: 0; }
+.hc-smoke s { position: absolute; left: -1.1vmin; top: -1.1vmin; width: 2.2vmin; height: 2.2vmin; border-radius: 50%; text-decoration: none; opacity: 0;
+  background: radial-gradient(circle, rgba(222, 214, 200, .5), rgba(222, 214, 200, .2) 45%, rgba(222, 214, 200, 0) 70%);
+  animation: hc-puff 4.8s ease-out infinite; }
+.hc-smoke s:nth-child(2) { animation-delay: 1.6s; animation-duration: 5.4s; }
+.hc-smoke s:nth-child(3) { animation-delay: 3.1s; animation-duration: 4.4s; }
+@keyframes hc-puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(.4); }
+  12% { opacity: .9; }
+  100% { opacity: 0; transform: translate(1.4vmin, -9vmin) scale(2.6); }
+}
+.haul-crew.hc-off *, .haul-crew-top.hc-off * { animation-play-state: paused !important; }
+
+/* ---------- the intro ---------- */
+.hc-ov { position: fixed; inset: 0; z-index: 99990; overflow: hidden; outline: none; touch-action: none; cursor: pointer; --acc: #c0392b; --fs: min(14vw, 20vh);
+  -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+.hc-ov[hidden] { display: none; }
+.hc-shake, .hc-dim, .hc-ray, .hc-burst, .hc-flash { position: absolute; inset: 0; }
+.hc-dim { background: radial-gradient(ellipse at 50% 55%, rgba(18, 13, 10, .9) 0%, rgba(8, 6, 5, .95) 55%, rgba(0, 0, 0, .985) 100%); opacity: 0; }
+.hc-ray { display: grid; place-items: center; overflow: hidden; opacity: 0; }
+.hc-ray i { display: block; width: 260vmax; height: 260vmax; flex: none; will-change: transform;
+  -webkit-mask-image: radial-gradient(circle, transparent 7%, #000 26%); mask-image: radial-gradient(circle, transparent 7%, #000 26%); }
+.hc-ray i:first-child { background: repeating-conic-gradient(from 3deg, rgba(255, 244, 222, .34) 0 .7deg, transparent .7deg 5.1deg); }
+.hc-ray i:last-child { grid-area: 1 / 1; background: repeating-conic-gradient(from 0deg, rgba(255, 244, 222, .2) 0 .45deg, transparent .45deg 3.3deg, rgba(255, 244, 222, .26) 3.3deg 3.9deg, transparent 3.9deg 8.3deg); }
+.hc-ray i:first-child { grid-area: 1 / 1; }
+.hc-burst { background: radial-gradient(circle at var(--bx, 30%) 58%, color-mix(in srgb, var(--acc) 55%, transparent) 0, transparent 46%); opacity: 0; }
+.hc-flash { background: #fff7e8; opacity: 0; pointer-events: none; }
+
+.hc-char { --h: calc(min(68vh, 118vw) * var(--k, 1)); position: absolute; bottom: min(5vh, 95vh - var(--h)); height: var(--h); display: flex; align-items: flex-end; will-change: transform; transform-origin: 50% var(--oy, 100%); }
+.hc-char .hc-body { position: relative; height: 100%; transform-origin: 50% 96%; }
+.hc-char .hc-flip { position: relative; height: 100%; }
+.hc-char img { display: block; height: 100%; width: auto; max-width: 56vw; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 1.4vmin 2.2vmin rgba(0, 0, 0, .6)); -webkit-user-drag: none; }
+.hc-char img + img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+.hc-char img:not(.cur) { visibility: hidden; }
+.hc-ov.side-l .hc-char { left: 3vw; }
+.hc-ov.side-r .hc-char { right: 3vw; }
+
+.hc-tag { position: absolute; bottom: 20vh; width: max-content; max-width: min(62vw, 15em); font-size: var(--fs); }
+.hc-ov.side-l .hc-tag { right: 4vw; }
+.hc-ov.side-r .hc-tag { left: 4vw; }
+.hc-strip { position: relative; display: block; width: max-content; max-width: 100%; margin-left: auto; padding: .04em .38em .1em; font: 400 1em/1.05 var(--title-font, "Caveat Brush", "Caveat", "Permanent Marker", cursive);
+  letter-spacing: .01em; color: #1b140d; background: linear-gradient(176deg, #f6ecd2, #e8dab8); border: max(3px, .045em) solid #17110b; rotate: -6deg; transform-origin: 70% 50%; white-space: nowrap;
+  box-shadow: 0 .06em .16em rgba(0, 0, 0, .55); will-change: transform; }
+.hc-strip::before { content: ""; position: absolute; inset: -.045em; z-index: -1; background: var(--acc); border: max(3px, .045em) solid #17110b; transform: translate(.1em, .09em) rotate(1.6deg); }
+.hc-strip b { font: inherit; text-shadow: .035em .035em 0 color-mix(in srgb, var(--acc) 40%, transparent); }
+.hc-strip2 { position: relative; display: block; width: max-content; max-width: 100%; margin: .12em 0 0 auto; padding: .08em .5em .1em; font: 400 .24em/1.2 var(--marker-font, "Permanent Marker", cursive); text-align: right;
+  color: #f3e9d0; background: #15100b; border: max(2px, .02em) solid #f3e9d0; rotate: 2.2deg; letter-spacing: .02em; white-space: normal; box-shadow: 0 .1em .3em rgba(0, 0, 0, .5); will-change: transform; }
+.hc-strip2 span { white-space: nowrap; }
+.hc-strip2 u { text-decoration: none; color: var(--acc); filter: brightness(1.5); padding: 0 .2em; }
+.hc-line { display: block; margin: .22em .2em 0 auto; width: max-content; max-width: 100%; font: 700 .24em/1.15 var(--hand, "Caveat", cursive); color: #f3e9d0; rotate: -1.5deg; text-shadow: 0 .06em .2em rgba(0, 0, 0, .9), 0 0 .5em rgba(0, 0, 0, .8); white-space: normal; text-align: right; }
+
+.hc-sfx { position: absolute; display: grid; place-items: center; min-width: 17vmin; padding: 3.6vmin 4.2vmin; font: 400 5.6vmin/1 var(--marker-font, "Permanent Marker", cursive); color: #17110b; rotate: var(--sr, 8deg); opacity: 0; will-change: transform;
+  filter: drop-shadow(.5vmin .6vmin 0 rgba(0, 0, 0, .55)); }
+.hc-sfx::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #f6ecd2; clip-path: polygon(50% 0, 60% 17%, 80% 5%, 79% 27%, 100% 28%, 87% 46%, 100% 62%, 78% 66%, 82% 90%, 61% 80%, 50% 100%, 39% 80%, 18% 90%, 22% 66%, 0 62%, 13% 46%, 0 28%, 21% 27%, 20% 5%, 40% 17%); }
+.hc-ov.side-l .hc-sfx { left: 34vw; top: 11vh; }
+.hc-ov.side-r .hc-sfx { right: 34vw; top: 11vh; }
+.hc-prop { position: absolute; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+.hc-prop.puff { width: 9vmin; height: 9vmin; border-radius: 50%; background: radial-gradient(circle, rgba(226, 218, 204, .65), rgba(226, 218, 204, .25) 50%, transparent 72%); }
+.hc-prop.box { width: 6vmin; height: 4.2vmin; background: repeating-linear-gradient(90deg, #5d8aa0 0 .6vmin, #3d6479 .6vmin 1.2vmin); border: .35vmin solid #e7e0cf; box-shadow: 0 .5vmin 1vmin rgba(0, 0, 0, .5); }
+.hc-prop.star { width: 5vmin; height: 5vmin; background: #fff2cf; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+.hc-x { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid rgba(243, 233, 208, .75); background: rgba(10, 8, 6, .55); color: #f3e9d0; font: 400 24px/1 var(--marker-font, "Permanent Marker", cursive); display: grid; place-items: center; cursor: pointer; opacity: 0; padding: 0; }
+.hc-x:focus-visible { opacity: 1; outline: 3px solid #ffd79a; }
+.hc-ov.live .hc-x { opacity: .85; transition: opacity .3s; }
+
+
+/* phones / portrait: character higher, name strip across the bottom */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .hc-ov { --fs: min(15vw, 12vh); }
+  .hc-char { height: calc(min(52vh, 128vw) * var(--km, 1)); bottom: 18vh; transform-origin: 50% 100%; }
+  .hc-char img { max-width: 96vw; }
+  .hc-tag { bottom: 6vh; max-width: 94vw; }
+  .hc-ov.side-l .hc-tag, .hc-ov.side-r .hc-tag { left: 3vw; right: auto; }
+  .hc-ov.side-l .hc-char { left: 0; }
+  .hc-ov.side-r .hc-char { right: 0; }
+  .hc-ov.side-l .hc-sfx { left: 52vw; top: 9vh; }
+  .hc-ov.side-r .hc-sfx { right: 52vw; top: 9vh; }
+  .hc-sfx { font-size: 7vw; min-width: 24vw; padding: 5vw 6vw; }
+  .hc-line { font-size: .3em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-smoke, .hc-ray, .hc-burst, .hc-flash, .hc-prop { display: none !important; }
+  .hc-hl, .hc-hl.on { transition: none; }
+}
+
+/* the traits stay on one line on a wide screen (they used to wrap onto a second one) */
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) { .hc-strip2 { max-width: none; white-space: nowrap; } }
+
+/* ---------- intro extras: the faint close-up behind, the particles, the loose logo stickers ---------- */
+.hc-bg { position: absolute; inset: 0; opacity: 0; pointer-events: none; overflow: hidden; }
+.hc-bg[hidden] { display: none; }
+.hc-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .36; filter: saturate(.85) contrast(1.05);
+  -webkit-mask-image: radial-gradient(120% 105% at 50% 45%, #000 38%, transparent 88%); mask-image: radial-gradient(120% 105% at 50% 45%, #000 38%, transparent 88%); }
+.hc-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.hc-st { position: absolute; z-index: 3; pointer-events: none; rotate: var(--r, 0deg); }
+.hc-st-in { position: relative; width: 100%; height: 100%; box-sizing: border-box; padding: 17%; background: #fbf4e2; border: .05em solid #fffdf7; border-radius: var(--br, 50%);
+  box-shadow: 0 0 0 .012em rgba(60, 40, 20, .35), 0 .03em .06em rgba(0, 0, 0, .55), 0 .1em .22em rgba(0, 0, 0, .4); }
+.hc-st-in img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hc-st.peel .hc-st-in::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 34%; height: 34%; border-radius: 0 0 var(--br, 50%) 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0) 48%, rgba(120, 90, 50, .28) 50%, rgba(255, 252, 240, .95) 52%); }
+@media (prefers-reduced-motion: reduce) { .hc-ray { display: none !important; } }

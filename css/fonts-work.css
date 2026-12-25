@@ -1,0 +1,11 @@
+/* the Work section's fonts: fetched by js/work.js once the hero is on screen */
+@font-face { font-family: "Source Serif 4"; src: url("../assets/fonts/source-serif-4-400.woff2?v=20261212hp")  format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../assets/fonts/source-serif-4-400i.woff2?v=20261212hp") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../assets/fonts/source-serif-4-600.woff2?v=20261212hp")  format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("../assets/fonts/source-serif-4-700.woff2?v=20261212hp")  format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces";       src: url("../assets/fonts/fraunces-700.woff2?v=20261212hp")        format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono";  src: url("../assets/fonts/plex-mono-500.woff2?v=20261212hp")      format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono";  src: url("../assets/fonts/plex-mono-600.woff2?v=20261212hp")      format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Permanent Marker"; src: url("../assets/fonts/permanent-marker.woff2?v=20261212hp") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Caveat";           src: url("../assets/fonts/caveat-Bold.woff2?v=20261212hp")      format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Caveat Brush";     src: url("../assets/fonts/caveat-brush.woff2?v=20261212hp")       format("woff2"); font-weight: 400; font-display: swap; }

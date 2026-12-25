@@ -1,0 +1,74 @@
+{
+ "postgres": {
+  "poses": [
+   "crew/postgres.webp",
+   "crew/postgres-2.webp",
+   "crew/postgres-3.webp"
+  ],
+  "accent": "#2f5f8f",
+  "side": "l"
+ },
+ "python": {
+  "poses": [
+   "crew/python.webp",
+   "crew/python-2.webp",
+   "crew/python-3.webp"
+  ],
+  "accent": "#d6a516",
+  "side": "l"
+ },
+ "go": {
+  "poses": [
+   "crew/go.webp",
+   "crew/go-2.webp",
+   "crew/go-3.webp"
+  ],
+  "accent": "#3aa6c4",
+  "side": "r"
+ },
+ "tux": {
+  "poses": [
+   "crew/tux.webp",
+   "crew/tux-2.webp",
+   "crew/tux-3.webp"
+  ],
+  "accent": "#c78a1d",
+  "side": "r"
+ },
+ "docker": {
+  "poses": [
+   "crew/docker.webp",
+   "crew/docker-2.webp",
+   "crew/docker-3.webp"
+  ],
+  "accent": "#2d79c7",
+  "side": "l"
+ },
+ "octocat": {
+  "poses": [
+   "crew/octocat.webp",
+   "crew/octocat-2.webp",
+   "crew/octocat-3.webp"
+  ],
+  "accent": "#6b4a8a",
+  "side": "l"
+ },
+ "gnu": {
+  "poses": [
+   "crew/gnu.webp",
+   "crew/gnu-2.webp",
+   "crew/gnu-3.webp"
+  ],
+  "accent": "#8a6a3b",
+  "side": "r"
+ },
+ "rust": {
+  "poses": [
+   "crew/rust.webp",
+   "crew/rust-2.webp",
+   "crew/rust-3.webp"
+  ],
+  "accent": "#d2541c",
+  "side": "l"
+ }
+}

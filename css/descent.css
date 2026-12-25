@@ -1,0 +1,254 @@
+.beam-sep { display: none; }
+/* ==========================================================================
+   The descent: the evidence wall between the collage (hero) and the interrogation room.
+   Markup is generated into index.html (<!--DESC-->); js/descent.js sets --sy (scroll in px) and adds .in as things come into view.
+   Everything is positioned on a 1920 x 1728 design (mobile: 390 x 1680) in units of --u (= 1vw, capped on ultra-wide screens).
+   Top: the hero's paper is torn off along a ragged line and the yellow tape lies across the tear. Then the wall, dense at first,
+   sparser and darker toward the bottom, where it becomes exactly the first frame of the room.
+   ========================================================================== */
+
+.desc {
+  --u: min(1vw, calc(100svh * .01778));                 /* one design unit (1920 design px = 100 u) */
+  --dh: 90;                                              /* section height in u */
+  --roomw: min(60vw, calc(100svh * 1465 / 1074));         /* the room's width, the same formula as the room's */
+  --cx: calc(var(--roomw) * .3658);                       /* where the lamp's cord is (kept for the room) */
+  --edge: 16.67vw;                                        /* height of the torn-edge pictures */
+  --sy: 0px;
+  --wl: #0f0906; --wr: #281a11; --wrr: #22140c;           /* the room's first frame: left / right of its wall (--wr while it slides in, --wrr once it has locked) */
+  position: relative; z-index: 1;
+  height: calc(var(--dh) * var(--u));
+  overflow-x: clip;
+  color: #2a2019;
+  background: #1a120d;
+}
+.desc img { display: block; max-width: none; }
+
+/* the stage: every layer that holds things is the same box, centred */
+.d-glow, .d-far, .d-mid, .d-seam, .d-near { position: absolute; top: 0; height: calc(var(--dh) * var(--u)); left: calc(50% - 50 * var(--u)); width: calc(100 * var(--u)); pointer-events: none; }
+.d-far, .d-near { will-change: transform; }
+
+/* ---------- the wall: plaster in the dark. It starts above the section, under the hero's torn paper ---------- */
+.d-wall {
+  position: absolute; left: 0; right: 0; top: calc(var(--edge) * -.726); bottom: 0; z-index: 0;
+  background:
+    linear-gradient(97deg, transparent 0 41%, rgba(255, 226, 190, .05) 41.1%, transparent 41.4% 100%),
+    linear-gradient(83deg, transparent 0 17%, rgba(0, 0, 0, .35) 17.1%, transparent 17.5% 100%),
+    repeating-linear-gradient(90deg, transparent 0 19.6vw, rgba(0, 0, 0, .3) 19.6vw calc(19.6vw + 2px), rgba(255, 226, 190, .04) calc(19.6vw + 2px) calc(19.6vw + 3px), transparent calc(19.6vw + 3px) 20vw),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .7  3.2 0 0 0 -1.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E") 0 0 / 360px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045 .006' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .3  2.4 0 0 0 -1.0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E") 0 0 / 900px,
+    linear-gradient(#2c1e15, #231710 30%, #1c130d 60%, #1a120d);
+  -webkit-mask: url("../assets/desc2/edge-mask.webp?v=20261212hp") 0 0 / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
+          mask: url("../assets/desc2/edge-mask.webp?v=20261212hp") 0 0 / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
+}
+/* the fibres of the paper along the tear, and the shadow it casts on the wall */
+.d-rim { position: absolute; left: 0; right: 0; top: calc(var(--edge) * -.726); height: var(--edge); background: url("../assets/desc2/edge-rim.webp?v=20261212hp") 0 0 / 100% 100% no-repeat; z-index: 1; }
+/* light pools: the lamp's warmth lies on the wall behind the clusters */
+.d-glow { z-index: 1;
+  background:
+    radial-gradient(ellipse 30% 13% at 48% 30%, rgba(255, 168, 84, .17), transparent 72%),
+    radial-gradient(ellipse 26% 12% at 14% 52%, rgba(255, 160, 76, .12), transparent 72%),
+    radial-gradient(ellipse 24% 12% at 84% 40%, rgba(255, 160, 76, .11), transparent 72%),
+    radial-gradient(ellipse 30% 11% at 54% 66%, rgba(255, 150, 70, .08), transparent 72%),
+    radial-gradient(ellipse 22% 9% at 80% 78%, rgba(255, 150, 70, .06), transparent 72%);
+}
+/* dust in the lamp's air */
+.d-dust { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--dh) * var(--u) * .8); z-index: 4; pointer-events: none; opacity: .8;
+  background:
+    radial-gradient(circle at 14% 22%, rgba(255, 224, 178, .7) 0 1.2px, transparent 2.2px), radial-gradient(circle at 24% 61%, rgba(255, 224, 178, .55) 0 1px, transparent 2px),
+    radial-gradient(circle at 33% 38%, rgba(255, 224, 178, .6) 0 1.4px, transparent 2.4px), radial-gradient(circle at 47% 76%, rgba(255, 224, 178, .5) 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 18%, rgba(255, 224, 178, .5) 0 1px, transparent 2px), radial-gradient(circle at 71% 52%, rgba(255, 224, 178, .55) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 83% 30%, rgba(255, 224, 178, .5) 0 1px, transparent 2px), radial-gradient(circle at 91% 70%, rgba(255, 224, 178, .45) 0 1px, transparent 2px),
+    radial-gradient(circle at 64% 88%, rgba(255, 224, 178, .4) 0 1px, transparent 2px), radial-gradient(circle at 8% 84%, rgba(255, 224, 178, .45) 0 1px, transparent 2px);
+  animation: d-drift 26s ease-in-out infinite; }
+@keyframes d-drift { 50% { translate: 1.2% -3%; } }
+/* the end of the descent is the room's first frame, so there is no edge where they meet. Two layers, because the room's own top changes while it
+   slides in: .d-bot is the room's raw top row (left dark, right a little lighter), its ::before is the colour the room melts into while it is
+   still low on the screen (the same two colours as .w-seam in work.css). js/descent.js copies the room's --seam onto --sm, so the two layers
+   always cross-fade exactly the way the room's top edge does. */
+.d-bot { --sm: 0; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--dh) * var(--u) * .46); z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #18110d 0, rgba(24, 17, 13, .55) calc(var(--roomw) * .035), transparent calc(var(--roomw) * .16)),
+    linear-gradient(90deg, var(--wl) 0, var(--wl) calc(var(--roomw) * .83), var(--wrr) calc(var(--roomw) * 1.0), var(--wrr));
+  -webkit-mask-image: linear-gradient(transparent, rgba(0, 0, 0, .25) 30%, rgba(0, 0, 0, .75) 62%, #000 86%); mask-image: linear-gradient(transparent, rgba(0, 0, 0, .25) 30%, rgba(0, 0, 0, .75) 62%, #000 86%); }
+.d-bot::before { content: ""; position: absolute; inset: 0; opacity: var(--sm);
+  background: linear-gradient(90deg, var(--wl) 0, var(--wl) calc(var(--roomw) * .83), var(--wr) calc(var(--roomw) * 1.04), var(--wr)); }
+/* the veil: the top of the room is lit and textured (on a phone the plate is much lighter than the end of the descent; on a short laptop screen the room's
+   props start at the very top), so the join cannot be made by matching colours alone. A veil lies on the top of the room, in the section's own flow
+   (js/descent.js puts it first in .work; it is NOT in the sticky pin, so it scrolls away with the section and the pinned room is untouched afterwards).
+   Its first row is exactly the end of the descent (same two layers as .d-bot) and it eases out over the first rows of the room. None on tall screens. */
+.d-veil { --sm: 0; --wl: #0f0906; --wr: #281a11; --wrr: #22140c; --roomw: min(60vw, calc(100svh * 1465 / 1074));
+  position: absolute; left: 0; right: 0; top: 0; height: max(0px, calc(190px - (100svh - 520px) * .5)); z-index: 20; pointer-events: none;
+  background: linear-gradient(90deg, #18110d 0, rgba(24, 17, 13, .55) calc(var(--roomw) * .035), transparent calc(var(--roomw) * .16)),
+    linear-gradient(90deg, var(--wl) 0, var(--wl) calc(var(--roomw) * .83), var(--wrr) calc(var(--roomw) * 1.0), var(--wrr));
+  -webkit-mask-image: linear-gradient(#000 0, rgba(0, 0, 0, .94) 8%, rgba(0, 0, 0, .84) 18%, rgba(0, 0, 0, .68) 32%, rgba(0, 0, 0, .5) 46%, rgba(0, 0, 0, .33) 60%, rgba(0, 0, 0, .19) 74%, rgba(0, 0, 0, .08) 88%, transparent);
+          mask-image: linear-gradient(#000 0, rgba(0, 0, 0, .94) 8%, rgba(0, 0, 0, .84) 18%, rgba(0, 0, 0, .68) 32%, rgba(0, 0, 0, .5) 46%, rgba(0, 0, 0, .33) 60%, rgba(0, 0, 0, .19) 74%, rgba(0, 0, 0, .08) 88%, transparent); }
+.d-veil b { position: absolute; inset: 0; opacity: var(--sm); background: linear-gradient(90deg, var(--wl) 0, var(--wl) calc(var(--roomw) * .83), var(--wr) calc(var(--roomw) * 1.04), var(--wr)); }
+.d-vig { position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background: linear-gradient(90deg, rgba(6, 3, 2, .5), transparent 20%, transparent 80%, rgba(6, 3, 2, .5));
+  -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 55%, transparent 90%); mask-image: linear-gradient(transparent, #000 10%, #000 55%, transparent 90%); }
+
+/* ---------- depth: far chalk crawls, the middle scrolls 1:1, the near bits fly by blurred ---------- */
+.d-far { z-index: 2; translate: 0 calc(var(--sy) * .2); }
+.fr { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); white-space: nowrap; rotate: var(--r);
+  font: 700 calc(var(--fs) * var(--u))/1 "Caveat", "Permanent Marker", cursive; color: #f3eddf; opacity: .11; filter: url(#chalk) blur(1.1px); }
+.d-mid { z-index: 3; -webkit-mask-image: linear-gradient(#000 0, #000 88%, rgba(0, 0, 0, .55) 93%, rgba(0, 0, 0, .2) 97%, transparent 100%); mask-image: linear-gradient(#000 0, #000 88%, rgba(0, 0, 0, .55) 93%, rgba(0, 0, 0, .2) 97%, transparent 100%); }
+.d-defs { position: absolute; }
+.d-seam { z-index: 4; }
+.d-near { z-index: 5; translate: 0 calc(var(--sy) * -.42); }
+.nr { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); rotate: var(--r); filter: blur(5px) brightness(.72) saturate(.9); opacity: .9; }
+.nr img { width: 100%; height: auto; }
+
+/* ---------- things on the wall ---------- */
+.it {
+  position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u));
+  translate: -50% -50%; rotate: var(--r); z-index: var(--z);
+  container-type: inline-size;
+  --cq: calc(var(--w) * var(--u) / 100);
+  filter: drop-shadow(0 calc(var(--cq) * .7) calc(var(--cq) * 1) rgba(0, 0, 0, .62)) drop-shadow(0 calc(var(--cq) * .15) calc(var(--cq) * .3) rgba(0, 0, 0, .5));
+}
+.it > img { width: 100%; height: auto; }
+.it > img.bk { display: none; position: absolute; max-width: none; pointer-events: none; }
+.it.raw { height: calc(var(--w) * var(--u) * var(--ar)); }
+.it .ib { position: absolute; inset: 0; }
+.dtp { filter: drop-shadow(0 .5vw .8vw rgba(0, 0, 0, .6)); }
+.dtp.it { opacity: 1; transform: none; transition: none; }
+.mt { position: absolute; height: auto; mix-blend-mode: multiply; opacity: .9; translate: -50% -50%; z-index: 3; filter: none; }
+
+/* text: typed, hand-written, chalked */
+.t { position: absolute; white-space: nowrap; line-height: 1; color: #1c140e; pointer-events: none; }
+.t.fld { translate: 0 -112%; }
+.ty { font: 700 1em/1 "Courier Prime", ui-monospace, monospace; letter-spacing: .01em; mix-blend-mode: multiply; color: #20160e; }
+.ty.big { font-weight: 700; color: #1a110a; }
+.ty.hx { opacity: .6; letter-spacing: .03em; }
+.ty.cap { letter-spacing: .12em; opacity: .75; }
+.ty.red, .hand.red, .pen.red { color: #a3151f; }
+.hand { font-family: "Caveat", "Permanent Marker", cursive; font-weight: 700; color: #2a1d12; mix-blend-mode: multiply; }
+.hand.big { color: #231810; }
+.pen { font-family: "Caveat", cursive; font-weight: 700; color: #1b2c55; mix-blend-mode: multiply; }
+.rc, .rc-h, .rc-s { font-family: "Courier Prime", ui-monospace, monospace; color: #2c2620; mix-blend-mode: multiply; }
+.rc-h, .rc.b { font-weight: 700; } .rc-s { opacity: .72; }
+.rline { position: absolute; left: 10%; right: 10%; border-top: .55cqw dashed rgba(40, 32, 24, .55); }
+.bars { position: absolute; left: 12%; right: 12%; height: 8%; background: repeating-linear-gradient(90deg, #2a2420 0 .5cqw, transparent .5cqw 1.1cqw, #2a2420 1.1cqw 2.4cqw, transparent 2.4cqw 2.8cqw, #2a2420 2.8cqw 3.2cqw, transparent 3.2cqw 4.2cqw); mix-blend-mode: multiply; opacity: .85; }
+.ul { position: absolute; overflow: visible; pointer-events: none; mix-blend-mode: multiply; }
+.ul path { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 2.4px; }
+.ring path { stroke: #b3202a; stroke-width: 2.6px; fill: none; vector-effect: non-scaling-stroke; }
+.dstamp {
+  position: absolute; translate: -50% -50%; padding: .1em .45em .06em; border: .13em solid #b3202a; border-radius: .12em; outline: .05em solid #b3202a; outline-offset: .08em;
+  color: #b3202a; font: 700 1em/1 "Courier Prime", monospace; letter-spacing: .12em; white-space: nowrap; mix-blend-mode: multiply; opacity: .92;
+  -webkit-mask: url("../assets/work/worn.webp?v=20261212hp") 0 0 / 170px; mask: url("../assets/work/worn.webp?v=20261212hp") 0 0 / 170px;
+}
+.cring { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; mix-blend-mode: multiply; pointer-events: none;
+  background: radial-gradient(circle, transparent 50%, rgba(96, 54, 20, .55) 55%, rgba(96, 54, 20, .28) 63%, transparent 68%); clip-path: polygon(0 0, 100% 0, 100% 76%, 82% 100%, 0 100%); }
+.clip1 { position: absolute; height: auto; z-index: 3; filter: drop-shadow(.3cqw .5cqw .4cqw rgba(0, 0, 0, .5)); }
+
+/* the evidence-bag labels (the picture has a blank label with a red band: this is what is written on it) */
+.bag-l { position: absolute; display: flex; flex-direction: column; color: #1f1710; font-family: "Courier Prime", ui-monospace, monospace; text-align: center; pointer-events: none; rotate: -.8deg; }
+.bag-l b { flex: 0 0 43%; display: grid; place-items: center; color: #fbeee0; font-size: 3.3cqw; letter-spacing: .24em; font-weight: 700; text-indent: .24em; }
+.bag-l i { flex: 1; display: grid; place-items: end center; font: 700 4.1cqw/1 "Courier Prime", monospace; font-style: normal; white-space: nowrap; padding-top: .5cqw; }
+.bag-l u { flex: 1; display: grid; place-items: start center; font: 400 3.15cqw/1 "Courier Prime", monospace; text-decoration: none; white-space: nowrap; opacity: .8; padding-bottom: .4cqw; }
+#usb .bag-l { rotate: 3.1deg; } #usb .bag-l b { font-size: 4cqw; } #usb .bag-l i { font-size: 5.6cqw; } #usb .bag-l u { font-size: 3.5cqw; padding-bottom: 1.2cqw; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { #usb .bag-l b { font-size: 5cqw; } #usb .bag-l i { font-size: 6.4cqw; } #usb .bag-l u { font-size: 5cqw; padding-bottom: 0; } }
+.wrapq { position: absolute; width: 11cqw; translate: -50% -50%; rotate: -8deg; filter: drop-shadow(0 .2cqw .3cqw rgba(0, 0, 0, .5)); }
+.qw { display: block; width: 100%; height: auto; }
+.mo { display: none; }
+
+/* torn paper scraps with typed or handwritten text */
+.scrap .ib { background: url("../assets/desc2/paper-a.webp?v=20261212hp") 0 0 / 130% auto, #d9c4a0; background-blend-mode: multiply; }
+.scrap .ib::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 18% 14%, rgba(150, 90, 30, .22), transparent 70%), radial-gradient(ellipse 50% 60% at 90% 100%, rgba(120, 70, 20, .28), transparent 70%); }
+.scrap .ib::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 0 46%, rgba(80, 50, 20, .14) 47%, transparent 48.4%), linear-gradient(to bottom, rgba(255, 244, 220, .18), transparent 20%); }
+.nbk .bgi { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- chalk ---------- */
+.d-chalk { position: absolute; inset: 0; z-index: 1; }
+.ct { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); font: 700 calc(var(--fs) * var(--u))/1 "Caveat", "Permanent Marker", cursive; rotate: var(--r); white-space: nowrap; color: #f3eddf;
+  filter: url(#chalkd); text-shadow: 0 0 .06em rgba(255, 250, 236, .5); }
+.ct.rs { font-family: "Rock Salt", "Caveat", cursive; font-weight: 400; }
+.ci { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: auto; translate: -50% -50%; rotate: var(--r);
+  mix-blend-mode: screen; opacity: var(--o); }
+.ci.red { filter: brightness(.7) sepia(1) saturate(7) hue-rotate(-28deg); }
+
+/* ---------- pins and the red string ---------- */
+.d-pins { position: absolute; inset: 0; z-index: 60; }
+.pin { position: absolute; left: calc(var(--px) * var(--u)); top: calc(var(--py) * var(--u)); width: calc(var(--pw) * var(--u)); height: auto; translate: calc(var(--hx) * -1) calc(var(--hy) * -1);
+  transform-origin: var(--hx) var(--hy); }
+.desc .pm { display: none; }
+.str-m { display: none; }
+.str { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 40; filter: drop-shadow(.14vw .34vw .2vw rgba(0, 0, 0, .5)); }
+.str path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* a laid cord, drawn in five passes of the same path: its shadow on the paper, a dark core, the red body, the twist's bands, a thin light along the top */
+.str .ds { stroke: rgba(0, 0, 0, .42); stroke-width: 5; transform: translate(2px, 5px); }
+.str .sh { stroke: #3a060c; stroke-width: 6.2; }
+.str .co { stroke: #b3202b; stroke-width: 4.5; }
+.str .tw { stroke: #ff7d6c; stroke-width: 4.5; stroke-dasharray: 1.3 3.1; opacity: .34; stroke-linecap: butt; }
+.str .hl { stroke: #ff9f8e; stroke-width: 1.2; opacity: .5; transform: translate(-.9px, -1.1px); }
+.str .sm-p { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.str-m .ds { stroke-width: 3; opacity: .8; transform: translate(1.1px, 2.6px); } .str-m .sh { stroke-width: 3.5; } .str-m .co { stroke-width: 2.8; } .str-m .tw { stroke-width: 2.8; stroke-dasharray: 1 2.1; } .str-m .hl { stroke-width: .8; transform: translate(-.4px, -.5px); }
+
+/* ---------- mobile ---------- */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .desc { --u: 1vw; --dh: 294.87; --roomw: 100vw; --edge: 25vw; --wl: #20180f; --wr: #20180f; --wrr: #20180f; }
+  .d-glow, .d-far, .d-mid, .d-seam, .d-near { left: 0; width: 100vw; }
+  .it { --cq: calc(var(--wm) * var(--u) / 100); left: calc(var(--xm) * var(--u)); top: calc(var(--ym) * var(--u)); width: calc(var(--wm) * var(--u)); rotate: var(--rm); }
+  .it.nm, .ct.nm, .ci.nm, .nr.nm, .pin.pd { display: none; }
+  .it.raw { height: calc(var(--wm) * var(--u) * var(--ar)); }
+  .desc .pm { display: block; }
+  .str-d { display: none; }
+  .str-m { display: none; }
+  .ct { left: calc(var(--xm) * var(--u)); top: calc(var(--ym) * var(--u)); font-size: calc(var(--fm) * var(--u)); }
+  .ci { left: calc(var(--xm) * var(--u)); top: calc(var(--ym) * var(--u)); width: calc(var(--wm) * var(--u)); }
+  .nr { left: calc(var(--xm) * var(--u)); top: calc(var(--ym) * var(--u)); width: calc(var(--wm) * var(--u)); }
+  .fr { display: none; }
+  /* phone sizes: nothing on the wall is smaller than about 10px */
+  .dm { display: none; } .mo { display: inline; }
+  .t.mfs { font-size: 2.75cqw !important; }
+  .bag-l b { font-size: 4.8cqw; flex-basis: 38%; } .bag-l i { font-size: 5.6cqw; } .bag-l u { font-size: 4.6cqw; padding-bottom: 0; }
+  .d-mid { -webkit-mask-image: linear-gradient(#000 0, #000 92%, rgba(0, 0, 0, .5) 96%, transparent 100%); mask-image: linear-gradient(#000 0, #000 92%, rgba(0, 0, 0, .5) 96%, transparent 100%); }
+  .d-wall { background-size: auto, auto, auto, 260px, 700px, auto; }
+  /* ---- performance on phones: nothing here may need a blend, a filter or a mask to be recomputed while it scrolls ---- */
+  .d-dust, .d-far { display: none; }
+  .it, .pin.pm { will-change: translate; }
+  /* the things on the wall are single pictures on a phone (rendered from the markup ahead of time): no text, no blends, no filters left to paint */
+  .it[data-k] > :not(.bk) { display: none; }
+  .it[data-k] > img.bk { display: block; width: auto; }
+  .it[data-k] { height: calc(var(--wm) * var(--u) * var(--ar)); }
+  .d-near { translate: 0 calc(var(--sy) * -.34); }
+  .d-mid { -webkit-mask-image: none; mask-image: none; }
+  .it, .ct, .ci, .pin, .clip1, .wrapq, .dtp { filter: none !important; }
+  .nr { filter: blur(3px) brightness(.72) !important; }   /* static blur on a layer that only translates: painted once, then the compositor moves it */
+  .mt, .ty, .hand, .pen, .rc, .rc-h, .rc-s, .ul, .dstamp, .cring, .ci { mix-blend-mode: normal !important; }
+  .ty, .rc, .rc-h, .rc-s { color: #2a1d12; }
+  .dstamp { -webkit-mask: none; mask: none; }
+  .str { filter: none; }
+  .str-m g[mask] { mask: none; -webkit-mask: none; }
+  .str-m .sm-p { stroke-dashoffset: 0 !important; }
+  .d-lead, .d-vig { will-change: auto; }
+  .d-veil { display: none; }
+  /* the room begins at a wooden ceiling beam: one picture in the page flow (index.html .beam-sep), nothing hides or moves it */
+  .beam-sep { display: block; }
+  .d-veil { --wl: #20180f; --wr: #20180f; --wrr: #20180f; --roomw: 100vw; height: 34vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .it, .ct, .ci, .pin { opacity: 1; transform: none; transition: none; scale: 1; }
+  .ci { opacity: var(--o); }
+  .str .sm-p { stroke-dashoffset: 0; }
+  .d-far, .d-near { translate: none; }
+  .d-dust { animation: none; }
+}
+
+/* the red string on a phone: pictures of a cord laid between the pins (js/descent.js, the rig); they only ever move by transform */
+.cord { display: none; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .cord { display: block; position: absolute; left: 0; top: 0; z-index: 40; width: 100px; height: 8px; margin-top: -4px; transform-origin: 0 50%; will-change: transform; pointer-events: none;
+    background: url("../assets/desc2/cord.webp?v=20261212hp") 0 0 / 100% 100% no-repeat; opacity: 1; }
+  .cord.on { opacity: 1; }
+}
+
+.beam-sep { position: relative; z-index: 3; line-height: 0; box-shadow: 0 4.5vw 6vw rgba(0, 0, 0, .85); }
+.beam-sep img { display: block; width: 100%; height: auto; }
+
+/* no pins and no red thread in the transition */
+.d-pins, .pin, .cord, .str, .str-d, .str-m { display: none !important; }
+
+/* phones: the smaller file, where the browser knows the format */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .d-rim { background-image: image-set(url("../assets/desc2/m/edge-rim.avif?v=20261212hp") type("image/avif"), url("../assets/desc2/edge-rim.webp?v=20261212hp") type("image/webp")); }
+}

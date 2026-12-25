@@ -1,0 +1,1137 @@
+/* ==========================================================================
+   The Work — pinned "interrogation room" with a scrolling paper.
+
+   .work-track is as tall as the pin plus the distance the text has to travel
+   (js/work.js sets --range). .work-pin sticks to the top for that whole
+   distance, so the room stays put while the text moves 1:1 with the page
+   scroll. Before and after, the pin scrolls with the page like any block.
+
+   The room is a fixed-ratio stage; every piece is placed in stage percentages,
+   so the picture scales as one. The lamp, the steam and the dust are driven
+   from js/work.js through --lamp (1 = full light, 0 = dark).
+
+   Mobile browsers grow and shrink the viewport as the address bar hides and
+   shows, and some of them report the "large viewport" units wrongly (taller than
+   what is on screen, so the pinned room slid off the top). So the pin is exactly
+   as tall as the VISIBLE height (--vh, set from window.innerHeight by js/work.js),
+   the room is anchored to its top and the paper to its bottom.
+   ========================================================================== */
+
+
+.work {
+  --room: #17110d;
+  --pen: #1d4f91;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;       /* the text */
+  --display: "Fraunces", "Source Serif 4", Georgia, serif;           /* headings */
+  --label: "IBM Plex Mono", ui-monospace, "Courier New", monospace;  /* stamps, labels, tags */
+  --ink-font: "Rock Salt", "Permanent Marker", cursive;                /* the title chalked on the wall */
+  --marker-font: "Permanent Marker", "Courier Prime", cursive;
+  --title-font: "Caveat Brush", "Caveat", "Permanent Marker", cursive;   /* the paper's title bars, numbers on the sticky notes, company names */
+  --hand: "Caveat", "Courier Prime", cursive;
+  --vh: 100vh; --vh: 100dvh;   /* the visible height; js/work.js overwrites it with window.innerHeight, which every mobile browser gets right */
+  position: relative;
+  background: var(--room);
+  color: var(--ink);
+}
+
+.work-track { height: calc(var(--vh, 100vh) + var(--intro, 0px) + var(--range, 160vh)); }   /* --intro: the scroll the entrance takes (desktop, js/work.js) */
+.work-track { position: relative; }
+.w-anchor { position: absolute; left: 0; top: 0; width: 1px; height: 1px; pointer-events: none; visibility: hidden; }
+.w-anchor-a { top: var(--intro, 0px); }
+.w-anchor-c { top: auto; bottom: var(--vh, 100vh); }
+
+.work-pin {
+  --lamp: 1;       /* how much light there is: the flicker (--flk) times how far the lamp has come on (--on); js/work.js */
+  --flk: 1;
+  --on: 1;
+  --seam: 0;       /* 1 while the room is still sliding in: a soft edge melts its top into the wall of the descent above it */
+  position: sticky;
+  top: 0;
+  height: var(--vh, 100vh);
+  overflow: hidden;
+  background: linear-gradient(#2a1c13, #120c08);
+  isolation: isolate;
+}
+
+.work-pin.is-fade { -webkit-mask-image: linear-gradient(transparent 0, #000 var(--fade, 0px)); mask-image: linear-gradient(transparent 0, #000 var(--fade, 0px)); }
+
+/* ---------- the room ---------- */
+
+/* the wall goes on to the right of the room, behind where the paper will lie: the same dark plaster, falling off into the dark, so while the
+   room stands there alone (before the paper has risen) its right edge dissolves into wall, not into a flat colour */
+.w-back {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  background: url("../assets/work/wall-ext.webp?v=20261212hp") 0 0 / var(--roomw) 100% no-repeat;
+}
+/* the plaster tile is not seamless left to right, so the next copies are mirrored: the edges meet, no vertical line where the room ends */
+.wb-t { position: absolute; top: 0; bottom: 0; left: var(--roomw); width: var(--roomw); background: url("../assets/work/wall-ext.webp?v=20261212hp") 0 0 / 100% 100% no-repeat; scale: -1 1; }
+.wb-t3 { left: calc(var(--roomw) * 2); scale: 1; }
+.wb-fx {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, transparent calc(var(--roomw) * .6), rgba(10, 5, 3, .12) calc(var(--roomw) * 1.2), rgba(8, 4, 2, .28)),
+    linear-gradient(rgba(10, 5, 3, .3), transparent 18%, transparent 70%, rgba(8, 4, 2, .4));
+}
+/* the lamp's light has a long reach: a warm pool on the wall right of the door (it comes up with the lamp) */
+.wb-beam {
+  position: absolute; inset: 0; mix-blend-mode: screen; opacity: calc(var(--lamp) * var(--lamp));
+  background:
+    radial-gradient(ellipse calc(var(--roomw) * .42) 36% at calc(var(--roomw) * .98) 44%, rgba(255, 176, 96, .16), rgba(255, 150, 70, .05) 60%, transparent),
+    radial-gradient(ellipse calc(var(--roomw) * .5) 16% at calc(var(--roomw) * 1.05) 100%, rgba(255, 170, 90, .12), transparent);
+}
+/* the painted end of the room (assets/room/wall-r: ceiling beams, a rusty pipe, peeling plaster, the table going on). Sized so its table top lies
+   exactly on the table top of the room picture (plate: wall ends at 81% of the stage), its left edge dissolves into the room */
+.wb-wall {
+  position: absolute; top: 0; left: calc(var(--roomw) * .3); aspect-ratio: 3 / 2;
+  bottom: calc(-1 * max(0px, (var(--vh, 100svh) - var(--roomh) * .19) / .77 - var(--vh, 100svh)));
+  background: 0 0 / 100% 100% no-repeat;
+  filter: brightness(1.12) saturate(.95);
+  -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 48%, #000 86%, rgba(0, 0, 0, .8));
+          mask-image: linear-gradient(90deg, transparent 18%, #000 48%, #000 86%, rgba(0, 0, 0, .8));
+}
+.w-go .wb-wall { background-image: url("../assets/room/wall-r.webp?v=20261212hp"); }
+/* things on the table: they stand on its top (the table top is .19 of the room's height above the bottom of the screen) */
+.wb-prop { position: absolute; height: auto; filter: brightness(.82) saturate(.92) drop-shadow(3px 5px 4px rgba(0, 0, 0, .6)); }
+.wb-folder { left: calc(var(--roomw) * 1.07); bottom: calc(var(--roomh) * .012); width: calc(var(--roomw) * .15); rotate: -4deg; }
+.wb-papers { left: calc(var(--roomw) * 1.29); bottom: calc(var(--roomh) * .075); width: calc(var(--roomw) * .1); rotate: 6deg; }
+.wb-phone { left: calc(var(--roomw) * 1.4); bottom: calc(var(--roomh) * .07); width: calc(var(--roomw) * .16); }
+.wb-recwrap { left: calc(var(--roomw) * 1.095); bottom: calc(var(--roomh) * .15); width: calc(var(--roomw) * .15); filter: none; }
+.wb-rec { display: block; width: 100%; height: auto; filter: brightness(.82) saturate(.92) drop-shadow(3px 5px 4px rgba(0, 0, 0, .6)); }
+.wb-led { position: absolute; left: 70%; top: 54%; width: 14%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 90, 60, .9), rgba(255, 50, 30, .35) 50%, transparent); mix-blend-mode: screen; animation: rec 2.4s ease-in-out infinite; }
+@keyframes rec { 0%, 100% { opacity: .35; } 45%, 60% { opacity: 1; } }
+.wb-donut { left: calc(var(--roomw) * 1.58); bottom: calc(var(--roomh) * .03); width: calc(var(--roomw) * .1); rotate: -5deg; }
+.wb-lens { left: calc(var(--roomw) * 1.33); bottom: calc(var(--roomh) * .012); width: calc(var(--roomw) * .075); rotate: 18deg; }
+/* red string from the cluster on the left to the scraps, with pins; the positions are measured from the bottom of the screen in the room's units, like the room itself */
+.wb-string { position: absolute; left: calc(var(--roomw) * .9); width: calc(var(--roomw) * .6); bottom: calc(var(--roomh) * .6); height: calc(var(--roomh) * .5); filter: drop-shadow(1px 2px 1px rgba(0, 0, 0, .5)); }
+.wb-pin { position: absolute; width: calc(var(--roomw) * .011); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff8574, #b3262c 55%, #5e0d12); box-shadow: 1px 2px 2px rgba(0, 0, 0, .55); translate: -50% -50%; }
+.wb-pin1 { left: calc(var(--roomw) * .967); bottom: calc(var(--roomh) * .975); }
+.wb-pin2 { left: calc(var(--roomw) * 1.165); bottom: calc(var(--roomh) * .73); }
+.wb-pin3 { left: calc(var(--roomw) * 1.42); bottom: calc(var(--roomh) * .83); }
+.wb-note { position: absolute; display: block; font: 700 calc(var(--roomw) * .02)/1.05 var(--hand); color: #2a1d12; filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, .55)); }
+.wb-sticky {
+  left: calc(var(--roomw) * .93); bottom: calc(var(--roomh) * .86); width: calc(var(--roomw) * .075); padding: calc(var(--roomw) * .014) calc(var(--roomw) * .009) calc(var(--roomw) * .012);
+  background: linear-gradient(170deg, #e2b240, #c98f20); rotate: 4deg; color: #3b2608;
+}
+.wb-scrap {
+  left: calc(var(--roomw) * 1.1); bottom: calc(var(--roomh) * .65); width: calc(var(--roomw) * .13); padding: calc(var(--roomw) * .016) calc(var(--roomw) * .01) calc(var(--roomw) * .01); rotate: -2.5deg;
+  background: linear-gradient(172deg, #bba07a, #a68a5e 70%, #98794e);
+  clip-path: polygon(1% 6%, 9% 1%, 24% 5%, 41% 0, 60% 4%, 78% 0, 99% 5%, 100% 38%, 97% 63%, 100% 95%, 78% 99%, 58% 95%, 37% 100%, 18% 96%, 2% 100%, 0 70%, 3% 40%);
+  text-align: center;
+}
+.wb-ssh { left: calc(var(--roomw) * 1.35); bottom: calc(var(--roomh) * .72); width: calc(var(--roomw) * .14); rotate: 2.8deg; background: linear-gradient(172deg, #c6b08c, #ae956a 70%, #9f8157); font-size: calc(var(--roomw) * .017); }
+.wb-note small { display: block; font-size: .72em; color: #7a1f1c; margin-top: .15em; }
+.wb-tape { position: absolute; left: 32%; top: -.5em; width: 36%; height: 1.5em; background: rgba(224, 205, 150, .45); rotate: -3deg; }
+.wb-chalk {
+  position: absolute; left: calc(var(--roomw) * 1.1); bottom: calc(var(--roomh) * .42); display: block;
+  font: 700 calc(var(--roomw) * .03)/1 var(--hand); color: #efe6d4; opacity: .78; rotate: -4deg; filter: url(#chalk);
+}
+
+/* Desktop: the paper takes the right 58% of the screen at full height; the room is a column on the left. The picture is sized by width
+   (--sw) and stands on the bottom edge, so he fills about 30% of the screen; above it the wall goes on to the top of the screen. */
+.work-pin { --roomw: min(60cqw, calc(var(--vh, 100svh) * 1465 / 1074)); --roomh: calc(var(--roomw) * 1074 / 1465); }
+.w-room {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: var(--roomw);
+  /* the edges dissolve: the left edge of the screen, and the right edge where the paper lies over the picture */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4.5%, #000 84%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 4.5%, #000 84%, transparent);
+}
+.w-ext {
+  position: absolute;
+  left: 0; width: 100%; top: 0;
+  height: calc(var(--vh, 100svh) - var(--roomh) * .8);          /* from the top of the screen to a bit inside the picture */
+  background: url("../assets/work/wall-ext.webp?v=20261212hp") 0 100% / 100% auto repeat-y;
+}
+/* up there the room is darker, the way a room is above its lamp; it dims with the lamp, like the rest of the room */
+.w-ext::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 9, 6, 0), rgba(14, 9, 6, .5) 42%, rgba(14, 9, 6, .92)); }
+.w-ext::after { content: ""; position: absolute; inset: 0; background: #070302; opacity: calc((1 - var(--flk)) * .52 + (1 - var(--on)) * .26); }
+/* the lamp + its cord: one stage-sized, transform-animatable wrapper (.w-lampwrap); the cord reaches up past the top of the stage
+   (the pin clips it) and ends at the cap of the lamp; the swing (js/work.js) rotates .w-lamp inside it about the cord's end */
+.w-lampwrap { inset: 0; pointer-events: none; translate: 0 var(--ld); }   /* --ld: the drop-in (js/work.js): negative = still up above the screen */
+.w-lampwrap picture { display: contents; }
+.w-lampwrap > picture > img { position: absolute; }
+.w-cord {
+  position: absolute;
+  left: calc(var(--pvx) * 1% - 1px); width: 2px;
+  bottom: calc(100% - var(--lpy) * 1%);
+  height: calc(var(--vh, 100svh) * 1.15);
+  background: linear-gradient(90deg, #14100c, #4a3e32 50%, #14100c);
+}
+.w-stage {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  aspect-ratio: 1465 / 1074;
+
+  --k: .9;         /* pose size multiplier */
+  --hxT: 37%;      /* where the head sits across the stage */
+  --hxn: 37;       /* the same, as a bare number */
+  --bT: 14.5%;     /* where the man meets the table (distance from the stage bottom) */
+  --bTn: 14.5;     /* the same, as a bare number */
+  --stw: var(--roomw); --sth: calc(var(--roomw) * 1074 / 1465);   /* the stage's size in px (for things that must not use the box) */
+  --wy: 81;        /* where the wall ends and the table begins (stage %) */
+
+  /* lamp bulb, lamp-shade opening width, mug rim — all in stage % (see the plate) */
+  --lx: 36.3; --ly: 13.2; --lw: 19.5; --bw: 6.3;
+  --rx: 79.9; --ry: 74.1; --rw: 6.7;
+  --px: 71.945; --py: 59.963; --pw: 28.055;   /* the props cut-out: left, top, width */
+  --tx: 74.061; --ty: 69.739; --tw: 13.788;      /* the bare-table patch where the mug stood */
+  --pvx: 36.59; --pvy: 2.235;                  /* where the lamp cord is fixed (stage %) */
+  --lpx: 26.28; --lpy: 2.235; --lpw: 20.27;    /* the lamp layer: left, top, width, and its pivot below */
+  --lppx: 50.8;
+  --cx: 79.45; --cy: 83.5; --cwd: 9.4;          /* mug base (contact shadow): centre x, y, width */
+  --ox: 19.2; --oy: 84.4; --ow: 20.8;      /* the checklist + pen on the table, in front of him: left, top, width */
+  --kx: 47; --ky: 85.6; --kw: 11.2;
+  --kbx: 59.5; --kby: 85.2; --kbr: 8deg;   /* where it lands the second time */ /* (the card on the table: left, top, width) */
+  --dwx: 57.2; --dwy: 41.15; --dww: 6.96; --dwh: 8;   /* the door's little window (stage %): left, top, width, height */
+  --dlx: 53.2; --dly: 80.3; --dlw: 14.9;               /* the strip of light under the door: left, top, width */
+  --smx: 55.57; --smy: 83.99;                          /* the burning end of the cigarette in the ashtray (stage %) */
+  --bx: 36.3;                                  /* where the bulb is right now (stage %), moved by the swing */
+  --sx: 2px;                                   /* shadow push, from the swing */
+  --ld: 0px;                                   /* how far the lamp (and its light) is above its place; 0 = hanging where it should */
+}
+
+.w-stage > * { position: absolute; }
+.w-stage > picture { display: contents; }
+.w-stage > picture > img { position: absolute; }
+.w-plate { inset: 0; width: 100%; height: 100%; }
+.w-stage > picture > .w-plate { -webkit-mask-image: linear-gradient(to bottom, transparent 5.5%, #000 21%); mask-image: linear-gradient(to bottom, transparent 5.5%, #000 21%); }
+.w-poses { inset: 0; z-index: 0; }   /* own stacking context: the pose z-indexes stay inside it, under the props */
+
+.w-pose {
+  position: absolute;
+  height: auto;
+  width: calc(var(--w) * 1% * var(--k));
+  left: calc(var(--hxT) - var(--hx) * var(--w) * 1% * var(--k));
+  bottom: var(--bT);
+  opacity: 0;
+  transform-origin: 50% 100%;
+  /* he breathes: the chest and shoulders swell a touch (--br is driven by js/work.js), and his weight shifts very slightly */
+  scale: calc(1 + var(--br, 0) * .0032) calc(1 + var(--br, 0) * .0078);
+  rotate: calc(var(--sway, 0) * 1deg);
+  /* a paper cut-out: a hair of contact shadow and a soft one that leans away from the lamp as it swings */
+  filter: drop-shadow(0 .5px .7px rgba(10, 5, 2, .55))
+          drop-shadow(var(--sx) 3px 5px rgba(8, 4, 2, .42));
+}
+.w-pose.is-on { opacity: 1; }
+.w-img { display: block; width: 100%; height: auto; }
+.w-lids { position: absolute; height: auto; opacity: 0; pointer-events: none; }
+/* the lamp's light on him: a soft-light wash masked to his own silhouette, brightest on the side nearest the bulb */
+.w-rl {
+  visibility: hidden;                  /* until js/work.js has set --pm (the pose's own silhouette) */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --lgx: calc((var(--bx) - var(--hxn) + var(--hx) * var(--w) * var(--k)) / (var(--w) * var(--k)) * 100%);
+  background: radial-gradient(ellipse 92% 130% at var(--lgx) -22%, #fff1dc 0%, #a39a90 42%, #2b2622 100%);
+  mix-blend-mode: soft-light;
+  opacity: calc(.62 * var(--lamp));
+  -webkit-mask: var(--pm) 0 0 / 100% 100% no-repeat;
+          mask: var(--pm) 0 0 / 100% 100% no-repeat;
+}
+
+/* the man casts a soft shadow on the table */
+.w-shadow {
+  translate: calc((var(--bx) - var(--lx)) * -.9%) 0;
+  left: calc(var(--hxT) - 36% * var(--k));
+  width: calc(72% * var(--k));
+  bottom: calc(var(--bT) - 3.4%);
+  height: 9%;
+  background: radial-gradient(closest-side, rgba(4, 2, 1, .62), rgba(4, 2, 1, .3) 55%, transparent);
+  filter: blur(4px);
+}
+
+.w-lamp {
+  left: calc(var(--lpx) * 1%);
+  top: calc(var(--lpy) * 1%);
+  width: calc(var(--lpw) * 1%);
+  height: auto;
+  transform-origin: calc(var(--lppx) * 1%) 0;
+  rotate: var(--sw, 0deg);
+}
+.w-inter { left: 0; bottom: 0; width: 19%; height: auto; transform-origin: 0 100%; filter: blur(.9px) brightness(.9) sepia(.12); }   /* he is in the foreground, out of focus */
+.w-inter picture { display: contents; }
+.w-ibody { display: block; width: 100%; height: auto; position: relative; z-index: 1; }
+/* his head is four pictures of the same head (rest, a small nod, chin up, cocked), cross-faded: nothing is rotated about a neck, so nothing can come apart
+    at the collar. Everything below the collar is identical in all four, and the body picture overlaps their bottom edge. */
+.w-ihead { z-index: 2; position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 288 / 520; transform-origin: 7% 88%;  }
+.w-ih { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.w-ih.was { opacity: 1; z-index: 1; }
+.w-ih.on { opacity: 1; z-index: 2; transition: opacity .22s linear; }
+
+@keyframes isway { from { transform: rotate(-.18deg); } to { transform: rotate(.22deg); } }   /* idle: he is never perfectly still (tiny: the head pictures overlap the body, so it cannot show a seam) */
+
+/* his shadow on the wall: his own silhouette, blurred, a little bigger (the wall is further back), thrown away from the bulb; the
+   clip keeps it off the table */
+.w-wall { inset: 0; pointer-events: none; clip-path: inset(0 0 calc(100% - var(--wy) * 1%) 0); }
+.w-wallshadow {
+  /* the box is always the whole stage and never changes: the pose's size and place live in the mask (mask-size / mask-position), and the push and
+     the scale are transforms, so changing pose can never shift the layout (it used to size the box from the pose, which counted as layout shift) */
+  position: absolute;
+  inset: 0;
+  background: #000;
+  -webkit-mask: var(--wm) no-repeat;
+          mask: var(--wm) no-repeat;
+  -webkit-mask-size: calc(var(--w, 57.797) * var(--k) * 1%) auto;
+          mask-size: calc(var(--w, 57.797) * var(--k) * 1%) auto;
+  -webkit-mask-position: left calc(var(--stw) * (var(--hxn) - var(--hx, .4379) * var(--w, 57.797) * var(--k)) / 100) bottom calc(var(--sth) * var(--bTn) / 100);
+          mask-position: left calc(var(--stw) * (var(--hxn) - var(--hx, .4379) * var(--w, 57.797) * var(--k)) / 100) bottom calc(var(--sth) * var(--bTn) / 100);
+  filter: blur(5px);
+  transform-origin: calc((var(--hxn) - var(--hx, .4379) * var(--w, 57.797) * var(--k) + var(--w, 57.797) * var(--k) / 2) * 1%) calc(100% - var(--bTn) * 1%);
+  scale: 1.12;
+  translate: calc((var(--hxn) - var(--bx)) * .3%) 0;
+  opacity: calc(.4 * var(--lamp));
+}
+
+/* the mug's contact shadow: pooled right under it, pushed away from the lamp (shifts as the lamp swings) */
+.w-contact {
+  left: calc((var(--cx) - var(--cwd) * .62 - (var(--bx) - var(--lx)) * .5) * 1%);
+  width: calc(var(--cwd) * 1.9%);
+  top: calc((var(--cy) - var(--cwd) * .2) * 1%);
+  aspect-ratio: 5 / 1;
+  background: radial-gradient(closest-side, rgba(6, 3, 1, .72), rgba(6, 3, 1, .38) 52%, transparent);
+  filter: blur(.8px);
+  opacity: calc((.6 + var(--lamp) * .4) * var(--mug));
+  pointer-events: none;
+}
+/* the card on the table; it is lifted away (and the man holds it) in the last pose */
+.w-card {
+  left: calc(var(--kx) * 1%);
+  top: calc(var(--ky) * 1%);
+  width: calc(var(--kw) * 1%);
+  height: auto;
+  transform-origin: 50% 80%;
+  /* it lies mid-table at about the size it has in his hand (the image is already drawn in perspective); the lamp's swing pushes its shadow */
+  transform: rotate(-4deg);
+  filter: drop-shadow(calc(var(--sx) * .8) 2px 2px rgba(6, 3, 1, .55));
+  transition: opacity .24s ease, translate .32s cubic-bezier(.3, 0, .2, 1), scale .32s cubic-bezier(.3, 0, .2, 1), rotate .32s ease;
+  pointer-events: none;
+}
+.w-card.is-b { left: calc(var(--kbx) * 1%); top: calc(var(--kby) * 1%); transform: rotate(var(--kbr)); }
+.w-card.is-off { opacity: 0; translate: 0 -14%; scale: 1.1; rotate: -3deg; }
+/* while he drinks, the mug leaves the table: the mug-less folders underneath stay, the mug layer and its shadow fade out,
+   and a patch of bare table fades in where it stood */
+.w-tpatch { left: calc(var(--tx) * 1%); top: calc(var(--ty) * 1%); width: calc(var(--tw) * 1%); height: auto; pointer-events: none; }   /* the bare table: the mug is its own layer now */
+/* the table mug is its own sprite, drawn at the size of the mug in his hand (the cut-out of the room had it about 20% bigger) and
+   shrunk about the point where it stands on the table */
+.w-mugprops > img { transition: opacity .3s ease; transform-origin: 33.33% 64.44%; scale: .85; }
+.is-tea .w-mugprops > img { opacity: 0; }
+@property --mug { syntax: "<number>"; inherits: true; initial-value: 1; }
+.w-stage { transition: --mug .3s ease; }
+.w-stage.is-tea { --mug: 0; }
+.w-list { left: calc(var(--ox) * 1%); top: calc(var(--oy) * 1%); width: calc(var(--ow) * 1%); height: auto; pointer-events: none; filter: drop-shadow(calc(var(--sx) * .8) 2px 2px rgba(6, 3, 1, .5)); }
+.w-props { position: absolute; pointer-events: none; left: calc(var(--px) * 1%); top: calc(var(--py) * 1%); width: calc(var(--pw) * 1%); height: auto; }
+
+/* ----- the light ----- */
+
+.w-glow {
+  left: calc(var(--lx) * 1%);
+  top: calc(var(--ly) * 1%);
+  width: calc(var(--lw) * 2.7%);
+  aspect-ratio: 5 / 3;
+  translate: -50% calc(-42% + var(--ld));
+  background: radial-gradient(closest-side, rgba(255, 198, 122, .62), rgba(255, 150, 72, .22) 46%, transparent);
+  mix-blend-mode: screen;
+  opacity: calc(var(--lamp) * var(--lamp) * .62);
+  rotate: var(--sw, 0deg);
+  pointer-events: none;
+}
+.w-beam {
+  left: calc((var(--lx) - var(--lw) * 1.7) * 1%);
+  width: calc(var(--lw) * 3.4%);
+  top: calc((var(--ly) + 1.2) * 1%);
+  height: 66%;
+  filter: blur(14px);                                  /* blur the clipped cone (a clip would cut the blur off) */
+  mix-blend-mode: screen;
+  opacity: var(--lamp);
+  translate: 0 var(--ld);
+  rotate: var(--sw, 0deg);
+  pointer-events: none;
+}
+.w-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(36.8% 0, 63.2% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgba(255, 206, 150, .19), rgba(255, 178, 108, .06) 62%, transparent);
+}
+.w-motes {
+  left: calc((var(--lx) - var(--lw) * 1.7) * 1%);
+  width: calc(var(--lw) * 3.4%);
+  top: calc((var(--ly) + 1.2) * 1%);
+  height: 66%;
+  pointer-events: none;
+  opacity: var(--lamp);
+  translate: 0 var(--ld);
+  rotate: var(--sw, 0deg);
+}
+.w-motes i {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: #ffe6c4;
+  box-shadow: 0 0 calc(var(--s) * 2.2) rgba(255, 214, 160, .8);
+  opacity: 0;
+  animation: mote var(--t) ease-in-out var(--d) infinite;
+}
+@keyframes mote {
+  0%   { transform: translate(0, 0);                              opacity: 0; }
+  12%  {                                                          opacity: var(--o); }
+  50%  { transform: translate(var(--dx), calc(var(--dy) * .5));   opacity: calc(var(--o) * .45); }
+  88%  {                                                          opacity: var(--o); }
+  100% { transform: translate(calc(var(--dx) * .2), var(--dy));   opacity: 0; }
+}
+/* the bulb itself dims when the lamp stutters; the whole room dims with it */
+.w-bulb {
+  left: calc(var(--lx) * 1%);
+  top: calc(var(--ly) * 1%);
+  width: calc(var(--bw) * 1%);
+  aspect-ratio: 3 / 1;
+  translate: -50% calc(-50% + var(--ld));
+  background: radial-gradient(closest-side, rgba(38, 17, 6, .96), rgba(38, 17, 6, .7) 62%, transparent);
+  opacity: calc((1 - var(--flk)) * .95 * var(--on));
+  rotate: var(--sw, 0deg);
+  pointer-events: none;
+}
+.w-shade {
+  inset: 0;
+  background: #070302;
+  opacity: calc((1 - var(--flk)) * .52 + (1 - var(--on)) * .26);    /* a flicker dims the room; so does the lamp not being on yet */
+  pointer-events: none;
+}
+.w-vig {
+  inset: 0;
+  background: radial-gradient(125% 95% at calc(var(--bx) * 1%) 30%, transparent 46%, rgba(8, 3, 1, .56));
+  pointer-events: none;
+}
+
+/* ----- the back wall and the table: baked layers (assets/room) laid out in stage % so they scale with the picture ----- */
+
+/* the wall: a door with a barred window, pinned papers joined by red string, chalk notes, torn scraps. It reaches up above the stage
+   (into the .w-ext wall) on a wide screen. It sits above the plate and under his shadow and him. */
+.w-stage > picture > .w-wallprops { left: .0683%; top: -27.4674%; width: 73.0375%; height: auto; pointer-events: none; }
+.w-stage > picture > .w-tableprops { left: 38.7031%; top: 79.4227%; width: 27.099%; height: auto; pointer-events: none; }
+
+/* the hall light that comes through the door's window and under it (it does not dim with the lamp, it has a flicker of its own) */
+.w-dwin, .w-dglow, .w-dleak { pointer-events: none; mix-blend-mode: screen; }
+.w-dwin {
+  left: calc(var(--dwx) * 1%); top: calc(var(--dwy) * 1%); width: calc(var(--dww) * 1%); height: calc(var(--dwh) * 1%);
+  background: radial-gradient(closest-side, rgba(255, 214, 140, .8), rgba(255, 170, 80, .46) 62%, transparent);
+  animation: dwin 7.3s linear infinite;
+}
+.w-dglow {
+  left: calc((var(--dwx) - var(--dww) * 1.2) * 1%); top: calc((var(--dwy) - var(--dwh) * 1.1) * 1%);
+  width: calc(var(--dww) * 3.4%); height: calc(var(--dwh) * 3.6%);
+  background: radial-gradient(closest-side, rgba(255, 170, 80, .34), rgba(255, 140, 60, .12) 58%, transparent);
+  animation: dwin 7.3s linear infinite;
+}
+.w-dleak {
+  left: calc(var(--dlx) * 1%); top: calc(var(--dly) * 1%); width: calc(var(--dlw) * 1%); height: .8%;
+  background: linear-gradient(90deg, transparent, rgba(255, 170, 84, .8) 14%, rgba(255, 206, 140, .95) 50%, rgba(255, 170, 84, .8) 86%, transparent);
+  filter: blur(.8px);
+  box-shadow: 0 .6% 1.4% rgba(255, 150, 60, .5);
+  animation: dwin 7.3s linear infinite;
+}
+@keyframes dwin { 0%, 100% { opacity: .92; } 11% { opacity: 1; } 13% { opacity: .62; } 15% { opacity: .98; } 52% { opacity: .86; } 54% { opacity: .66; } 56% { opacity: .95; } 78% { opacity: 1; } }
+
+/* pools of lamp light: on the back wall around the lamp, and on the table under it */
+.w-pool {
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: calc(var(--lamp) * var(--lamp));
+  background:
+    radial-gradient(ellipse 21% 6.5% at calc(var(--bx) * 1% + 1.5%) 90%, rgba(255, 186, 108, .34), rgba(255, 160, 80, .12) 58%, transparent 78%),
+    radial-gradient(ellipse 28% 30% at calc(var(--bx) * 1% + 3%) 33%, rgba(255, 176, 96, .14), transparent 72%);
+}
+
+/* the cigarette: an ember that breathes, and the smoke over it (js/smoke.js) */
+.w-ember {
+  left: calc(var(--smx) * 1%); top: calc(var(--smy) * 1%); width: 1.7%; aspect-ratio: 1; translate: -50% -50%;
+  background: radial-gradient(closest-side, #fff6dc, #ffb04a 26%, rgba(255, 98, 26, .6) 55%, transparent);
+  mix-blend-mode: screen; pointer-events: none;
+  animation: ember 3.4s ease-in-out infinite;
+}
+@keyframes ember { 0%, 100% { opacity: .78; scale: .9; } 38% { opacity: 1; scale: 1.12; } 62% { opacity: .66; scale: .84; } }
+.w-smoke {
+  left: calc(var(--smx) * 1% - 6%); width: 12%; height: 46%; bottom: calc((100 - var(--smy)) * 1%);
+  mix-blend-mode: screen; pointer-events: none;
+  opacity: calc(.5 + var(--lamp) * .5);
+}
+
+/* the colour of the whole room: warm amber / sepia, like the concept art. A multiply wash takes the blue out of the greys, a soft-light one
+   pushes the lit side toward amber, and a fine grain sits over everything */
+.w-grade {
+  inset: 0; pointer-events: none;
+  mix-blend-mode: multiply;
+  background: linear-gradient(rgba(255, 224, 184, .46), rgba(250, 200, 148, .58));
+}
+.w-grain {
+  inset: 0; pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: .24;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 200px 200px;
+}
+
+.w-steam {
+  left: calc((var(--rx) - var(--rw) * 1.6) * 1%);
+  width: calc(var(--rw) * 3.2%);
+  aspect-ratio: 4 / 2.7;
+  bottom: calc((100 - var(--ry) - .6) * 1%);
+  mix-blend-mode: screen;
+  opacity: calc((.4 + var(--lamp) * .6) * var(--mug));
+  pointer-events: none;
+}
+
+/* dust, age stains and hairline creases over the whole room — the same overlay the hero wears */
+.w-dust {
+  position: absolute;
+  inset: 0;
+  background: 0 0 / 100% 100% no-repeat;
+  opacity: .8;
+  pointer-events: none;
+}
+
+.w-go .w-dust { background-image: url("../assets/img/overlay.webp?v=20261212hp"); }
+
+/* the room slides in from the bottom while the descent's wall is still above it: for that time the top of the room melts into the colours
+   the descent ends in (the same two colours, the same split, as .d-bot in descent.css), so there is no card edge. js/work.js drives --seam
+   (1 while the room is below the top of the screen, 0 once it has locked). */
+.w-seam {
+  position: absolute; z-index: 2; left: 0; right: 0; top: 0;
+  height: calc(var(--vh, 100svh) * .5);
+  pointer-events: none;
+  opacity: var(--seam);
+  background: linear-gradient(90deg, #0f0906 0, #0f0906 calc(var(--roomw) * .83), #281a11 calc(var(--roomw) * 1.04), #281a11);
+  -webkit-mask-image: linear-gradient(#000, rgba(0, 0, 0, .78) 22%, rgba(0, 0, 0, .34) 58%, transparent);
+          mask-image: linear-gradient(#000, rgba(0, 0, 0, .78) 22%, rgba(0, 0, 0, .34) 58%, transparent);
+}
+
+/* ---------- the paper ---------- */
+
+.paper-wrap {
+  position: absolute;
+  z-index: 3;
+  right: max(1.4vw, 14px);
+  top: max(2svh, 14px);
+  bottom: max(2svh, 14px);
+  width: min(58cqw, 1320px);
+}
+/* the sheet's shadow lives on this static backing (the sheet, its older twin and the tail), NOT on the wrapper: the text scrolls
+   inside the wrapper, and a filter there would make the browser repaint the whole scrolling page through it on every frame */
+.paper-shape {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 .8vw 1.2vw rgba(0, 0, 0, .55));
+}
+
+/* the speech-bubble tail, pointing at the man: a torn scrap of the same paper (assets/work/tail-*.webp), tucked under the sheet */
+.paper-shape::before {
+  content: "";
+  position: absolute;
+  left: 1.4%;
+  top: 47%;
+  width: clamp(58px, 5.8vw, 86px);
+  aspect-ratio: 260 / 340;
+  translate: -82% 0;
+  background: 0 0 / 100% 100% no-repeat;
+}
+.w-go .paper-shape::before { background-image: url("../assets/work/tail-d.webp?v=20261212hp"); }
+
+/* the sheet itself is a photographed/painted torn page (assets/work/paper-*.webp); a second, older sheet peeks out from under it */
+.paper-back,
+.paper-under {
+  position: absolute;
+  inset: 0;
+  background: 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.w-go .paper-back,
+.w-go .paper-under { background-image: url("../assets/work/paper-d.webp?v=20261212hp"); }
+.w-go .paper-back::after { -webkit-mask-image: url("../assets/work/paper-d.webp?v=20261212hp"); mask-image: url("../assets/work/paper-d.webp?v=20261212hp"); }
+/* the sheet shows up once its picture is in (js/work.js), never as an empty box */
+.paper-wrap { transition: opacity .45s ease; }
+.w-choreo .paper-wrap { will-change: transform; transform-origin: 50% 100%; }   /* it rises from the bottom of the screen (js/work.js) */
+.work:not(.w-paper) .paper-wrap { opacity: 0; }
+.paper-under {
+  inset: -1.2% -2.2% -2.4% 1.6%;
+  rotate: 1.4deg;
+  scale: -1 -1;
+  filter: brightness(.78) saturate(.85) contrast(1.05);
+}
+/* a gloss of the lamp across the top of the sheet and a dark crease where it was folded */
+.paper-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  -webkit-mask: 0 0 / 100% 100% no-repeat;   /* the gloss stays on the sheet: it used to show as a grey bar where the torn top edge dips */
+          mask: 0 0 / 100% 100% no-repeat;
+  background:
+    linear-gradient(to bottom, transparent 0 49.6%, rgba(70, 38, 14, .14) 50%, rgba(255, 240, 220, .22) 50.5%, transparent 51.2%),
+    radial-gradient(90% 40% at 20% 0%, rgba(255, 244, 226, .38), transparent 70%),
+    radial-gradient(70% 50% at 100% 100%, rgba(60, 28, 10, .22), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+
+.tape { position: absolute; z-index: 2; height: auto; pointer-events: none; filter: drop-shadow(0 1px 1px rgba(40, 20, 8, .35)); }
+.tape-l { left: 5%;  top: -16px; width: clamp(54px, 5.6vw, 84px); rotate: -9deg; }
+.tape-r { right: 4%; top: -14px; width: clamp(38px, 3.8vw, 56px); rotate: 12deg; }
+
+.paper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(34px, 3.6vw, 70px) clamp(40px, 4.6vw, 88px) clamp(28px, 3vw, 52px);
+}
+
+/* typed case-file line above the title */
+.case {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 clamp(14px, 1.6vw, 26px);
+  font: 500 clamp(.6rem, .78vw, .82rem)/1 var(--label);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(31, 26, 22, .58);
+}
+.case-r {
+  padding: .35em .7em .28em;
+  border: 1.5px solid #a8242a;
+  border-radius: 2px;
+  color: #a8242a;
+  rotate: 2.5deg;
+  mix-blend-mode: multiply;
+  -webkit-mask: var(--worn, none) 0 0 / 128px;
+          mask: var(--worn, none) 0 0 / 128px;
+}
+
+/* "The Work": chalked on the wall of the room, left of the lamp, not printed on the paper. Rough edges, a grainy stick and uneven
+   pressure come from the #chalk filter (index.html); the smudge is where the chalk was wiped, the crumbs fell off the stick. */
+.w-title {
+  position: absolute;
+  z-index: 3;
+  left: 3.6%;
+  bottom: calc(var(--roomh) * .955);
+  margin: 0;
+  font: 400 calc(var(--roomw) * .05)/1 var(--ink-font);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  color: #f3eddf;
+  rotate: -3deg;
+  transform-origin: 0 100%;
+  filter: url(#chalk);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .6s ease .15s;
+}
+.work.w-paper .w-title { opacity: 1; }
+.w-title::before {            /* the wiped patch of old chalk behind the letters */
+  content: ""; position: absolute; z-index: -1; left: -.35em; right: -.25em; top: -.3em; bottom: -.55em;
+  background:
+    radial-gradient(ellipse 60% 55% at 38% 52%, rgba(243, 237, 223, .13), transparent 72%),
+    linear-gradient(172deg, transparent 22%, rgba(243, 237, 223, .06) 30%, transparent 44%, rgba(243, 237, 223, .05) 58%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 40%, transparent 100%); mask-image: radial-gradient(ellipse 52% 50% at 50% 50%, #000 40%, transparent 100%);
+}
+.w-title::after {             /* crumbs of chalk under the line */
+  content: ""; position: absolute; left: 6%; width: 86%; top: 1.08em; height: .5em;
+  background:
+    radial-gradient(circle at 8% 40%, #f3eddf 0 1.3px, transparent 1.9px),
+    radial-gradient(circle at 21% 72%, rgba(243, 237, 223, .8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 37% 30%, #f3eddf 0 1.5px, transparent 2.1px),
+    radial-gradient(circle at 52% 80%, rgba(243, 237, 223, .7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 63% 45%, #f3eddf 0 1.2px, transparent 1.8px),
+    radial-gradient(circle at 78% 68%, rgba(243, 237, 223, .75) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 91% 28%, #f3eddf 0 1px, transparent 1.6px);
+}
+.w-title svg { position: absolute; left: 1%; bottom: -.22em; width: 98%; height: .2em; overflow: visible; }
+
+/* the reading window: text moves inside it, edges fade */
+.paper-win {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  margin-right: clamp(10px, 1.5vw, 20px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 6%, #000 92%, transparent 100%);
+}
+.flow {
+  position: relative;
+  padding: 6% 0 14%;
+  will-change: transform;
+  --fs: clamp(1rem, 1.12vw, 1.4rem);
+  --gut: calc(var(--fs) * 9.6);                  /* the left gutter holds each exhibit's label and heading */
+  font: 400 var(--fs)/1.56 var(--serif);
+  font-optical-sizing: auto;
+  font-variant-numeric: lining-nums;
+  hyphens: manual;
+  text-wrap: pretty;
+  color: #2a211b;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* scroll progress: a red pin travelling down a dotted string */
+.paper-prog { position: absolute; right: clamp(20px, 2.6vw, 36px); top: 24%; bottom: 11%; width: 12px; pointer-events: none; }
+.paper-prog::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 2px dotted rgba(31, 26, 22, .38); }
+.paper-prog i {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--p, 0) * (100% - 12px));
+  width: 12px; height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff7a6a, #b3262c 55%, #6e0f14);
+  box-shadow: 1px 2px 2px rgba(40, 10, 6, .5);
+}
+
+/* ----- typed, inked, marked-up text ----- */
+
+.chunk { display: flow-root; }
+/* a case file: the label, heading and date stand in a gutter on the left, the text next to them */
+.chunk > .ex, .chunk > h3, .chunk > .meta { float: left; clear: left; width: var(--gut); box-sizing: border-box; }
+.chunk > h3 { width: fit-content; max-width: var(--gut); }   /* the highlighter stays under the words, not the whole gutter */
+.chunk > :not(.ex):not(h3):not(.meta) { margin-left: calc(var(--gut) + 2.4em); }
+.chunk > .note { margin-left: calc(var(--gut) + 2.4em + 1.4em) !important; }
+.chunk > .w-cta { margin-left: calc(var(--gut) + 2.4em); }
+.chunk + .chunk { margin-top: 3.8em; }
+.chunk + .chunk::before {
+  content: "";
+  display: block;
+  height: 14px;
+  margin-bottom: 2.4em;
+  opacity: .5;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14'%3E%3Cpath d='M0 8 C 6 2, 10 2, 15 8 S 25 14, 30 8 S 40 2, 45 8 S 55 14, 60 8' fill='none' stroke='%231c1917' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 0 50% / 60px 14px repeat-x;
+}
+
+.ex {
+  margin: 0 0 .15em;
+  font: 500 .62em/1 var(--label);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #a8242a;
+}
+.ex::before { content: "\2731\00a0"; }
+
+.flow h3 {
+  display: inline-block;
+  margin: 0 0 .55em -.12em;
+  padding: 0 .2em;
+  font: 700 1.45em/1.16 var(--display);
+  letter-spacing: -.005em;
+  rotate: -.8deg;
+  background: linear-gradient(98deg, rgba(240, 166, 35, 0) 0, rgba(240, 166, 35, .62) 3%, rgba(240, 166, 35, .55) 96%, rgba(240, 166, 35, 0) 100%) 0 78% / 100% 42% no-repeat;
+}
+.flow p { margin: 0 0 1.2em; }
+.flow b, .flow strong { font-weight: 700; }
+
+/* date + place: a rubber stamp next to the typed company name */
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1em; margin: -.1em 0 1em !important; font-weight: 700; font-size: .94em; }
+b.stamp {
+  display: inline-block;
+  padding: .22em .65em .16em;
+  border: 2px solid #a8242a;
+  border-radius: 3px;
+  font: 500 .78em/1.1 var(--label);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #a8242a;
+  text-shadow: none;
+  rotate: -2.5deg;
+  mix-blend-mode: multiply;
+  -webkit-mask: var(--worn, none) 0 0 / 150px;
+          mask: var(--worn, none) 0 0 / 150px;
+}
+
+/* highlighter, red-pen circles and a ballpoint note in the margin */
+.flow mark {
+  color: inherit;
+  padding: .02em .25em;
+  margin: 0 -.1em;
+  background: linear-gradient(100deg, rgba(240, 166, 35, 0) 0, rgba(240, 166, 35, .68) 5%, rgba(240, 166, 35, .52) 95%, rgba(240, 166, 35, 0) 100%);
+  border-radius: .35em .9em .45em .8em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.circle {
+  padding: .2em .55em;
+  margin: 0 -.2em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M16 36 C 6 14, 64 4, 118 6 S 198 14, 191 34 S 124 58, 70 54 S 2 46, 22 20 S 70 8, 96 9' fill='none' stroke='%23c0262c' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.note {
+  display: flex;
+  align-items: flex-end;
+  gap: .4em;
+  margin: .1em 0 1.1em 1.4em !important;
+  font: 700 1.5em/1 var(--hand);
+  color: var(--pen);
+  rotate: -2.4deg;
+  text-shadow: none;
+}
+.note svg { flex: none; width: 2.3em; height: 1.1em; margin-bottom: .15em; }
+
+.flow ul { list-style: none; margin: 0 0 1em; padding: 0; }
+.flow li { position: relative; margin: .4em 0; padding-left: 1.75em; }
+.flow li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .2em;
+  width: 1.15em; height: 1.15em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13 C 6 15, 8 18, 9.5 20.5 C 12 12, 16 6, 22 2.5' fill='none' stroke='%23b3262c' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* the "role" rows, like the sticky-note tags in the picture */
+.flow .roles { display: grid; gap: .6em; margin-top: 1.3em; }
+.flow .roles li { display: grid; grid-template-columns: 1.6em 1fr auto; align-items: center; gap: .7em; margin: 0; padding: 0; }
+.flow .roles li::before { display: none; }
+.roles svg { width: 1.5em; height: 1.5em; }
+.roles span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.tag {
+  display: inline-block;
+  padding: .16em .8em .12em;
+  background: linear-gradient(#f7b73c, #ee9b1c);
+  font: 600 .74em/1.2 var(--label);
+  text-shadow: none;
+  rotate: -2.5deg;
+  clip-path: polygon(1% 14%, 6% 2%, 40% 6%, 72% 0, 97% 6%, 100% 40%, 98% 92%, 70% 100%, 33% 94%, 4% 100%, 0 62%);
+  filter: drop-shadow(0 1px 1px rgba(60, 30, 10, .4));
+}
+.roles li:nth-child(2) .tag { rotate: 1.6deg; }
+.roles li:nth-child(3) .tag { rotate: -1deg; }
+
+.w-cta { --u: 1px; margin-top: 1.4em; }
+.w-cta .btn { width: 218px; font-size: 18px; height: 56px; }
+
+/* ---------- mobile / portrait: the room on top, the paper across the bottom ---------- */
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .w-room { display: contents; }
+  .chunk > .ex, .chunk > h3, .chunk > .meta { float: none; width: auto; max-width: none; }
+  .chunk > h3 { width: auto; }
+  .chunk > :not(.ex):not(h3):not(.meta), .chunk > .w-cta { margin-left: 0; }
+  .chunk > .note { margin-left: 1.4em !important; }
+  .chunk + .chunk { margin-top: 5.3em; }              /* + the last element's own bottom margin above the line = what is below it, so the wavy line sits in the middle */
+  .chunk + .chunk::before { margin-bottom: 6.5em; }
+  .w-ext, .w-cord, .w-seam, .w-back { display: none; }
+  .w-stage > picture > .w-plate { -webkit-mask-image: none; mask-image: none; }
+  .w-stage {
+    width: 100cqw;
+    left: 50%;
+    bottom: auto;
+    top: -6cqw;                           /* trims a sliver of wall and torn border so the whole table shows */
+    width: 100cqw;
+    aspect-ratio: 1 / 1;
+    translate: -50% 0;
+    -webkit-mask-image: none; mask-image: none;
+    --k: 1.3;
+    --hxT: 50%; --hxn: 50;
+    --bT: 25%; --bTn: 25;
+    --stw: 100cqw; --sth: 100cqw;
+    --wy: 70;
+    --lx: 50; --ly: 14.4; --lw: 26.4; --bw: 8.4;
+    --rx: 77.4; --ry: 67.4; --rw: 11.4;
+    --px: 62.2; --py: 53.8; --pw: 40.039;
+    --tx: 67.090; --ty: 60.645; --tw: 19.141;      /* bare-table patch (plate-m coordinates) */
+    --pvx: 50.78; --pvy: 2.54;
+    --lpx: 36.13; --lpy: 2.54; --lpw: 27.83; --lppx: 52.6;
+    --cx: 77.5; --cy: 78.2; --cwd: 14.6;
+    --kx: 50.5; --ky: 76.5; --kw: 22;
+    --kbx: 61; --kby: 78; --kbr: 11deg;
+    --bx: 50;
+    --dwx: 83.55; --dwy: 30.96; --dww: 9.2; --dwh: 7.8;
+    --dlx: 78.4; --dly: 69.2; --dlw: 19.6;
+    --smx: 53.76; --smy: 74.6;
+  }
+  .w-stage > picture > .w-wallprops { left: 1.8555%; top: 4.5898%; width: 98.1445%; }
+  .w-stage > picture > .w-tableprops { left: 37.5977%; top: 70.0195%; width: 35.8398%; }
+  .w-smoke { left: calc(var(--smx) * 1% - 11%); width: 22%; height: 44%; }
+  .w-ember { width: 1.9%; }
+  .w-list { display: none; }   /* the phone's plate still has its checklist painted in */
+  .w-inter { width: 20%; bottom: -2.6%; }
+  .w-go .w-dust { background-image: url("../assets/img/overlay-m.webp?v=20261212hp"); background-size: 100% 100%; }
+
+  /* The room is a square the width of the screen; the paper takes everything under it. It is anchored to the SMALL
+     viewport, so it never slides under the address bar, whatever the bar is doing. */
+  .paper-wrap {
+    right: 1.4vw;
+    left: 1.4vw;
+    width: auto;
+    top: 85cqw;
+    height: auto;
+    bottom: 0;
+  }
+  /* the speech-bubble tail, pointing up at the man */
+  .w-go .paper-shape::before {
+    left: 37%;
+    top: 0;
+    width: 76px;
+    aspect-ratio: 340 / 260;
+    translate: 0 -76%;
+    background-image: url("../assets/work/tail-m.webp?v=20261212hp");
+  }
+  .w-go .paper-back, .w-go .paper-under { background-image: url("../assets/work/paper-m.webp?v=20261212hp"); }
+  .w-go .paper-back::after { -webkit-mask-image: url("../assets/work/paper-m.webp?v=20261212hp"); mask-image: url("../assets/work/paper-m.webp?v=20261212hp"); }
+  .paper { padding: 31px 22px 12px; }
+  .case { font-size: .56rem; margin-bottom: 6px; }
+  .flow { font-size: clamp(.94rem, 4.05vw, 1.08rem); line-height: 1.5; padding: 2% 0 7%; }
+  .paper-win { margin-right: 6px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 96%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 3%, #000 96%, transparent 100%); }
+  .w-title { left: 4cqw; bottom: auto; top: 4.6cqw; font-size: 5.3cqw; }
+  .w-cta .btn { width: 200px; height: 52px; font-size: 17px; }
+  .paper-prog { top: 20%; bottom: 6%; right: 10px; }
+}
+
+/* phones: no drifting dust motes and no pulsing window glow (each one is an animation the browser restyles every frame) */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .w-motes { display: none; }
+  .w-dwin, .w-dglow, .w-dleak { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-motes { display: none; }
+  .w-dwin, .w-dglow, .w-dleak, .w-ember { animation: none; }
+  .w-ihead { animation: none; }
+  .wb-led { animation: none; opacity: .8; }
+}
+
+.w-rl.on { visibility: visible; }
+
+/* the ashtray is gone from the table */
+.w-ember, .w-smoke { display: none !important; }
+
+/* "The Work": a graffiti title (white, painted), a picture, so it stays crisp and cheap */
+.w-title { filter: none; font-size: 0; rotate: -2.5deg; width: calc(var(--roomw) * .24); bottom: calc(var(--roomh) * .925); }
+.w-title::before, .w-title::after { display: none; }
+.w-title img { display: block; width: 100%; height: auto; opacity: .9; }
+.w-title .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .w-title { width: 29cqw; left: 5cqw; top: 8cqw; bottom: auto; }
+}
+
+/* ---------- the summary as a profile: lead line, stat cards, ticked lines, tool tags ---------- */
+.flow .lead { font-family: var(--display); font-weight: 600; font-size: 1.12em; line-height: 1.38; margin-bottom: 1em; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4em; margin: .2em .7em 1.6em .1em; }
+.stat {
+  position: relative; aspect-ratio: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 26% 6% 12%; rotate: -2.2deg; isolation: isolate;
+}
+/* the note and its shadow are a layer behind the text: with the filter on the box itself Chrome could drop the letters inside it */
+.stat::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--note) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 .12em .12em rgba(50, 30, 10, .42)) drop-shadow(0 .5em .7em rgba(50, 30, 10, .22));
+}
+.stat:nth-child(1) { }
+.w-go .stat:nth-child(1) { --note: url("../assets/work/stk1.webp?v=20261212hp"); }
+.stat:nth-child(2) { rotate: 1.8deg; translate: 0 .35em; }
+.w-go .stat:nth-child(2) { --note: url("../assets/work/stk2.webp?v=20261212hp"); }
+.stat:nth-child(3) { rotate: -1deg; }
+.w-go .stat:nth-child(3) { --note: url("../assets/work/stk3.webp?v=20261212hp"); }
+.stat b { display: block; font: 400 2.9em/.95 var(--title-font); color: #7d1d22; letter-spacing: -.01em; }
+.stat:nth-child(2) b { color: #1d3f78; }
+.stat:nth-child(3) b { color: #7d1d22; }
+.stat span { display: block; margin-top: .25em; font: 700 .95em/1.02 var(--hand); color: rgba(31, 26, 22, .82); overflow-wrap: anywhere; }
+.flow .picks { margin-bottom: 1.1em; }
+.flow .picks li { margin: 1.65em 0; }
+.flow .chips { display: flex; flex-wrap: wrap; gap: .4em .5em; margin: 0 0 1.2em; }
+.flow .chips li {
+  margin: 0; padding: .2em .7em .16em; font: 500 .74em/1.3 var(--label); letter-spacing: .03em;
+  background: rgba(31, 26, 22, .07); border: 1px solid rgba(31, 26, 22, .3); border-radius: 99px;
+}
+.flow .chips li::before { display: none; }
+
+/* the summary opens the paper: no "Exhibit A" tag, a bigger title */
+.chunk > .ex { display: none; }
+.chunk[data-kind="bio"] > h3 { font-size: 1.95em; margin-bottom: .5em; }
+
+/* title bars: a marker, a bit more fun than the serif */
+.flow h3 { font: 400 2em/1.08 var(--title-font); letter-spacing: .01em; }
+.chunk[data-kind="bio"] > h3, .chunk > h3.sec { font-size: 2.6em; }
+
+/* inside "Work experience" the job titles are the sub-heads */
+.chunk > h3.sec { display: block; width: fit-content; margin-bottom: .7em; }
+.chunk > h3.role { font: 700 1.4em/1.18 var(--display); letter-spacing: -.005em; }
+.chunk > h3.sec + h3.role { margin-top: 0; }
+
+/* the company: a round sticker + the name in marker + a hand-drawn arrow to a note about it */
+.co { display: flex; align-items: flex-start; gap: .9em; margin: .4em 0 1.5em; }
+.logo {
+  flex: none; position: relative; width: 4.3em; height: 4.3em; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: #fffdf6; border: .28em solid #fffdf6; box-sizing: border-box; rotate: -7deg;
+  box-shadow: 0 0 0 1px rgba(60, 40, 20, .18), 0 .15em .25em rgba(50, 30, 10, .4), 0 .5em .8em rgba(50, 30, 10, .2);
+}
+.logo img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: transparent; }
+.logo::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(135deg, rgba(255, 255, 255, .55) 0, rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 70%, rgba(60, 40, 20, .14) 100%); pointer-events: none; }
+.logo.mono { width: 2.05em; height: 2.05em; background: #a8242a; color: #fff6e2; font: 400 2.1em/1 var(--title-font); border-color: #fffdf6; border-width: .13em; }
+.co-t { min-width: 0; padding-top: .1em; }
+.co-n { display: block; font: 400 2.4em/1.02 var(--title-font); letter-spacing: .005em; color: #1f1a16; rotate: -1.2deg; transform-origin: 0 50%; }
+.co-note { display: flex; align-items: flex-start; gap: .3em; margin: .15em 0 0 .6em !important; font: 700 1.3em/1.1 var(--hand); color: var(--pen); rotate: -1.5deg; text-shadow: none; }
+.co-note svg { flex: none; width: 1.7em; height: 1.6em; margin-top: -.2em; }
+.chunk > h3.role { margin-top: .2em; }
+.chunk[data-kind="job"] > .meta { margin-bottom: 1.4em !important; }
+.chunk[data-kind="job"] li { margin: .7em 0; }
+
+/* more air everywhere in the paper: it read like a wall of text */
+.flow p { margin-bottom: 1.8em; }
+.flow li { margin: 1.1em 0; }
+.chunk[data-kind="job"] li { margin: 1.5em 0; }
+.flow ul { margin-bottom: 1.6em; }
+.flow h3 { margin-bottom: .8em; }
+
+/* the summary's ticked lines: double the air between them and before the tool tags */
+.flow .picks li { margin: 3.3em 0; }
+.flow .picks li:first-child { margin-top: 1.4em; }
+.flow .picks li:last-child { margin-bottom: 0; }
+.flow .picks { margin-bottom: 3.3em; }
+
+/* desktop: the same balance (the paragraph's own 1.8em bottom margin counts above the line) */
+@media (min-width: 761px) and (min-aspect-ratio: 10001/10000) {
+  .chunk + .chunk { margin-top: 2.6em; }
+  .chunk + .chunk::before { margin-bottom: 4.4em; }
+}
+
+/* the job header, dense: logo | company, the arrow note, then the role with its dates on one line */
+.jobhead { display: flex; align-items: center; gap: .85em; margin: .2em 0 1em; }
+.jobhead .logo { width: 3.6em; height: 3.6em; align-self: flex-start; margin-top: .15em; }
+.jobhead .logo.mono { width: 1.75em; height: 1.75em; }
+.jobhead .co-n { font: 700 1.5em/1.12 var(--display); letter-spacing: -.01em; rotate: 0deg; }
+.jobhead .co-note { margin: .1em 0 .45em .1em !important; font-size: 1.12em; rotate: -1deg; }
+.jobhead .co-note svg { width: 1.3em; height: 1.2em; margin-top: -.1em; }
+.jobhead .rolerow { display: flex; flex-wrap: wrap; align-items: center; gap: .3em .8em; margin: 0 !important; }
+.jobhead .rolerow .role { font: 600 1.12em/1.2 var(--serif); padding: 0 .25em; background: linear-gradient(98deg, rgba(240, 166, 35, 0) 0, rgba(240, 166, 35, .55) 4%, rgba(240, 166, 35, .5) 96%, rgba(240, 166, 35, 0) 100%) 0 80% / 100% 40% no-repeat; }
+.jobhead .rolerow .stamp { font-size: .68em; }
+.chunk[data-kind="job"] li { margin: 1.1em 0; }
+.chunk[data-kind="job"] > .jobhead + ul { margin-top: .4em; }
+
+.logo.pad img { object-fit: contain; padding: 13%; background: #fffdf6; box-sizing: border-box; }
+.flow p.course { margin-bottom: .6em; font: 700 1.2em/1.1 var(--hand); color: var(--pen); rotate: -1deg; }
+.chunk[data-kind="education"] > .jobhead { margin-bottom: 1.2em; }
+
+/* off screen = frozen (js/main.js): no restyle / repaint from animations nobody can see */
+.idle, .idle *, .idle *::before, .idle *::after { animation-play-state: paused !important; }
+
+/* only the pose on show carries its lamp-light overlay (a masked soft-light layer per pose, all restyled/repainted on every lamp flicker, was the biggest repaint cost) */
+.w-pose:not(.is-on) .w-rl { display: none; }
+
+/* skills: every skill is a sticky note with its logo; each group is a row you swipe sideways */
+.flow .skg { margin: 2.2em 0 .2em; font: 400 1.45em/1.1 var(--title-font); color: #1d3f78; letter-spacing: .01em; }
+.flow .skrow {
+  display: flex; align-items: flex-start; gap: .2em; list-style: none; margin: 0 -1.2em 1.2em 0; padding: .9em 1.2em 1.1em .35em;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y;
+}
+.flow .skrow::-webkit-scrollbar { display: none; }
+.flow .skrow:focus-visible { outline: 2px dashed rgba(29, 63, 120, .6); outline-offset: 2px; }
+.flow .sk {
+  flex: 0 0 auto; box-sizing: border-box; width: 6.6em; height: 6.9em; margin: 0; padding: 1.5em .5em .5em; scroll-snap-align: start;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .55em; text-align: center;
+  position: relative; isolation: isolate; rotate: -1.6deg;
+}
+.flow .sk::before { display: none; }
+.flow .sk::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--note) center / 100% 100% no-repeat; filter: drop-shadow(0 .25em .3em rgba(0, 0, 0, .28)); }
+.flow .sk.n0 { }
+.w-go .flow .sk.n0 { --note: url("../assets/work/stk1.webp?v=20261212hp"); }
+.flow .sk.n1 { rotate: 1.4deg; translate: 0 .3em; }
+.w-go .flow .sk.n1 { --note: url("../assets/work/stk2.webp?v=20261212hp"); }
+.flow .sk.n2 { rotate: -.6deg; }
+.w-go .flow .sk.n2 { --note: url("../assets/work/stk3.webp?v=20261212hp"); }
+.flow .sk-logo {
+  box-sizing: border-box; width: 3.2em; height: 3.2em; flex: 0 0 auto; display: block; object-fit: contain; padding: .65em;
+  background: #fffdf6; border-radius: 50%; border: 1px solid rgba(31, 26, 22, .12); box-shadow: 0 .12em .3em rgba(0, 0, 0, .3), inset 0 0 0 .14em #fff;
+}
+.flow .sk-logo.mono { display: grid; place-items: center; padding: 0; width: 2.14em; height: 2.14em; font: 400 1.5em/1 var(--title-font); color: #7d1d22; }
+.flow .sk-n { font: 700 .92em/1.05 var(--hand); color: rgba(31, 26, 22, .88); overflow-wrap: anywhere; }
+
+/* skills, compact: smaller notes, tighter rows */
+.flow .skg { margin: .9em 0 0; font-size: 1.15em; }
+.flow .skrow { margin-bottom: .3em; padding: .4em 1.2em .5em .2em; gap: 0; }
+.flow .sk { width: 4.7em; height: 5em; padding: 1em .35em .3em; gap: .3em; }
+.flow .sk-logo { width: 2.5em; height: 2.5em; padding: .5em; }
+.flow .sk-logo.mono { width: 2.08em; height: 2.08em; font-size: 1.2em; }
+.flow .sk-n { font-size: .78em; }
+.flow .sk { height: 5.5em; padding-top: .95em; } .flow .sk-n { line-height: 1.05; }
+/* a label never takes more than two lines: what does not fit ends in an ellipsis */
+.flow .sk-n { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; max-width: 100%; max-height: 2.15em; text-overflow: ellipsis; overflow-wrap: anywhere; word-break: break-word; font-size: .74em; }
+
+/* the highlight follows the words of each line (an inline run), not the whole box of a wrapped line */
+.jobhead .rolerow { display: block; }
+.jobhead .rolerow .role { display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; background-size: 100% 42%; background-position: 0 86%; }
+.jobhead .rolerow .stamp { display: inline-block; margin: .5em 0 0 .2em; }
+
+/* same airy rhythm as the summary everywhere: bullets and paragraphs of jobs, education and the rest */
+.chunk[data-kind="job"] li, .chunk[data-kind="education"] li:not(.sk), .flow .langs li { margin: 3.3em 0; }
+.chunk[data-kind="job"] li:first-child, .flow .langs li:first-child { margin-top: 1.4em; }
+.chunk[data-kind="job"] li:last-child, .flow .langs li:last-child { margin-bottom: 0; }
+.chunk[data-kind="job"] > ul, .flow .langs { margin-bottom: 3.3em; }
+.flow .chips li, .flow .skrow li { margin: 0; }
+.chunk[data-kind="job"] > p:not(.ex), .chunk[data-kind="education"] > p:not(.ex):not(.course), .chunk[data-kind="job"] .jobhead + p { margin-bottom: 3.3em; }
+.chunk .chips li, .chunk .chips li:first-child, .chunk .chips li:last-child { margin: 0; }
+.flow .langs li, .flow .langs li:first-child, .flow .langs li:last-child { margin: .45em 0; }
+.flow .langs { margin-bottom: 1.2em; }
+
+/* the call to action: oversized, the full width of the paper */
+.w-cta { margin-top: 2.4em; }
+.w-cta .btn { display: grid; width: 100%; height: 84px; font-size: 26px; }
+.w-cta .btn-label svg { width: 1.3em; height: 1.3em; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .w-cta .btn { width: 100%; height: 22cqw; max-height: 104px; font-size: clamp(28px, 8cqw, 36px); } }
+.flow .chunk .chips li:not(.x), .flow .chunk .chips li:not(.x):first-child, .flow .chunk .chips li:not(.x):last-child { margin: 0; }
+.flow .chunk .chips { gap: .3em .35em; }
+
+/* what matters in a paragraph: bold, drawn with a different pen each time */
+.flow strong.em { font-weight: 700; color: #1f1a16; }
+.flow strong.em-hl {
+  padding: .02em .22em; margin: 0 -.08em; border-radius: .35em .9em .45em .8em;
+  background: linear-gradient(100deg, rgba(240, 166, 35, 0) 0, rgba(240, 166, 35, .68) 5%, rgba(240, 166, 35, .52) 95%, rgba(240, 166, 35, 0) 100%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.flow strong.em-ul { text-decoration: underline wavy #b3262d; text-decoration-thickness: .1em; text-underline-offset: .24em; text-decoration-skip-ink: none; }
+.flow strong.em-circle { padding: .1em .45em; margin: 0 -.15em; border-radius: 50% / 60%; box-shadow: inset 0 0 0 .1em rgba(179, 38, 45, .85); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* desktop: the verdict is one full page of the paper; the text and the button are big */
+.w-choreo .chunk[data-verdict] .w-cta { margin-top: 2.2em; }
+.w-choreo .chunk[data-verdict] .w-cta .btn { height: clamp(120px, 17vh, 190px); font-size: 46px; }
+.w-choreo .chunk[data-verdict] .w-cta .btn-label svg { width: 1.2em; height: 1.2em; }
+
+/* desktop: headings are ordinary headings above the text (no left gutter: the text takes the full width of the sheet), and less empty paper above the first line */
+@media (min-width: 761px) and (min-aspect-ratio: 10001/10000) {
+  .chunk > .ex, .chunk > h3, .chunk > .meta, .chunk > .jobhead { float: none; width: auto; max-width: none; }
+  .chunk > h3 { width: fit-content; }
+  .chunk > :not(.ex):not(h3):not(.meta), .chunk > .w-cta { margin-left: 0; }
+  .chunk > .note { margin-left: 1.4em !important; }
+  .paper { padding-top: clamp(20px, 2.1vw, 40px); }
+  .case { margin-bottom: clamp(4px, .5vw, 8px); }
+  .flow { padding-top: 1.5%; }
+  .paper-win { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 92%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 92%, transparent 100%); }
+  .paper-wrap { top: -3.6svh; bottom: -3.6svh; }                    /* the torn edges stay, but half of each is off the screen */
+  .paper { padding-top: calc(clamp(20px, 2.1vw, 40px) + 3.6svh + 6px); padding-bottom: clamp(4px, .6vw, 10px); }
+  .flow { --fs: clamp(1.1rem, 1.3vw, 1.6rem); }
+}
+
+/* bigger section titles and sticky-note numbers / labels */
+.chunk[data-kind="bio"] > h3, .chunk > h3.sec { font-size: 3.5em; }
+.stat b { font-size: 4.6em; }
+.stat span { font-size: 1.5em; line-height: 1.05; margin-top: .3em; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .chunk[data-kind="bio"] > h3, .chunk > h3.sec { font-size: 3em; }
+  .stat b { font-size: 3.4em; }
+  .stat span { font-size: 1.15em; }
+}
+
+/* every section title is the same size (job titles inside "Work experience" stay smaller) */
+.chunk > h3:not(.role) { font-size: 3.5em; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .chunk > h3:not(.role) { font-size: 3em; } .chunk[data-verdict] > h3 { font-size: 2em; } }
+
+/* set when the section starts loading (js/work.js) */
+.w-go { --worn: url("../assets/work/worn.webp?v=20261212hp"); }
+
+/* the progress dot moves by transform: no layout per scrolled frame */
+@supports (container-type: size) { .paper-prog { container-type: size; } .paper-prog i { top: 0; translate: 0 calc(var(--p, 0) * (100cqh - 12px)); } }
+.stat.wide b { scale: .82; }   /* a four-character number keeps some paper around it */
+.w-cv { display: block; width: fit-content; margin: 1.1em auto 0; padding: .5em; font: 700 21px/1.2 var(--mono, monospace); color: inherit; text-decoration-color: #a8242a; text-decoration-thickness: 2px; text-underline-offset: .22em; }
+.w-choreo .chunk[data-verdict] .w-cv { font-size: 24px; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) { .w-cv, .w-choreo .chunk[data-verdict] .w-cv { font-size: clamp(15px, 4.2cqw, 20px); } }
