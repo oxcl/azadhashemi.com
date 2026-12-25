@@ -278,7 +278,7 @@
     const roomP = roomFirst(); window.__roomIn = roomP;
     await Promise.race([roomP, new Promise((r) => setTimeout(r, 4000))]);
     const l = document.createElement("link");
-    l.rel = "stylesheet"; l.href = "css/fonts-work.css?v=20261212hp";
+    l.rel = "stylesheet"; l.href = "css/fonts-work.css?v=20261212hq";
     document.head.appendChild(l);
     root.classList.add("w-go");                                   // attaches the paper (css)
     const sheet = root.querySelector(".paper-back");

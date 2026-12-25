@@ -57,7 +57,7 @@ let shownGo; window.__shown = new Promise((r) => { shownGo = r; setTimeout(r, 25
     let done = 0, total = crit.length + 4;
     const bump = () => { done++; if (boot) boot.style.setProperty("--p", Math.max(.06, done / total).toFixed(3)); };
     // the two button pictures are css backgrounds, and the type is a webfont: both are waited for by hand
-    const bgs = ["assets/img/btn-red.webp?v=20261212hp", "assets/img/btn-cream.webp?v=20261212hp"].map((u) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = u; }).then(bump));
+    const bgs = ["assets/img/btn-red.webp?v=20261212hq", "assets/img/btn-cream.webp?v=20261212hq"].map((u) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = u; }).then(bump));
     const fonts = ["400", "700"].map((w) => (document.fonts && document.fonts.load ? document.fonts.load(w + ' 16px "Courier Prime"').catch(() => {}) : Promise.resolve()));
     const all = Promise.all([...crit.map((i) => decoded(i).then(bump)), ...bgs, ...fonts]);
     // the transition section ("the descent") is part of the first load too: its pictures are fetched and decoded before the page is shown (10 s at most)
@@ -127,7 +127,7 @@ let shownGo; window.__shown = new Promise((r) => { shownGo = r; setTimeout(r, 25
     img.className = "ph-blink";
     img.alt = "";
     img.setAttribute("aria-hidden", "true");
-    img.src = "assets/img/ph-blink.webp?v=20261212hp";
+    img.src = "assets/img/ph-blink.webp?v=20261212hq";
     img.decode().then(() => { mug.appendChild(img); blinkEl = img; done(); }, done);
   });
   const blinkNow = (then) => {
@@ -159,8 +159,8 @@ let shownGo; window.__shown = new Promise((r) => { shownGo = r; setTimeout(r, 25
     img.dataset.f = name;
     img.width = 1112; img.height = 660;
     img.sizes = base.sizes;
-    img.srcset = `assets/img/ph-${name}-600.webp?v=20261212hp 600w, assets/img/ph-${name}.webp?v=20261212hp 1112w`;
-    img.src = `assets/img/ph-${name}.webp?v=20261212hp`;
+    img.srcset = `assets/img/ph-${name}-600.webp?v=20261212hq 600w, assets/img/ph-${name}.webp?v=20261212hq 1112w`;
+    img.src = `assets/img/ph-${name}.webp?v=20261212hq`;
     img.decode().then(() => { mug.appendChild(img); layers[name] = img; done(); }, done);
   });
   const boot = async () => {

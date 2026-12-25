@@ -7,7 +7,7 @@
   const root = document.getElementById("contact"), band = document.getElementById("yardBand"), sky = document.getElementById("yardBirds");
   if (!root || !band || !sky || !("IntersectionObserver" in window)) return;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const V = "?v=20261212hp", W = 2560, H = 1440;
+  const V = "?v=20261212hq", W = 2560, H = 1440;
   const rand = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
 
   /* box: x, y, width, height; f: pose -> file */

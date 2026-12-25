@@ -170,7 +170,7 @@
   /** The company as a sticker: its logo (a round sticker with a white edge) next to the name in marker, and a hand-drawn arrow
       pointing at a note about it. `j.logo` is an image URL (https, or a path on this site); without one, the initials. */
   // until the resume data carries a `logo` field of its own, known organisations are matched here by their id or name; "pad" = a transparent logo that needs room
-  var LOGOS = { "alfa-niroo-aria": "assets/work/logo-alfa-niroo-aria.webp?v=20261212hp", "payame-noor": "pad:assets/work/logo-payame-noor.svg?v=20261212hp", "payame-noor-university": "pad:assets/work/logo-payame-noor.svg?v=20261212hp" };
+  var LOGOS = { "alfa-niroo-aria": "assets/work/logo-alfa-niroo-aria.webp?v=20261212hq", "payame-noor": "pad:assets/work/logo-payame-noor.svg?v=20261212hq", "payame-noor-university": "pad:assets/work/logo-payame-noor.svg?v=20261212hq" };
   /** The head of a job or a degree: round logo sticker | name, the arrow note, then a line with the role and its dates. */
   function head(o) {
     var box = el("div", "jobhead"), logo = el("span", "logo"), src = o.logo || LOGOS[o.id] || LOGOS[o.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")] || "";
@@ -227,7 +227,7 @@
   var SKILL_ICONS = { "JavaScript": "javascript", "TypeScript": "typescript", "C/C++": "cplusplus", "C#": "dotnet", "Go": "go", "Java": "openjdk", "Lua": "lua", "Bash": "gnubash", "Python": "python", "React 19": "react", "React": "react", "Next.js": "nextdotjs", "Vite": "vite", "Storybook": "storybook", "NestJS": "nestjs", "Express.js": "express", "Java Spring Boot": "spring", "GraphQL": "graphql", "OpenAPI": "openapiinitiative", "Swagger": "swagger", "PostgreSQL": "postgresql", "MySQL": "mysql", "MongoDB": "mongodb", "SQLite": "sqlite", "Docker": "docker", "GitHub Actions": "githubactions", "Nix/NixOS": "nixos", "NixOS": "nixos", "Proxmox": "proxmox", "Cloudflare Edge": "cloudflare", "Vercel": "vercel", "Coolify": "coolify", "VMware ESXi": "vmware", "Terraform": "terraform", "Ansible": "ansible", "Kubernetes": "kubernetes", "RabbitMQ": "rabbitmq", "Prometheus": "prometheus", "Grafana": "grafana", "Git": "git", "Linux": "linux", "ESP32": "espressif", "OpenWrt": "openwrt", "QMK Firmware": "qmk" };
   /** Skills with no brand logo get a plain line icon (Lucide, ISC licence); these win over whatever the data says. */
   var SKILL_LINE = { "SQL": "sql", "CI/CD": "ci-cd", "Serverless": "serverless", "REST APIs": "rest", "HIDAPI & USB Communication": "usb", "Unit Testing": "testing", "System Administration": "sysadmin", "Computer Networks": "network", "TCP/IP & Network Stack": "tcpip" };
-  var SKILL_V = "20261212hp";
+  var SKILL_V = "20261212hq";
   function skillCard(name, slug, i) {
     var li = el("li", "sk n" + (i % 3));
     if (slug) {

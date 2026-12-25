@@ -61,10 +61,10 @@
    room stands there alone (before the paper has risen) its right edge dissolves into wall, not into a flat colour */
 .w-back {
   position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-  background: url("../assets/work/wall-ext.webp?v=20261212hp") 0 0 / var(--roomw) 100% no-repeat;
+  background: url("../assets/work/wall-ext.webp?v=20261212hq") 0 0 / var(--roomw) 100% no-repeat;
 }
 /* the plaster tile is not seamless left to right, so the next copies are mirrored: the edges meet, no vertical line where the room ends */
-.wb-t { position: absolute; top: 0; bottom: 0; left: var(--roomw); width: var(--roomw); background: url("../assets/work/wall-ext.webp?v=20261212hp") 0 0 / 100% 100% no-repeat; scale: -1 1; }
+.wb-t { position: absolute; top: 0; bottom: 0; left: var(--roomw); width: var(--roomw); background: url("../assets/work/wall-ext.webp?v=20261212hq") 0 0 / 100% 100% no-repeat; scale: -1 1; }
 .wb-t3 { left: calc(var(--roomw) * 2); scale: 1; }
 .wb-fx {
   position: absolute; inset: 0;
@@ -89,7 +89,7 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 18%, #000 48%, #000 86%, rgba(0, 0, 0, .8));
           mask-image: linear-gradient(90deg, transparent 18%, #000 48%, #000 86%, rgba(0, 0, 0, .8));
 }
-.w-go .wb-wall { background-image: url("../assets/room/wall-r.webp?v=20261212hp"); }
+.w-go .wb-wall { background-image: url("../assets/room/wall-r.webp?v=20261212hq"); }
 /* things on the table: they stand on its top (the table top is .19 of the room's height above the bottom of the screen) */
 .wb-prop { position: absolute; height: auto; filter: brightness(.82) saturate(.92) drop-shadow(3px 5px 4px rgba(0, 0, 0, .6)); }
 .wb-folder { left: calc(var(--roomw) * 1.07); bottom: calc(var(--roomh) * .012); width: calc(var(--roomw) * .15); rotate: -4deg; }
@@ -141,7 +141,7 @@
   position: absolute;
   left: 0; width: 100%; top: 0;
   height: calc(var(--vh, 100svh) - var(--roomh) * .8);          /* from the top of the screen to a bit inside the picture */
-  background: url("../assets/work/wall-ext.webp?v=20261212hp") 0 100% / 100% auto repeat-y;
+  background: url("../assets/work/wall-ext.webp?v=20261212hq") 0 100% / 100% auto repeat-y;
 }
 /* up there the room is darker, the way a room is above its lamp; it dims with the lamp, like the rest of the room */
 .w-ext::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14, 9, 6, 0), rgba(14, 9, 6, .5) 42%, rgba(14, 9, 6, .92)); }
@@ -495,7 +495,7 @@
   pointer-events: none;
 }
 
-.w-go .w-dust { background-image: url("../assets/img/overlay.webp?v=20261212hp"); }
+.w-go .w-dust { background-image: url("../assets/img/overlay.webp?v=20261212hq"); }
 
 /* the room slides in from the bottom while the descent's wall is still above it: for that time the top of the room melts into the colours
    the descent ends in (the same two colours, the same split, as .d-bot in descent.css), so there is no card edge. js/work.js drives --seam
@@ -540,7 +540,7 @@
   translate: -82% 0;
   background: 0 0 / 100% 100% no-repeat;
 }
-.w-go .paper-shape::before { background-image: url("../assets/work/tail-d.webp?v=20261212hp"); }
+.w-go .paper-shape::before { background-image: url("../assets/work/tail-d.webp?v=20261212hq"); }
 
 /* the sheet itself is a photographed/painted torn page (assets/work/paper-*.webp); a second, older sheet peeks out from under it */
 .paper-back,
@@ -551,8 +551,8 @@
   pointer-events: none;
 }
 .w-go .paper-back,
-.w-go .paper-under { background-image: url("../assets/work/paper-d.webp?v=20261212hp"); }
-.w-go .paper-back::after { -webkit-mask-image: url("../assets/work/paper-d.webp?v=20261212hp"); mask-image: url("../assets/work/paper-d.webp?v=20261212hp"); }
+.w-go .paper-under { background-image: url("../assets/work/paper-d.webp?v=20261212hq"); }
+.w-go .paper-back::after { -webkit-mask-image: url("../assets/work/paper-d.webp?v=20261212hq"); mask-image: url("../assets/work/paper-d.webp?v=20261212hq"); }
 /* the sheet shows up once its picture is in (js/work.js), never as an empty box */
 .paper-wrap { transition: opacity .45s ease; }
 .w-choreo .paper-wrap { will-change: transform; transform-origin: 50% 100%; }   /* it rises from the bottom of the screen (js/work.js) */
@@ -855,7 +855,7 @@ b.stamp {
   .w-ember { width: 1.9%; }
   .w-list { display: none; }   /* the phone's plate still has its checklist painted in */
   .w-inter { width: 20%; bottom: -2.6%; }
-  .w-go .w-dust { background-image: url("../assets/img/overlay-m.webp?v=20261212hp"); background-size: 100% 100%; }
+  .w-go .w-dust { background-image: url("../assets/img/overlay-m.webp?v=20261212hq"); background-size: 100% 100%; }
 
   /* The room is a square the width of the screen; the paper takes everything under it. It is anchored to the SMALL
      viewport, so it never slides under the address bar, whatever the bar is doing. */
@@ -874,10 +874,10 @@ b.stamp {
     width: 76px;
     aspect-ratio: 340 / 260;
     translate: 0 -76%;
-    background-image: url("../assets/work/tail-m.webp?v=20261212hp");
+    background-image: url("../assets/work/tail-m.webp?v=20261212hq");
   }
-  .w-go .paper-back, .w-go .paper-under { background-image: url("../assets/work/paper-m.webp?v=20261212hp"); }
-  .w-go .paper-back::after { -webkit-mask-image: url("../assets/work/paper-m.webp?v=20261212hp"); mask-image: url("../assets/work/paper-m.webp?v=20261212hp"); }
+  .w-go .paper-back, .w-go .paper-under { background-image: url("../assets/work/paper-m.webp?v=20261212hq"); }
+  .w-go .paper-back::after { -webkit-mask-image: url("../assets/work/paper-m.webp?v=20261212hq"); mask-image: url("../assets/work/paper-m.webp?v=20261212hq"); }
   .paper { padding: 31px 22px 12px; }
   .case { font-size: .56rem; margin-bottom: 6px; }
   .flow { font-size: clamp(.94rem, 4.05vw, 1.08rem); line-height: 1.5; padding: 2% 0 7%; }
@@ -927,11 +927,11 @@ b.stamp {
   filter: drop-shadow(0 .12em .12em rgba(50, 30, 10, .42)) drop-shadow(0 .5em .7em rgba(50, 30, 10, .22));
 }
 .stat:nth-child(1) { }
-.w-go .stat:nth-child(1) { --note: url("../assets/work/stk1.webp?v=20261212hp"); }
+.w-go .stat:nth-child(1) { --note: url("../assets/work/stk1.webp?v=20261212hq"); }
 .stat:nth-child(2) { rotate: 1.8deg; translate: 0 .35em; }
-.w-go .stat:nth-child(2) { --note: url("../assets/work/stk2.webp?v=20261212hp"); }
+.w-go .stat:nth-child(2) { --note: url("../assets/work/stk2.webp?v=20261212hq"); }
 .stat:nth-child(3) { rotate: -1deg; }
-.w-go .stat:nth-child(3) { --note: url("../assets/work/stk3.webp?v=20261212hp"); }
+.w-go .stat:nth-child(3) { --note: url("../assets/work/stk3.webp?v=20261212hq"); }
 .stat b { display: block; font: 400 2.9em/.95 var(--title-font); color: #7d1d22; letter-spacing: -.01em; }
 .stat:nth-child(2) b { color: #1d3f78; }
 .stat:nth-child(3) b { color: #7d1d22; }
@@ -1035,11 +1035,11 @@ b.stamp {
 .flow .sk::before { display: none; }
 .flow .sk::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--note) center / 100% 100% no-repeat; filter: drop-shadow(0 .25em .3em rgba(0, 0, 0, .28)); }
 .flow .sk.n0 { }
-.w-go .flow .sk.n0 { --note: url("../assets/work/stk1.webp?v=20261212hp"); }
+.w-go .flow .sk.n0 { --note: url("../assets/work/stk1.webp?v=20261212hq"); }
 .flow .sk.n1 { rotate: 1.4deg; translate: 0 .3em; }
-.w-go .flow .sk.n1 { --note: url("../assets/work/stk2.webp?v=20261212hp"); }
+.w-go .flow .sk.n1 { --note: url("../assets/work/stk2.webp?v=20261212hq"); }
 .flow .sk.n2 { rotate: -.6deg; }
-.w-go .flow .sk.n2 { --note: url("../assets/work/stk3.webp?v=20261212hp"); }
+.w-go .flow .sk.n2 { --note: url("../assets/work/stk3.webp?v=20261212hq"); }
 .flow .sk-logo {
   box-sizing: border-box; width: 3.2em; height: 3.2em; flex: 0 0 auto; display: block; object-fit: contain; padding: .65em;
   background: #fffdf6; border-radius: 50%; border: 1px solid rgba(31, 26, 22, .12); box-shadow: 0 .12em .3em rgba(0, 0, 0, .3), inset 0 0 0 .14em #fff;
@@ -1127,7 +1127,7 @@ b.stamp {
 @media (max-width: 760px), (max-aspect-ratio: 1/1) { .chunk > h3:not(.role) { font-size: 3em; } .chunk[data-verdict] > h3 { font-size: 2em; } }
 
 /* set when the section starts loading (js/work.js) */
-.w-go { --worn: url("../assets/work/worn.webp?v=20261212hp"); }
+.w-go { --worn: url("../assets/work/worn.webp?v=20261212hq"); }
 
 /* the progress dot moves by transform: no layout per scrolled frame */
 @supports (container-type: size) { .paper-prog { container-type: size; } .paper-prog i { top: 0; translate: 0 calc(var(--p, 0) * (100cqh - 12px)); } }

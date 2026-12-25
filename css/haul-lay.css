@@ -3,7 +3,7 @@
   .hl-lay.hl-desk-mode .haul-scene { left: 0; width: 100%; }
   .hl-lay .haul-scene::after { background: linear-gradient(to bottom, rgba(8, 5, 3, .8), rgba(8, 5, 3, 0) 22%), radial-gradient(120% 105% at 50% 55%, transparent 58%, rgba(6, 3, 1, .55)); }
   .hl-lay .hl-topfade { display: none; }
-  .hl-lay .haul-stage::before { left: -112.2%; right: -112.2%; background: url(../assets/haul/desk/lay-top.webp?v=20261212hp) 0 100% / 100% 100% no-repeat, #0b0805; }
+  .hl-lay .haul-stage::before { left: -112.2%; right: -112.2%; background: url(../assets/haul/desk/lay-top.webp?v=20261212hq) 0 100% / 100% 100% no-repeat, #0b0805; }
   .hl-lay .haul-stage::after { display: none; }
   .hl-lay .hl-foot { left: -120%; right: -120%; }
   .hl-lay .hl-desk { inset: auto; left: 0; top: 0; background: transparent; overflow: visible; -webkit-mask-image: none; mask-image: none; pointer-events: none; }

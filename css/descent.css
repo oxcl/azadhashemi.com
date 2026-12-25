@@ -37,11 +37,11 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .86  0 0 0 0 .7  3.2 0 0 0 -1.62'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.34'/%3E%3C/svg%3E") 0 0 / 360px,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0045 .006' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .44  0 0 0 0 .3  2.4 0 0 0 -1.0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E") 0 0 / 900px,
     linear-gradient(#2c1e15, #231710 30%, #1c130d 60%, #1a120d);
-  -webkit-mask: url("../assets/desc2/edge-mask.webp?v=20261212hp") 0 0 / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
-          mask: url("../assets/desc2/edge-mask.webp?v=20261212hp") 0 0 / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
+  -webkit-mask: url("../assets/desc2/edge-mask.webp?v=20261212hq") 0 0 / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
+          mask: url("../assets/desc2/edge-mask.webp?v=20261212hq") 0 0 / 100% var(--edge) no-repeat, linear-gradient(#000, #000) 0 calc(var(--edge) - 1px) / 100% 100% no-repeat;
 }
 /* the fibres of the paper along the tear, and the shadow it casts on the wall */
-.d-rim { position: absolute; left: 0; right: 0; top: calc(var(--edge) * -.726); height: var(--edge); background: url("../assets/desc2/edge-rim.webp?v=20261212hp") 0 0 / 100% 100% no-repeat; z-index: 1; }
+.d-rim { position: absolute; left: 0; right: 0; top: calc(var(--edge) * -.726); height: var(--edge); background: url("../assets/desc2/edge-rim.webp?v=20261212hq") 0 0 / 100% 100% no-repeat; z-index: 1; }
 /* light pools: the lamp's warmth lies on the wall behind the clusters */
 .d-glow { z-index: 1;
   background:
@@ -134,7 +134,7 @@
 .dstamp {
   position: absolute; translate: -50% -50%; padding: .1em .45em .06em; border: .13em solid #b3202a; border-radius: .12em; outline: .05em solid #b3202a; outline-offset: .08em;
   color: #b3202a; font: 700 1em/1 "Courier Prime", monospace; letter-spacing: .12em; white-space: nowrap; mix-blend-mode: multiply; opacity: .92;
-  -webkit-mask: url("../assets/work/worn.webp?v=20261212hp") 0 0 / 170px; mask: url("../assets/work/worn.webp?v=20261212hp") 0 0 / 170px;
+  -webkit-mask: url("../assets/work/worn.webp?v=20261212hq") 0 0 / 170px; mask: url("../assets/work/worn.webp?v=20261212hq") 0 0 / 170px;
 }
 .cring { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; mix-blend-mode: multiply; pointer-events: none;
   background: radial-gradient(circle, transparent 50%, rgba(96, 54, 20, .55) 55%, rgba(96, 54, 20, .28) 63%, transparent 68%); clip-path: polygon(0 0, 100% 0, 100% 76%, 82% 100%, 0 100%); }
@@ -152,7 +152,7 @@
 .mo { display: none; }
 
 /* torn paper scraps with typed or handwritten text */
-.scrap .ib { background: url("../assets/desc2/paper-a.webp?v=20261212hp") 0 0 / 130% auto, #d9c4a0; background-blend-mode: multiply; }
+.scrap .ib { background: url("../assets/desc2/paper-a.webp?v=20261212hq") 0 0 / 130% auto, #d9c4a0; background-blend-mode: multiply; }
 .scrap .ib::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 18% 14%, rgba(150, 90, 30, .22), transparent 70%), radial-gradient(ellipse 50% 60% at 90% 100%, rgba(120, 70, 20, .28), transparent 70%); }
 .scrap .ib::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 0 46%, rgba(80, 50, 20, .14) 47%, transparent 48.4%), linear-gradient(to bottom, rgba(255, 244, 220, .18), transparent 20%); }
 .nbk .bgi { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -238,7 +238,7 @@
 .cord { display: none; }
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .cord { display: block; position: absolute; left: 0; top: 0; z-index: 40; width: 100px; height: 8px; margin-top: -4px; transform-origin: 0 50%; will-change: transform; pointer-events: none;
-    background: url("../assets/desc2/cord.webp?v=20261212hp") 0 0 / 100% 100% no-repeat; opacity: 1; }
+    background: url("../assets/desc2/cord.webp?v=20261212hq") 0 0 / 100% 100% no-repeat; opacity: 1; }
   .cord.on { opacity: 1; }
 }
 
@@ -250,5 +250,5 @@
 
 /* phones: the smaller file, where the browser knows the format */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .d-rim { background-image: image-set(url("../assets/desc2/m/edge-rim.avif?v=20261212hp") type("image/avif"), url("../assets/desc2/edge-rim.webp?v=20261212hp") type("image/webp")); }
+  .d-rim { background-image: image-set(url("../assets/desc2/m/edge-rim.avif?v=20261212hq") type("image/avif"), url("../assets/desc2/edge-rim.webp?v=20261212hq") type("image/webp")); }
 }
