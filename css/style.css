@@ -166,7 +166,12 @@ html:not(.js) .hero::before, .hero.go-tex::before { background-image: url("../as
   rotate: -23.5deg;
   border-radius: 2px;
 }
-.magnifier    { --x: 1046; --y: 22;  --w: 66;  z-index: 3; pointer-events: none; }
+/* the code of this site on GitHub: a cut-out sticker at the end of the strip (phones: a paper button next to the menu) */
+.gh           { --x: 1056; --y: 25;  --w: 58;  z-index: 3; rotate: 7deg; transition: rotate .2s ease, scale .2s ease; }
+.gh svg       { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 calc(1.4 * var(--u)) calc(1.6 * var(--u)) rgba(38, 20, 10, .45)); }
+.gh path      { fill: var(--ink); stroke: #f3e8d6; stroke-width: 2.2; stroke-linejoin: round; paint-order: stroke; }
+@media (max-aspect-ratio: 3/2) { .fg-a { display: none; } }       /* narrow windows: the blurred tape would lie on the logo */
+@media (hover: hover) { .gh:hover { rotate: 0deg; scale: 1.08; } }
 .menu-btn     { display: none; }
 
 .nav a        { position: absolute; z-index: 3; display: block; }
@@ -182,7 +187,7 @@ html:not(.js) .hero::before, .hero.go-tex::before { background-image: url("../as
 .nav:not(:has(.nav-projects)) .nav-blog    { --x: 693; }
 .nav:not(:has(.nav-projects)) .nav-contact { --x: 853; }
 
-.nav a:focus-visible,
+.nav a:focus-visible, .gh:focus-visible,
 .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
 /* every loose piece casts the same warm, soft shadow (light from the upper left) */
@@ -410,7 +415,7 @@ img.tape-news { filter: drop-shadow(0 calc(.8 * var(--u)) calc(1 * var(--u)) rgb
   html:not(.js) .hero::after,  .hero.go-tex::after  { background-image: image-set(url("../assets/img/overlay-m.avif?v=20261212hp") type("image/avif"), url("../assets/img/overlay-m.webp?v=20261212hp") type("image/webp")); }
 
   /* mobile has no clipping, stamp, map or string */
-  .news, .fingerprint, .stamp, .clip, .map, .laptop, .magnifier, .red-top, .binder, .string-ext { display: none; }
+  .news, .fingerprint, .stamp, .clip, .map, .laptop, .red-top, .binder, .string-ext { display: none; }
   .edge-r, .edge-l .piece, .hpin, .tape-news, .clip-news, .pencil, .fg-a, .fg-b { display: none; }
 
   .laptop-only  { display: block; --x: 20; --y: 6; --w: 84; z-index: 2; }
@@ -471,6 +476,9 @@ img.tape-news { filter: drop-shadow(0 calc(.8 * var(--u)) calc(1 * var(--u)) rgb
     background: url("../assets/img/btn-cream.webp?v=20261212hp") center / 100% 100% no-repeat;
     filter: drop-shadow(0 2px 2px rgba(40, 20, 10, .3));
   }
+  .gh { left: auto; right: calc(68 * var(--u)); top: calc(8 * var(--u)); z-index: 4; display: grid; place-items: center; width: calc(52 * var(--u)); height: calc(46 * var(--u)); rotate: none; background: url("../assets/img/btn-cream.webp?v=20261212hp") center / 100% 100% no-repeat; filter: drop-shadow(0 2px 2px rgba(40, 20, 10, .3)); }
+  .gh svg { width: calc(29 * var(--u)); filter: none; }
+  .gh path { stroke: none; }
   .menu-bars { display: grid; gap: calc(6 * var(--u)); width: calc(28 * var(--u)); }
   .menu-bars i { height: calc(3.4 * var(--u)); background: var(--ink); border-radius: 2px; }
   .menu-btn[aria-expanded="true"] i:nth-child(1) { transform: translateY(calc(9.4 * var(--u))) rotate(45deg); }
