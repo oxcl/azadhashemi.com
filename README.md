@@ -2,7 +2,7 @@
 
 My portfolio, as a crime scene: https://azadhashemi.com
 
-[![Watch the trailer](.github/trailer.jpg)](https://azadhashemi.com/assets/trailer.mp4)
+https://github.com/user-attachments/assets/47953344-3b6c-41e1-b577-e033c9687b44
 
 Plain HTML, CSS and JavaScript, no framework. A small build script puts the texts into the pages, makes the resume PDFs and the blog, and a Cloudflare Worker serves the result.
 
