@@ -56,7 +56,7 @@ export function parsePost(file, raw) {
 const nice = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const when = (p) => (p.date ? `<time datetime="${p.date}">${nice(p.date)}</time> · ` : "") + p.minutes + " min read";
 
-// the only script on these pages: light or dark as the device says, or as the visitor chose with the button (remembered in their browser)
+// light or dark as the device says, or as the visitor chose with the button (remembered in their browser)
 const THEME = `(function(){var r=document.documentElement,q=matchMedia("(prefers-color-scheme: dark)"),s=null;
 try{s=localStorage.getItem("theme")}catch(e){}
 function show(){if(s==="dark"||s==="light")r.dataset.theme=s;else delete r.dataset.theme;document.querySelectorAll('meta[name="theme-color"]').forEach(function(m,i){var d=s?s==="dark":i===1;m.content=d?"#191411":"#eadbc8"})}
@@ -88,6 +88,7 @@ function page({ v, path, title, description, type, main, head = "", projects }) 
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-400.woff2?v=${v}" crossorigin>
 <link rel="stylesheet" href="/css/fonts-work.css?v=${v}">
 <link rel="stylesheet" href="/css/blog.css?v=${v}">
+<script src="/js/seen.js?v=${v}" defer></script>
 ${head}</head>
 <body>
 <a class="skip" href="#main">Skip to the text</a>
@@ -107,7 +108,7 @@ ${head}</head>
 ${main}
 </main>
 <footer class="end">
-  <p>Written by <a href="/">Azad Hashemi</a>. <a href="/#contact">Say hello</a> or follow by <a href="/blog/feed.xml">RSS</a>.</p>
+  <p>Written by <a href="/">Azad Hashemi</a>. <a href="/#contact">Say hello</a> or follow by <a href="/blog/feed.xml">RSS</a>. <a href="/privacy">Privacy</a>.</p>
 </footer>
 </body>
 </html>
@@ -155,5 +156,8 @@ ${posts.map((p) => `  <li><a href="${esc(url(p))}"><h2 dir="auto">${esc(p.title)
 ${posts.map((p) => `<item><title>${esc(p.title)}</title><link>${SITE}${esc(encodeURI(url(p)))}</link><guid>${SITE}${esc(encodeURI(url(p)))}</guid>${p.date ? `<pubDate>${new Date(p.date + "T00:00:00Z").toUTCString()}</pubDate>` : ""}<description>${esc(p.description)}</description></item>`).join("\n")}
 </channel></rss>
 `);
+  const privacy = await readFile("content/privacy.md", "utf8").catch(() => "");
+  if (privacy) await writeFile(out + "/privacy.html", page({ v, projects, path: "/privacy", title: "Privacy — Azad Hashemi", description: "What this site keeps about a visit.", type: "website",
+    main: `<article>\n<header class="head">\n  <h1>Privacy</h1>\n</header>\n<div class="text">\n${parsePost("privacy.md", privacy).html}</div>\n</article>` }));
   return posts;
 }

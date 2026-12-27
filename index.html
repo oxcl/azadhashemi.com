@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>if(/^\/.+\/$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
+<script>if(/^dashboard\./.test(location.hostname))location.replace("/dashboard");if(/^\/.+\/$/.test(location.pathname))history.replaceState(null,"",location.pathname.replace(/\/+$/,"")+location.search+location.hash)</script>
 <base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -48,6 +48,7 @@
 <script src="js/descent.js?v=20261212hq" defer></script>
 <!--PROJECTS--><script src="js/haul.js?v=20261212hq" defer></script><!--/PROJECTS-->
 <script src="js/contact.js?v=20261212hq" defer></script>
+<script src="js/seen.js?v=20261212hq" defer></script>
 </head>
 <body>
 <!-- shown only if the first screen takes more than a moment (slow connection); js/main.js removes it -->
@@ -527,6 +528,7 @@
       <!--CV--><li><a href="/resume.pdf" download="Azad Hashemi - Resume.pdf">Resume<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14.5h10"/></svg></a></li><!--/CV-->
     </ul>
   </div>
+  <a class="yard-note" href="/privacy">Privacy</a>
 </section>
 
 </body>

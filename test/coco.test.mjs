@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHmac } from "node:crypto";
 import { pagesFrom } from "../scripts/coco.mjs";
-import worker from "../worker/index.js";
+import { webhook, catchUp } from "../worker/profile.js";
 
 
 const body = JSON.parse(await readFile(new URL("sample.json", import.meta.url)));
@@ -41,7 +41,7 @@ function site(built = null) {
   globalThis.fetch = async (u, o) => { calls.push(u + " " + o.method); return new Response("{}"); };
   const send = (b, { ts = Math.floor(Date.now() / 1000), secret = env.COCO_WEBHOOK_SECRET, sig, method = "POST" } = {}) => {
     const raw = typeof b === "string" ? b : JSON.stringify(b);
-    return worker.fetch(new Request("https://site/api/profile-webhook", { method, body: method === "POST" ? raw : undefined, headers: { "X-Coco-Timestamp": String(ts), "X-Coco-Signature": sig ?? "sha256=" + createHmac("sha256", secret).update(ts + "." + raw).digest("hex") } }), env);
+    return webhook(new Request("https://site/api/profile-webhook", { method, body: method === "POST" ? raw : undefined, headers: { "X-Coco-Timestamp": String(ts), "X-Coco-Signature": sig ?? "sha256=" + createHmac("sha256", secret).update(ts + "." + raw).digest("hex") } }), env);
   };
   return { kv, calls, env, send };
 }
@@ -75,12 +75,12 @@ test("webhook: anything wrong changes nothing", async () => {
 });
 test("cron: builds again only when the site is behind, and gives up in the end", async () => {
   const s = site("old");
-  await worker.scheduled({}, s.env); assert.equal(s.calls.length, 0);
+  await catchUp(s.env); assert.equal(s.calls.length, 0);
   await s.send(body);
-  await worker.scheduled({}, s.env); assert.equal(s.calls.length, 1);      // too early
+  await catchUp(s.env); assert.equal(s.calls.length, 1);      // too early
   const status = (x) => JSON.parse(x.kv.get("status")), age = (x) => x.kv.set("status", JSON.stringify({ ...status(x), tried: status(x).tried - 600 })), late = () => age(s);
-  for (let i = 0; i < 10; i++) { late(); await worker.scheduled({}, s.env); }
+  for (let i = 0; i < 10; i++) { late(); await catchUp(s.env); }
   assert.equal(s.calls.length, 6);
   const ok = site(status(s).hash); await ok.send(body);
-  age(ok); await worker.scheduled({}, ok.env); assert.equal(ok.calls.length, 1);
+  age(ok); await catchUp(ok.env); assert.equal(ok.calls.length, 1);
 });

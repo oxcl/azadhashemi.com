@@ -80,3 +80,6 @@
   .yard-links a { min-height: 56px; font-size: clamp(19px, 5.2vw, 28px); }
 }
 @media (max-width: 760px) and (max-height: 720px) { .yard-links a { min-height: 46px; } }   /* four links on a short phone */
+.yard-note { position: absolute; right: 14px; bottom: calc(6px + env(safe-area-inset-bottom)); z-index: 3; padding: 8px; color: #e9dcc4; opacity: .7; font: 500 13px/1.2 "IBM Plex Mono", monospace; text-underline-offset: 3px; }
+.yard-note:hover, .yard-note:focus-visible { opacity: 1; }
+@media (max-width: 760px) { .yard-note { bottom: calc(100lvh - 100svh + env(safe-area-inset-bottom)); } }
