@@ -10,7 +10,7 @@
    - Only transform / opacity move. The scene is paused off screen and for prefers-reduced-motion everything snaps instead of tweening. */
 (() => {
   "use strict";
-  const V = "20261212hr";
+  const V = "20261212hs";
   const BASE = "assets/haul/";
 
 
