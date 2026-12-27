@@ -61,6 +61,7 @@ form.new input, form.new select { width: 100%; color: var(--ink); font-size: 1re
     <h1>Who looked</h1>
     <p id="say" class="soft"></p>
     <form method="post" action="/dashboard/login" id="login"><label>Password<input type="password" name="password" autocomplete="current-password" required autofocus></label><button class="main">Open</button></form>
+    <form method="post" action="/dashboard/setup" id="setup" hidden><label>Setup code<input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><label>Choose a password (10 characters or more)<input type="password" name="password" id="pw" minlength="10" autocomplete="new-password" required></label><label class="tick"><input type="checkbox" id="eye"> Show the password</label><button class="main">Save and open</button></form>
   </section>
   <div id="board" hidden>
     <header class="head"><h1>Who looked</h1>
@@ -90,9 +91,11 @@ form.new input, form.new select { width: 100%; color: var(--ink); font-size: 1re
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; for (var i = 3; i < arguments.length; i++) if (arguments[i]) e.append(arguments[i]); return e; }
   if (view !== "board") {
     $("gate").hidden = false;
-    $("say").textContent = { login: "Private.", wrong: "That is not the password.", wait: "Too many wrong passwords. Try again in a quarter of an hour.", setup: "Not set up yet: add a secret called DASHBOARD_PASSWORD (12 characters or more) to the Worker in Cloudflare." }[view];
-    if (view === "wrong") $("say").className = "bad";
-    if (view === "setup" || view === "wait") $("login").hidden = true;
+    var setup = view === "setup" || view === "badcode" || view === "short", bad = view === "wrong" || view === "badcode" || view === "short";
+    $("say").textContent = { login: "Private.", wrong: "That is not the password.", wait: "Too many wrong tries. Try again in a quarter of an hour.", setup: "Paste your setup code and choose a password. The code works once.", badcode: "That is not the code.", short: "The password needs 10 characters or more. The code still works." }[view];
+    if (bad) $("say").className = "bad";
+    $("login").hidden = setup || view === "wait"; $("setup").hidden = !setup;
+    $("eye").onchange = function () { $("pw").type = this.checked ? "text" : "password"; };
     return;
   }
   $("board").hidden = false;

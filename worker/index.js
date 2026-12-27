@@ -5,7 +5,7 @@
      /dashboard                  the private dashboard, worker/dashboard.js.
      cron (every 10 minutes)     if the site was not built from the newest stored profile (failed build, KV not caught up yet), start
                                  the build again, a few times at most.
-   Secrets (Cloudflare dashboard, never in this repository): COCO_WEBHOOK_SECRET, DEPLOY_HOOK_URL, DASHBOARD_PASSWORD. */
+   Secrets (Cloudflare dashboard, never in this repository): COCO_WEBHOOK_SECRET, DEPLOY_HOOK_URL. */
 import { dashboard } from "./dashboard.js";
 import { webhook, catchUp, say } from "./profile.js";
 import { slug } from "./visit.js";

@@ -66,7 +66,25 @@ export class Visits extends DurableObject {
   }
   dropLink(s) { this.sql.exec("DELETE FROM links WHERE slug = ?", String(s)); }
 
-  /** Wrong passwords: ten in a quarter of an hour from one address, then it has to wait. */
+  /** The lock of the dashboard: { hash, salt, key, used }. key signs the cookies, used is the setup code (its hash) the password was set with. */
+  lock() { const r = this.one("SELECT v FROM kept WHERE k = 'lock'"), l = r ? JSON.parse(r.v) : {}; return { key: l.key || "", used: l.used || "" }; }
+  async derive(password, salt) {
+    const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+    return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(salt), iterations: 100000 }, k, 256);
+  }
+  async setPassword(password, code) {
+    const random = () => hex(crypto.getRandomValues(new Uint8Array(32))), salt = random(), key = random(), hash = hex(await this.derive(password, salt));
+    if (this.lock().used === code) return "";                      // a code works once
+    this.sql.exec("INSERT OR REPLACE INTO kept (k, v, at) VALUES ('lock', ?, ?)", JSON.stringify({ hash, salt, key, used: code }), Date.now());
+    return key;
+  }
+  async checkPassword(password) {
+    const r = this.one("SELECT v FROM kept WHERE k = 'lock'"), l = r ? JSON.parse(r.v) : { hash: "0".repeat(64), salt: "none" };   // no password yet: the same work, never right
+    const got = new TextEncoder().encode(hex(await this.derive(password, l.salt)));
+    return crypto.subtle.timingSafeEqual(got, new TextEncoder().encode(l.hash));
+  }
+
+  /** Wrong passwords and codes: ten in a quarter of an hour from one address, then it has to wait. */
   async tries(ip, failed) {
     const k = "try:" + (await this.mark(ip, "login")), r = this.one("SELECT v, at FROM kept WHERE k = ?", k), fresh = r && Date.now() - r.at < 900e3, n = fresh ? +r.v : 0;
     if (failed) this.sql.exec("INSERT OR REPLACE INTO kept (k, v, at) VALUES (?, ?, ?)", k, String(n + 1), fresh ? r.at : Date.now());
