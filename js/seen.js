@@ -21,7 +21,7 @@
     return name;
   }
   function send() {
-    var body = { id: id, n: ++n, page: location.pathname, link: q.get("for") || "", from: $.referrer, tag: q.get("utm_source") || "", w: screen.width, touch: navigator.maxTouchPoints > 0, lang: navigator.language, tz: "", active: active, total: sec(), depth: depth, parts: seen, acts: acts, human: human, robot: !!navigator.webdriver };
+    var body = { id: id, n: ++n, page: location.pathname, from: $.referrer, tag: q.get("utm_source") || "", w: screen.width, touch: navigator.maxTouchPoints > 0, lang: navigator.language, tz: "", active: active, total: sec(), depth: depth, parts: seen, acts: acts, human: human, robot: !!navigator.webdriver };
     try { body.tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) {}
     fetch("/api/visit", { method: "POST", body: JSON.stringify(body), keepalive: true, headers: { "Content-Type": "application/json" } }).catch(function () {});
   }

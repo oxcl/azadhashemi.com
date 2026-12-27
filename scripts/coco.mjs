@@ -66,7 +66,7 @@ function page(p, v) {
 export const address = (v) => {
   const s = str(v), path = s.replace(/^\/+|\/+$/g, "");
   if (path === "") return s === "/" ? "" : null;
-  return /^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(path) && !/^(api|assets|css|js|index|next|built|blog|for|dashboard|privacy)(\/|$)/.test(path) ? path : null;
+  return /^[a-z0-9-]+(\/[a-z0-9-]+)*$/.test(path) && !/^(api|assets|css|js|index|next|built|blog|dashboard|privacy)(\/|$)/.test(path) ? path : null;
 };
 export function pagesFrom(body) {
   const p = obj(obj(body).profile), pages = {}, extra = {};

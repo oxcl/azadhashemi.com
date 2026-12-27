@@ -10,7 +10,7 @@
     // an address that is not a page gets index.html; js/resume.js then goes to the main page
     "not_found_handling": "single-page-application",
     // everything else is a plain file and never runs code
-    "run_worker_first": ["/api/*", "/for/*", "/dashboard", "/dashboard/*"]
+    "run_worker_first": ["/api/*", "/dashboard", "/dashboard/*"]
   },
   "kv_namespaces": [{ "binding": "PROFILE", "id": "4b26d7c3b7684f85846de0a7c5d6cecf" }],
   "workers_dev": true,

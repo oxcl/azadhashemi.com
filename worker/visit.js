@@ -1,7 +1,6 @@
 /* What is made of one visit: the untrusted report of js/seen.js in, a clean row out. No storage here, so it can be tested on its own. */
 const text = (v, n) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, n) : "");
 const num = (v, max) => (Number.isFinite(v) ? Math.max(0, Math.min(max, Math.round(v))) : 0);
-export const slug = (v) => text(v, 200).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
 const KINDS = new Set(["resume", "contact", "link", "play", "copy"]);
 
 export const isBot = (ua) => !ua || /bot\b|bot\/|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|slack|embed|curl|wget|python|java\/|go-http|okhttp|axios|node|headless|lighthouse|pagespeed|monitor|scan|proofpoint|barracuda|mimecast/i.test(ua);
@@ -34,7 +33,7 @@ export function read(body, net) {
   const active = num(body.active, 86400), org = text(cf.asOrganization, 80), human = body.human === true;
   // sure: a robot by name. likely: from a data centre, and nobody touched anything
   const robot = body.robot === true || isBot(net.ua) || (HOSTING.test(org) && !human && active < 60);
-  return { id: body.id, n: num(body.n, 1e6), page, link: slug(body.link), source: source(body.from, body.tag, net.host), visitor: net.visitor || "",
+  return { id: body.id, n: num(body.n, 1e6), page, source: source(body.from, body.tag, net.host), visitor: net.visitor || "",
     country: text(cf.country, 2), city: text(cf.city, 60), region: text(cf.region, 60), org, hosting: HOSTING.test(org) ? 1 : 0, device: d.kind, browser: d.name, lang: text(body.lang, 16), tz: text(body.tz, 40), screen: num(body.w, 20000),
     active, total: num(body.total, 604800), depth: num(body.depth, 100), parts, acts, robot: robot ? 1 : 0 };
 }

@@ -25,6 +25,11 @@ test("profile -> pages", () => {
   assert.equal(d.links.length, 1);
   assert.deepEqual([b.headline, b.bio, b.experience[0].role, b.sections, b.projects.length], ["Backend Engineer", "", "Backend Engineer", ["skills", "experience"], 0]);
 });
+test("which company an application went to stays out of the pages", () => {
+  const b = clone();
+  for (const p of b.profile.pages) p.application = { company: "Secret Company", title: "Secret Job", submittedAt: 1 };
+  assert.doesNotMatch(JSON.stringify(pagesFrom(b)), /Secret/);
+});
 test("a bare profile and odd values do not break it", () => {
   assert.throws(() => pagesFrom({ profile: { name: "A", pages: [] } }), /no main page/);
   assert.deepEqual(pagesFrom({ profile: { name: "A", pages: [{ path: "/" }] } }).pages[""].sections, []);

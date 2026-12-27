@@ -5,7 +5,7 @@ This site counts its visits, so that I can see whether the people I send it to h
 - The page, the time, how long it was read, which parts, and clicks such as the resume or the email link.
 - The city and country, and the name of the internet provider or company network, as Cloudflare works them out from your IP address.
 - The kind of device and browser, the language and time zone it is set to, and the site you came from.
-- If I sent you a personal link, the name in that link. It is in the address, so you can see it.
+- If you came from one of my job applications, which one: each has a page of its own, with an address that starts with `/jh-`.
 
 Your IP address itself is not kept. It is only used to make a mark that shows two visits came from the same device. The secret behind that mark is thrown away every 30 days, so the mark can't be followed for longer than that.
 
@@ -15,7 +15,7 @@ Only I see it. Visits are deleted after a year. The site and this data are hoste
 
 ## If you don't want this
 
-Browsers that send [Global Privacy Control](https://globalprivacycontrol.org) are not counted at all. You can also remove the part after the question mark from a personal link.
+Browsers that send [Global Privacy Control](https://globalprivacycontrol.org) are not counted at all.
 
 You can ask me what is kept about your visit, or to delete it, at [contactme@azadhashemi.com](mailto:contactme@azadhashemi.com). You can also complain to the data protection authority where you live.
 

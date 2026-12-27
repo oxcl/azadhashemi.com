@@ -23,11 +23,16 @@ async function inside(request, key) {
   const m = /(?:^|;\s*)__Host-dash=(\d{1,13})\.([0-9a-f]{64})/.exec(request.headers.get("Cookie") || "");
   return !!m && !!key && +m[1] > Date.now() && same(m[2], await sign(key, m[1]));
 }
-/** The pages a link can lead to, from the stored profile. */
-async function pages(env) {
-  const p = ((await env.PROFILE.get("profile", "json").catch(() => null)) || {}).profile || {};
-  return (Array.isArray(p.pages) ? p.pages : []).filter((x) => x && typeof x.path === "string" && /^\/[a-z0-9/-]*$/.test(x.path))
-    .map((x) => ({ path: x.path, title: String(x.headline || ""), alias: x.alias ? "/" + String(x.alias).replace(/^\/+/, "") : "" }));
+/** The addresses that were sent to somebody, from the stored profile: those of the applications (Coco Jobs says which company) and those on the resumes. */
+export function sentTo(body) {
+  const pages = (body && body.profile && body.profile.pages) || [], out = [], say = (v) => (typeof v === "string" ? v.slice(0, 200) : "");
+  for (const p of Array.isArray(pages) ? pages : []) {
+    if (!p || typeof p.path !== "string") continue;
+    const a = p.application || {}, path = (v) => "/" + String(v).replace(/^\/+|\/+$/g, "");
+    if (p.listed !== true && p.path !== "/") out.push({ path: path(p.path), company: say(a.company), title: say(a.title) || say(p.headline), at: Number.isFinite(a.submittedAt) ? a.submittedAt : 0, known: !!a.company });
+    else if (p.alias) out.push({ path: path(p.alias), resume: say(p.headline) || path(p.path) });
+  }
+  return out;
 }
 
 export async function dashboard(request, env, visits) {
@@ -57,15 +62,8 @@ export async function dashboard(request, env, visits) {
   if (path === "/dashboard/logout" && post) return to("/dashboard", ["__Host-dash=; Path=/; Max-Age=0; Secure; HttpOnly; SameSite=Lax"]);
   if (path === "/dashboard/data" && !post) {
     const days = Math.min(366, Math.max(0, parseInt(url.searchParams.get("days"), 10) || 0));
-    const [d, p] = await Promise.all([visits.data(days), pages(env)]);
-    return json({ ...d, pages: p });
+    const [d, p] = await Promise.all([visits.data(days), env.PROFILE.get("profile", "json").catch(() => null)]);
+    return json({ ...d, links: sentTo(p) });
   }
-  if (path === "/dashboard/link" && post) {
-    const b = await request.json().catch(() => ({})), known = (await pages(env)).map((p) => p.path);
-    if (!known.includes(b.page)) return json({ error: "This page does not exist." }, 400);
-    const error = await visits.addLink(b.name, b.page);
-    return json({ error }, error ? 400 : 200);
-  }
-  if (path === "/dashboard/unlink" && post) { await visits.dropLink((await request.json().catch(() => ({}))).slug); return json({ error: "" }); }
   return json({ error: "nothing here" }, 404);
 }
