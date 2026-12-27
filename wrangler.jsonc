@@ -13,6 +13,8 @@
     "run_worker_first": ["/api/*", "/for/*", "/dashboard", "/dashboard/*"]
   },
   "kv_namespaces": [{ "binding": "PROFILE", "id": "4b26d7c3b7684f85846de0a7c5d6cecf" }],
+  "workers_dev": true,
+  "routes": [{ "pattern": "azadhashemi.com", "custom_domain": true }, { "pattern": "dashboard.azadhashemi.com", "custom_domain": true }],
   // the visits (worker/visits.js); Cloudflare makes the database itself at the first deploy
   "durable_objects": { "bindings": [{ "name": "VISITS", "class_name": "Visits" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Visits"] }],
